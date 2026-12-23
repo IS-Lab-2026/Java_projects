@@ -3,10 +3,6 @@
 A savings-group (*ikimina*) manager written in Java with the **MVC pattern**. It has two front ends
 that share the same model and controllers:
 
-- a **desktop app** (Swing), and
-- an **Android app** (Android Studio project in `android/`).
-
-Licensed under the MIT License.
 
 ## MVC design
 
@@ -14,7 +10,7 @@ Licensed under the MIT License.
 | --- | --- | --- |
 | Model | `ikimina.model` | Data classes (`Member`, `Contribution`, `Loan`, `Repayment`, `Fine`, `Role`) and `Ledger`, which holds all business rules (loan limits, interest, fines, payouts) and saves data to a file. No screens, no user input. |
 | Controller | `ikimina.controller` | Turns what the user typed into numbers and dates, checks who is allowed to do what, calls the model, and reports errors. `Controllers` wires everything together. |
-| View | `ikimina.view.swing` (desktop), `ikimina.android` (Android) | Draws screens, passes clicks and text to the controllers, shows what they return. Views never touch the model directly. |
+| View | `ikimina.view.swing` (desktop),  Draws screens, passes clicks and text to the controllers, shows what they return. Views never touch the model directly. |
 
 ```
 View (Swing / Android)  -->  Controller  -->  Model (Ledger)  -->  data file
@@ -59,15 +55,6 @@ mkdir -p out-test
 javac -d out-test -cp out test/ikimina/ControllerTest.java
 java -cp out:out-test ikimina.ControllerTest      # on Windows use ; instead of :
 ```
-
-## Android: build and run
-1. Install Android Studio (Jellyfish 2023.3.1 or newer). It brings its own JDK 17 and Android SDK.
-2. **File > Open**, choose the `android` folder, and let Gradle sync (needs internet the first time).
-3. Start an emulator (Android 8.0 / API 26 or newer) or plug in a phone with USB debugging, then press **Run**.
-4. Log in with **admin / admin123**.
-
-The Android screens are plain Activities built in code, with no third-party libraries.
-Dates are typed as `YYYY-MM-DD`.
 
 ## Roles
 | Role | Can do |
