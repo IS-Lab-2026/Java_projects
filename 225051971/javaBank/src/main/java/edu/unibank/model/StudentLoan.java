@@ -1,7 +1,8 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 /**
  * MVC Model representing a zero-interest student micro-loan.
@@ -19,7 +20,7 @@ public class StudentLoan {
         this.loanId = loanId;
         this.studentId = studentId;
         this.purpose = purpose;
-        this.amount = amount.setScale(2, RoundingMode.HALF_UP);
+        this.amount = RwfAmounts.fromUnits(RwfAmounts.toUnits(amount));
         this.semesterDueDate = semesterDueDate;
         this.status = status;
     }

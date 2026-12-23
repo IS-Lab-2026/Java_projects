@@ -1,7 +1,8 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 /**
  * MVC Model representing a UniBank student account.
@@ -18,8 +19,8 @@ public class Student {
         this.studentId = studentId;
         this.name = name;
         this.pinHash = pinHash;
-        this.walletBalance = walletBalance.setScale(2, RoundingMode.HALF_UP);
-        this.monthlyBudget = monthlyBudget.setScale(2, RoundingMode.HALF_UP);
+        this.walletBalance = RwfAmounts.fromUnits(RwfAmounts.toUnits(walletBalance));
+        this.monthlyBudget = RwfAmounts.fromUnits(RwfAmounts.toUnits(monthlyBudget));
     }
 
     public String getStudentId() {
@@ -39,7 +40,7 @@ public class Student {
     }
 
     public void setWalletBalance(BigDecimal walletBalance) {
-        this.walletBalance = walletBalance.setScale(2, RoundingMode.HALF_UP);
+        this.walletBalance = RwfAmounts.fromUnits(RwfAmounts.toUnits(walletBalance));
     }
 
     public BigDecimal getMonthlyBudget() {
@@ -47,6 +48,6 @@ public class Student {
     }
 
     public void setMonthlyBudget(BigDecimal monthlyBudget) {
-        this.monthlyBudget = monthlyBudget.setScale(2, RoundingMode.HALF_UP);
+        this.monthlyBudget = RwfAmounts.fromUnits(RwfAmounts.toUnits(monthlyBudget));
     }
 }

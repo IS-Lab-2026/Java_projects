@@ -1,5 +1,7 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -35,8 +37,8 @@ public class StudentDAO {
                             rs.getString("student_id"),
                             rs.getString("name"),
                             rs.getString("pin_hash"),
-                            BigDecimal.valueOf(rs.getDouble("wallet_balance")),
-                            BigDecimal.valueOf(rs.getDouble("monthly_budget"))
+                            RwfAmounts.fromUnits(rs.getLong("wallet_balance")),
+                            RwfAmounts.fromUnits(rs.getLong("monthly_budget"))
                     ));
                 }
             }
@@ -51,8 +53,8 @@ public class StudentDAO {
             ps.setString(1, student.getStudentId().trim().toUpperCase());
             ps.setString(2, student.getName().trim());
             ps.setString(3, student.getPinHash());
-            ps.setDouble(4, student.getWalletBalance().doubleValue());
-            ps.setDouble(5, student.getMonthlyBudget().doubleValue());
+            ps.setLong(4, RwfAmounts.toUnits(student.getWalletBalance()));
+            ps.setLong(5, RwfAmounts.toUnits(student.getMonthlyBudget()));
             ps.executeUpdate();
         }
     }
@@ -60,7 +62,7 @@ public class StudentDAO {
     public void updateBalance(Connection conn, String studentId, BigDecimal newBalance) throws SQLException {
         String sql = "UPDATE students SET wallet_balance = ? WHERE student_id = ?";
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setDouble(1, newBalance.doubleValue());
+            ps.setLong(1, RwfAmounts.toUnits(newBalance));
             ps.setString(2, studentId.trim().toUpperCase());
             int rows = ps.executeUpdate();
             if (rows != 1) {

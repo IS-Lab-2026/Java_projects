@@ -9,7 +9,6 @@ import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
 import java.util.Locale;
@@ -41,7 +40,7 @@ public final class UIStyle {
 
     public static String formatCurrency(BigDecimal amount) {
         DecimalFormat formatter = new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.US));
-        return "RWF " + formatter.format(amount.setScale(0, RoundingMode.HALF_UP));
+        return "RWF " + formatter.format(amount);
     }
 
     public static JButton primaryButton(String text) {

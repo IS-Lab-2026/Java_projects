@@ -1,7 +1,8 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 
 /**
  * MVC Model representing a plain-language activity ledger entry.
@@ -19,7 +20,7 @@ public class Transaction {
         this.recordId = recordId;
         this.studentId = studentId;
         this.category = category;
-        this.amount = amount.setScale(2, RoundingMode.HALF_UP);
+        this.amount = RwfAmounts.fromUnits(RwfAmounts.toUnits(amount));
         this.description = description;
         this.timestamp = timestamp;
     }

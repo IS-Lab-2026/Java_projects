@@ -6,9 +6,9 @@ import edu.unibank.model.Student;
 import edu.unibank.model.StudentDAO;
 import edu.unibank.model.StudentLoan;
 import edu.unibank.model.TransactionDAO;
+import edu.unibank.util.RwfAmounts;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.List;
@@ -59,7 +59,12 @@ public class LoanController {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new BankingException("Loan amount must be greater than RWF 0.");
         }
-        BigDecimal cleanAmount = amount.setScale(2, RoundingMode.HALF_UP);
+        BigDecimal cleanAmount;
+        try {
+            cleanAmount = RwfAmounts.fromUnits(RwfAmounts.toUnits(amount));
+        } catch (ArithmeticException e) {
+            throw new BankingException("Loan amount must be a whole number of RWF.");
+        }
         if (cleanAmount.compareTo(MAX_MICRO_LOAN) > 0) {
             throw new BankingException(String.format(
                     "Zero-interest micro-loans are capped at RWF %,.0f per request.", MAX_MICRO_LOAN

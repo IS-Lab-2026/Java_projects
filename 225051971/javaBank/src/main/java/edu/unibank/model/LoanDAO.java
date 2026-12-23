@@ -1,5 +1,7 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -76,7 +78,7 @@ public class LoanDAO {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, studentId.trim().toUpperCase());
             ps.setString(2, purpose.trim());
-            ps.setDouble(3, amount.doubleValue());
+            ps.setLong(3, RwfAmounts.toUnits(amount));
             ps.setString(4, dueDate.trim());
             ps.executeUpdate();
         }
@@ -99,7 +101,7 @@ public class LoanDAO {
                 rs.getInt("loan_id"),
                 rs.getString("student_id"),
                 rs.getString("purpose"),
-                BigDecimal.valueOf(rs.getDouble("amount")),
+                RwfAmounts.fromUnits(rs.getLong("amount")),
                 rs.getString("semester_due_date"),
                 rs.getString("status")
         );

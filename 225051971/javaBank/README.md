@@ -40,6 +40,10 @@ src/main/java/edu/unibank/
 | `STU-1002` | Maya Chen | `1234` | `RWF 320,000` | Great recipient for testing Peer Transfers |
 | `STU-1003` | Jordan Patel | `1234` | `RWF 180,000` | Has 1 `OVERDUE` loan to test the overdue blocking rule |
 
+## Currency and Existing Databases
+
+All balances, budgets, loans, and ledger entries use whole RWF amounts stored as SQLite integers. Existing databases are migrated on startup without deleting account or transaction data. If an existing amount contains a fractional RWF value or is outside the supported integer range, startup stops with an error rather than silently rounding it.
+
 ## Opening & Running in Apache NetBeans IDE
 
 1. Open **Apache NetBeans**.

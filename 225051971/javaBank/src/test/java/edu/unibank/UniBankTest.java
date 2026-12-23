@@ -12,6 +12,11 @@ import org.junit.jupiter.api.io.TempDir;
 
 import java.math.BigDecimal;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -58,6 +63,67 @@ class UniBankTest {
 
         Student loggedIn = ctx.getAuthController().login("stu-9001", "4321".toCharArray());
         assertEquals("Sam Taylor", loggedIn.getName());
+    }
+
+    @Test
+    void rejectsFractionalRwfAmounts() {
+        BigDecimal fractionalAmount = new BigDecimal("10.50");
+
+        BankingException depositError = assertThrows(BankingException.class, () ->
+                ctx.getWalletController().deposit("STU-1001", fractionalAmount, "Fractional amount"));
+        assertTrue(depositError.getMessage().contains("whole number of RWF"));
+
+        BankingException transferError = assertThrows(BankingException.class, () ->
+                ctx.getWalletController().transferToPeer(
+                        "STU-1001", "STU-1002", fractionalAmount, "Fractional amount"));
+        assertTrue(transferError.getMessage().contains("whole number of RWF"));
+
+        BankingException loanError = assertThrows(BankingException.class, () ->
+                ctx.getLoanController().applyForMicroLoan(
+                        "STU-1001", "Books", fractionalAmount, "2027-05-15"));
+        assertTrue(loanError.getMessage().contains("whole number of RWF"));
+
+        BankingException budgetError = assertThrows(BankingException.class, () ->
+                ctx.getAuthController().registerStudent(
+                        "STU-9002", "Taylor Sam", "4321".toCharArray(), fractionalAmount));
+        assertTrue(budgetError.getMessage().contains("whole number of RWF"));
+    }
+
+    @Test
+    void migratesExistingDatabaseWithoutLosingData() throws Exception {
+        Path dbFile = tempDir.resolve("legacy-unibank.db");
+        createLegacyDatabase(dbFile, false);
+        DatabaseManager dbManager = new DatabaseManager("jdbc:sqlite:" + dbFile.toAbsolutePath());
+
+        dbManager.initializeDatabase();
+        AppContext migrated = new AppContext(dbManager);
+
+        Student student = migrated.getWalletController().loadWalletSummary("STU-LEGACY").student();
+        assertEquals(0, new BigDecimal("125000").compareTo(student.getWalletBalance()));
+        assertEquals(0, new BigDecimal("200000").compareTo(student.getMonthlyBudget()));
+        assertEquals(23, migrated.getLoanController().getLoansForStudent("STU-LEGACY").get(0).getLoanId());
+        assertEquals(0, new BigDecimal("-2500").compareTo(
+                migrated.getLedgerController().getTransactions("STU-LEGACY", "ALL").get(0).getAmount()));
+        assertEquals("INTEGER", columnType(dbFile, "students", "wallet_balance"));
+        assertEquals("INTEGER", columnType(dbFile, "student_loans", "amount"));
+        assertEquals("INTEGER", columnType(dbFile, "transactions", "amount"));
+
+        dbManager.initializeDatabase();
+        assertEquals("INTEGER", columnType(dbFile, "students", "monthly_budget"));
+        assertEquals(1, rowCount(dbFile, "students"));
+    }
+
+    @Test
+    void refusesFractionalLegacyDataWithoutChangingTheDatabase() throws Exception {
+        Path dbFile = tempDir.resolve("fractional-legacy-unibank.db");
+        createLegacyDatabase(dbFile, true);
+        DatabaseManager dbManager = new DatabaseManager("jdbc:sqlite:" + dbFile.toAbsolutePath());
+
+        SQLException error = assertThrows(SQLException.class, dbManager::initializeDatabase);
+        assertTrue(error.getMessage().contains("non-whole"));
+        assertEquals("REAL", columnType(dbFile, "students", "wallet_balance"));
+        assertEquals(1, rowCount(dbFile, "students"));
+        assertFalse(tableExists(dbFile, "students_new"));
     }
 
     @Test
@@ -108,5 +174,78 @@ class UniBankTest {
         List<Transaction> loanTxs = ctx.getLedgerController().getTransactions("STU-1003", "LOAN");
         assertFalse(loanTxs.isEmpty());
         assertEquals("LOAN_DISBURSEMENT", loanTxs.get(0).getCategory());
+    }
+
+    private void createLegacyDatabase(Path dbFile, boolean fractionalTransaction) throws Exception {
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + dbFile.toAbsolutePath());
+             Statement stmt = conn.createStatement()) {
+            stmt.execute("""
+                    CREATE TABLE students (
+                        student_id TEXT PRIMARY KEY, name TEXT NOT NULL, pin_hash TEXT NOT NULL,
+                        wallet_balance REAL NOT NULL DEFAULT 0.0, monthly_budget REAL NOT NULL DEFAULT 500000.0
+                    )
+                    """);
+            stmt.execute("""
+                    CREATE TABLE student_loans (
+                        loan_id INTEGER PRIMARY KEY AUTOINCREMENT, student_id TEXT NOT NULL,
+                        purpose TEXT NOT NULL, amount REAL NOT NULL, semester_due_date TEXT NOT NULL,
+                        status TEXT NOT NULL CHECK (status IN ('ACTIVE', 'REPAID', 'OVERDUE')),
+                        FOREIGN KEY (student_id) REFERENCES students(student_id)
+                    )
+                    """);
+            stmt.execute("""
+                    CREATE TABLE transactions (
+                        record_id INTEGER PRIMARY KEY AUTOINCREMENT, student_id TEXT NOT NULL,
+                        category TEXT NOT NULL, amount REAL NOT NULL, description TEXT NOT NULL,
+                        timestamp TEXT NOT NULL,
+                        FOREIGN KEY (student_id) REFERENCES students(student_id)
+                    )
+                    """);
+            stmt.execute("""
+                    INSERT INTO students (student_id, name, pin_hash, wallet_balance, monthly_budget)
+                    VALUES ('STU-LEGACY', 'Legacy Student', 'test-hash', 125000.0, 200000.0)
+                    """);
+            stmt.execute("""
+                    INSERT INTO student_loans
+                        (loan_id, student_id, purpose, amount, semester_due_date, status)
+                    VALUES (23, 'STU-LEGACY', 'Textbooks', 50000.0, '2027-05-15', 'ACTIVE')
+                    """);
+            stmt.execute("""
+                    INSERT INTO transactions
+                        (record_id, student_id, category, amount, description, timestamp)
+                    VALUES (41, 'STU-LEGACY', 'DEPOSIT', %s, 'Legacy deposit', '2026-12-01 09:00')
+                    """.formatted(fractionalTransaction ? "1.25" : "-2500.0"));
+        }
+    }
+
+    private String columnType(Path dbFile, String table, String column) throws SQLException {
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + dbFile.toAbsolutePath());
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("PRAGMA table_info(" + table + ")")) {
+            while (rs.next()) {
+                if (column.equals(rs.getString("name"))) {
+                    return rs.getString("type");
+                }
+            }
+        }
+        throw new SQLException("Column not found: " + table + "." + column);
+    }
+
+    private int rowCount(Path dbFile, String table) throws SQLException {
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + dbFile.toAbsolutePath());
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM " + table)) {
+            return rs.next() ? rs.getInt(1) : 0;
+        }
+    }
+
+    private boolean tableExists(Path dbFile, String table) throws SQLException {
+        try (Connection conn = DriverManager.getConnection("jdbc:sqlite:" + dbFile.toAbsolutePath());
+             var ps = conn.prepareStatement("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = ?")) {
+            ps.setString(1, table);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
     }
 }

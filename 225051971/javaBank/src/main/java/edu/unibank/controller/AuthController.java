@@ -2,6 +2,7 @@ package edu.unibank.controller;
 
 import edu.unibank.model.Student;
 import edu.unibank.model.StudentDAO;
+import edu.unibank.util.RwfAmounts;
 import edu.unibank.util.SecurityUtil;
 
 import java.math.BigDecimal;
@@ -51,6 +52,11 @@ public class AuthController {
         }
         if (monthlyBudget == null || monthlyBudget.compareTo(BigDecimal.ZERO) <= 0) {
             throw new BankingException("Monthly budget allowance must be greater than RWF 0.");
+        }
+        try {
+            RwfAmounts.toUnits(monthlyBudget);
+        } catch (ArithmeticException e) {
+            throw new BankingException("Monthly budget allowance must be a whole number of RWF.");
         }
 
         String normalizedId = studentId.trim().toUpperCase();

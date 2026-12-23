@@ -1,5 +1,7 @@
 package edu.unibank.model;
 
+import edu.unibank.util.RwfAmounts;
+
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -30,7 +32,7 @@ public class TransactionDAO {
         try (PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, studentId.trim().toUpperCase());
             ps.setString(2, category);
-            ps.setDouble(3, amount.doubleValue());
+            ps.setLong(3, RwfAmounts.toUnits(amount));
             ps.setString(4, description);
             ps.setString(5, LocalDateTime.now().format(DatabaseManager.TS_FORMAT));
             ps.executeUpdate();
@@ -66,7 +68,7 @@ public class TransactionDAO {
                             rs.getInt("record_id"),
                             rs.getString("student_id"),
                             rs.getString("category"),
-                            BigDecimal.valueOf(rs.getDouble("amount")),
+                            RwfAmounts.fromUnits(rs.getLong("amount")),
                             rs.getString("description"),
                             rs.getString("timestamp")
                     ));
@@ -95,7 +97,7 @@ public class TransactionDAO {
             ps.setString(2, monthPrefix);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    return BigDecimal.valueOf(rs.getDouble(1));
+                    return RwfAmounts.fromUnits(rs.getLong(1));
                 }
             }
         }

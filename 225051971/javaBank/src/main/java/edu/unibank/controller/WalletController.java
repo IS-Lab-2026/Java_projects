@@ -4,9 +4,9 @@ import edu.unibank.model.DatabaseManager;
 import edu.unibank.model.Student;
 import edu.unibank.model.StudentDAO;
 import edu.unibank.model.TransactionDAO;
+import edu.unibank.util.RwfAmounts;
 
 import java.math.BigDecimal;
-import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -154,6 +154,10 @@ public class WalletController {
         if (amount == null || amount.compareTo(BigDecimal.ZERO) <= 0) {
             throw new BankingException(label + " must be greater than RWF 0.");
         }
-        return amount.setScale(2, RoundingMode.HALF_UP);
+        try {
+            return RwfAmounts.fromUnits(RwfAmounts.toUnits(amount));
+        } catch (ArithmeticException e) {
+            throw new BankingException(label + " must be a whole number of RWF.");
+        }
     }
 }
