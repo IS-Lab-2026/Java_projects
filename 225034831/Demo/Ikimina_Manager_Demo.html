@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<title>Ikimina Manager Demo</title>
+<meta name="claude:search" content="An interactive browser demo of a savings-group (ikimina) manager. Switch between a dashboard with clickable charts, members, loans with a live loan calculator and eligibility score, and contributions, with search, colour-coded loan status and alerts. English and Kinyarwanda. Sample data only.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: sticky top bar with tabs, alert strip, then one working panel per tab. Palette: ink blue-grey, savings green accent, separate status colours. */
+:root{--bg:#f3f5f4;--card:#fff;--fg:#17211e;--muted:#5c6b66;--line:#d6dedb;--accent:#1d6b57;--accent-fg:#fff;--s0:#1d6b57;--s1:#c98a1b;--good:#1b7a43;--goodbg:#dff3e6;--warn:#8a5a00;--warnbg:#fbeccb;--bad:#a52a2a;--badbg:#f9dcdc;--info:#1f4f8f;--infobg:#dde9f8;--hover:#e8efec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1513;--card:#182120;--fg:#e6eeea;--muted:#9bada6;--line:#2b3a36;--accent:#5fc4a5;--accent-fg:#06201a;--s0:#5fc4a5;--s1:#e3b14f;--good:#7fd9a0;--goodbg:#173a26;--warn:#f0c46a;--warnbg:#3b2d0c;--bad:#f59a9a;--badbg:#401818;--info:#8db8f0;--infobg:#172a44;--hover:#223029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1513;--card:#182120;--fg:#e6eeea;--muted:#9bada6;--line:#2b3a36;--accent:#5fc4a5;--accent-fg:#06201a;--s0:#5fc4a5;--s1:#e3b14f;--good:#7fd9a0;--goodbg:#173a26;--warn:#f0c46a;--warnbg:#3b2d0c;--bad:#f59a9a;--badbg:#401818;--info:#8db8f0;--infobg:#172a44;--hover:#223029;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.45;padding-block:0 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+*{box-sizing:border-box}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding-top:18px}
+h1{font-size:1.35rem;margin:0}
+h1 small{display:block;font-size:.78rem;font-weight:500;color:var(--muted)}
+h2{font-size:1rem;margin:0 0 8px}
+.tools{display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;color:var(--muted);cursor:pointer;font-weight:600}
+nav button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+button,select,input{font:inherit;color:var(--fg)}
+button:focus-visible,input:focus-visible,select:focus-visible,.bar:focus-visible,.hit:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-width:0}
+input[type=range]{padding:0;width:100%;accent-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.kpi{cursor:default}
+.kpi b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.kpi span{color:var(--muted);font-size:.8rem}
+.kpi.bad b{color:var(--bad)}.kpi.good b{color:var(--good)}
+.alerts{display:flex;flex-direction:column;gap:6px}
+.alert{display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:8px;padding:8px 12px;font-size:.9rem}
+.alert.bad{background:var(--badbg);color:var(--bad)}.alert.warn{background:var(--warnbg);color:var(--warn)}
+.alert button{background:none;border:0;cursor:pointer;color:inherit;font-weight:700;font-size:1.1rem}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.pill.good{background:var(--goodbg);color:var(--good)}.pill.warn{background:var(--warnbg);color:var(--warn)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.info{background:var(--infobg);color:var(--info)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+td.n,th.n{text-align:right}
+tbody tr.click{cursor:pointer}tbody tr.click:hover,tbody tr.sel{background:var(--hover)}
+.t-good{color:var(--good);font-weight:700}.t-warn{color:var(--warn);font-weight:700}.t-bad{color:var(--bad);font-weight:700}
+.bar{cursor:pointer;transition:opacity .15s}.bar:hover{opacity:.75}.bar.on{stroke:var(--fg);stroke-width:2}
+.s0{fill:var(--s0)}.s1{fill:var(--s1)}
+svg text{fill:var(--muted);font-size:11px;font-family:inherit}
+.legend{display:flex;gap:14px;font-size:.8rem;color:var(--muted);margin-top:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.saver{display:grid;grid-template-columns:150px 1fr 110px;gap:8px;align-items:center;width:100%;background:none;border:0;padding:5px 0;cursor:pointer;text-align:left}
+.saver:hover{background:var(--hover)}
+.saver .track{height:14px;background:var(--hover);border-radius:4px;overflow:hidden}
+.saver .fill{height:100%;background:var(--s0);border-radius:4px}
+.saver b{text-align:right}.saver .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{min-width:0}
+.field{display:flex;flex-direction:column;gap:4px;font-size:.82rem;color:var(--muted)}
+.big{font-size:1.5rem;font-weight:800;font-variant-numeric:tabular-nums}
+.meter{height:10px;background:var(--hover);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%}
+.calc{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.res{display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.res dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.res dt{color:var(--muted)}
+.msg{border-radius:8px;padding:8px 12px;font-size:.9rem}
+.msg.bad{background:var(--badbg);color:var(--bad)}.msg.warn{background:var(--warnbg);color:var(--warn)}.msg.good{background:var(--goodbg);color:var(--good)}
+#tip{position:fixed;pointer-events:none;background:var(--fg);color:var(--bg);padding:5px 9px;border-radius:6px;font-size:.8rem;z-index:20;display:none;max-width:240px}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:8px;display:none;z-index:30;max-width:90vw}
+.note{font-size:.78rem;color:var(--muted)}
+.empty{color:var(--muted);padding:14px}
+</style>
+<div class="wrap">
+  <header>
+    <h1 id="ttl">Ikimina Manager<small id="sub"></small></h1>
+    <div class="tools">
+      <select id="lang" aria-label="Language"><option value="en">English</option><option value="rw">Kinyarwanda</option></select>
+      <button class="btn ghost" id="dl" type="button" hidden></button>
+      <button class="btn ghost" id="reset" type="button"></button>
+    </div>
+  </header>
+  <nav role="tablist" id="tabs"></nav>
+  <div class="alerts" id="alerts"></div>
+  <main id="main"></main>
+  <p class="note" id="foot"></p>
+</div>
+<div id="tip"></div><div id="toast" role="status"></div>
+<script>
+const SRC="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+const RW_M=["Mutarama","Gashyantare","Werurwe","Mata","Gicurasi","Kamena","Nyakanga","Kanama","Nzeri","Ukwakira","Ugushyingo","Ukuboza"];
+const EN_M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const L={en:{dl:"Download demo (HTML)",dl_ok:"Saved. Open the file in any browser.",dl_no:"Download was cancelled.",sub:"Savings group demo · sample data",reset:"Reset sample data",dash:"Dashboard",members:"Members",loans:"Loans",contribs:"Contributions",
+members_n:"Members",savings:"Total savings",cash:"Available cash",outstanding:"Outstanding loans",overdue:"Overdue loans",fines:"Fines in balances",
+c_month:"Contributions per month",c_loans:"Loans issued vs repaid",c_top:"Top savers",issued:"Issued",repaid:"Repaid",click_hint:"Click a bar or a name to see what is behind it.",
+detail:"Details",clear:"Clear",search:"Search…",all:"All",name:"Name",phone:"Phone",status:"Status",score:"Score",level:"Level",max_loan:"Max loan",member:"Member",amount:"Amount",date:"Date",
+principal:"Principal",due:"Due",balance:"Balance",pay:"Pay",add:"Add",add_member:"Add member",add_contrib:"Record contribution",calc:"Loan calculator",months:"Months",rate:"Interest % (flat)",
+total_due:"Total to repay",interest:"Interest",monthly:"Per month",issue:"Issue loan",st_paid:"Paid",st_overdue:"Overdue",st_soon:"Due soon",st_active:"Active",
+lv_EXCELLENT:"Excellent",lv_GOOD:"Good",lv_FAIR:"Fair",lv_LOW:"Low",saving:"Saving consistency",repay:"Repayment record",fine_c:"Fines",
+al_overdue:"overdue since {d}. Balance {b} (fine {f} included)",al_soon:"loan falls due on {d}. Balance {b}",
+e_open:"This member already has an unpaid loan.",e_cash:"Not enough cash. Available: {a}",e_amt:"Enter an amount above 0.",w_rec:"Above the recommended maximum of {m}.",ok_loan:"Within the recommended maximum.",
+t_loan:"Loan of {a} issued to {n}",t_contrib:"Contribution of {a} recorded for {n}",t_pay:"Payment of {a} recorded",t_member:"Member {n} added",t_reset:"Sample data restored",
+total:"Total",none:"Nothing matches.",sel_member:"Select a member",new_name:"New member name",foot:"This web demo applies the same rules as the Java app: flat interest, loan limited to available cash, one open loan per member, fine of 500 per late month. Kinyarwanda texts need review by a native speaker.",
+tip_contrib:"{m}: {a}",tip_loan:"{m} {s}: {a}",month_total:"Contributions in {m}",loans_in:"{s} in {m}",savings_of:"Savings of {n}",nothing_hint:"No transactions."},
+rw:{dl:"Pakurura demo (HTML)",dl_ok:"Byabitswe. Fungura iyo dosiye mu rubuga urwo ari rwo rwose.",dl_no:"Gupakurura byahagaritswe.",sub:"Igerageza ry'ikimina · amakuru y'icyitegererezo",reset:"Subiza amakuru y'ibanze",dash:"Incamake",members:"Abanyamuryango",loans:"Inguzanyo",contribs:"Imisanzu",
+members_n:"Abanyamuryango",savings:"Ubwizigame bwose",cash:"Amafaranga ahari",outstanding:"Inguzanyo zitarishyurwa",overdue:"Inguzanyo zarengeje igihe",fines:"Amahazabu mu madeni",
+c_month:"Imisanzu ku kwezi",c_loans:"Inguzanyo zatanzwe n'izishyuwe",c_top:"Abizigamye cyane",issued:"Zatanzwe",repaid:"Zishyuwe",click_hint:"Kanda ku nkingi cyangwa izina urebe ibiyigize.",
+detail:"Ibisobanuro",clear:"Siba",search:"Shakisha…",all:"Byose",name:"Izina",phone:"Telefone",status:"Imiterere",score:"Amanota",level:"Urwego",max_loan:"Inguzanyo ntarengwa",member:"Umunyamuryango",amount:"Amafaranga",date:"Itariki",
+principal:"Inguzanyo",due:"Itariki ntarengwa",balance:"Asigaye",pay:"Kwishyura",add:"Ongeraho",add_member:"Ongeramo umunyamuryango",add_contrib:"Andika umusanzu",calc:"Kubara inguzanyo",months:"Amezi",rate:"Inyungu % (ihamye)",
+total_due:"Yose yo kwishyura",interest:"Inyungu",monthly:"Ku kwezi",issue:"Tanga inguzanyo",st_paid:"Yishyuwe",st_overdue:"Yarengeje",st_soon:"Hafi kurangira",st_active:"Irimo kwishyurwa",
+lv_EXCELLENT:"Hejuru cyane",lv_GOOD:"Byiza",lv_FAIR:"Biringaniye",lv_LOW:"Hasi",saving:"Kwizigama buri gihe",repay:"Uko yishyura",fine_c:"Amahazabu",
+al_overdue:"yarengeje igihe kuva {d}. Asigaye {b} (harimo ihazabu {f})",al_soon:"inguzanyo irangira ku wa {d}. Asigaye {b}",
+e_open:"Uyu munyamuryango afite inguzanyo itarishyurwa.",e_cash:"Amafaranga ntahagije. Ahari: {a}",e_amt:"Andika amafaranga arenze 0.",w_rec:"Arenze inguzanyo ntarengwa isabwa ya {m}.",ok_loan:"Iri munsi y'ntarengwa isabwa.",
+t_loan:"Inguzanyo ya {a} yahawe {n}",t_contrib:"Umusanzu wa {a} wandikiwe {n}",t_pay:"Ubwishyu bwa {a} bwanditswe",t_member:"{n} yongewe ku banyamuryango",t_reset:"Amakuru y'ibanze yagarutse",
+total:"Yose",none:"Nta bihuye.",sel_member:"Hitamo umunyamuryango",new_name:"Izina ry'umunyamuryango mushya",foot:"Iyi demo ikoresha amategeko amwe na porogaramu ya Java: inyungu ihamye, inguzanyo ntirenze amafaranga ahari, inguzanyo imwe itishyuwe kuri buri munyamuryango, ihazabu ya 500 ku kwezi gutinze. Amagambo y'Ikinyarwanda akeneye kugenzurwa n'umunyarwanda.",
+tip_contrib:"{m}: {a}",tip_loan:"{m} {s}: {a}",month_total:"Imisanzu muri {m}",loans_in:"{s} muri {m}",savings_of:"Ubwizigame bwa {n}",nothing_hint:"Nta mikorere."}};
+const state={lang:"en",tab:"dash",sel:null,pick:null,memSel:null,alertsOff:{}};
+const T0=new Date();T0.setHours(0,0,0,0);
+const FINE=500,LV=[[80,"EXCELLENT",3],[60,"GOOD",2],[40,"FAIR",1],[0,"LOW",0]];
+function t(k,a){let s=(L[state.lang][k]??L.en[k]??k);if(a)for(const x in a)s=s.replace("{"+x+"}",a[x]);return s}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Math.round(n).toLocaleString("en-US")+" RWF";
+const $=id=>document.getElementById(id);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addMonths=(d,n)=>new Date(d.getFullYear(),d.getMonth()+n,Math.min(d.getDate(),28));
+const ds=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const ymk=d=>d.getFullYear()*12+d.getMonth();
+const mname=i=>(state.lang==="rw"?RW_M:EN_M)[i];
+let D;
+function seed(){
+  const m=(id,name,phone)=>({id,name,phone});
+  const members=[m(1,"Uwase Alice","0788 100 001"),m(2,"Mugisha Bob","0788 100 002"),m(3,"Ingabire Carine","0788 100 003"),m(4,"Habimana David","0788 100 004"),m(5,"Mukamana Esther","0788 100 005"),m(6,"Niyonzima Felix","0788 100 006")];
+  const plan={1:[20000,20000,25000,20000,25000,20000],2:[0,15000,15000,15000,15000,15000],3:[0,0,10000,10000,10000,10000],4:[0,0,0,0,12000,12000],5:[30000,30000,30000,30000,30000,30000],6:[0,0,0,0,0,8000]};
+  const contribs=[];let id=1;
+  for(const k in plan)plan[k].forEach((a,i)=>{if(a)contribs.push({id:id++,m:+k,amount:a,date:addDays(addMonths(T0,i-5),0)})});
+  const loans=[
+    {id:1,m:1,principal:30000,rate:10,issued:addMonths(T0,-5),due:addMonths(T0,-2),repaid:33000,closedOn:addMonths(T0,-3)},
+    {id:2,m:2,principal:50000,rate:10,issued:addMonths(T0,-4),due:addDays(T0,-40),repaid:20000,closedOn:null},
+    {id:3,m:3,principal:40000,rate:10,issued:addMonths(T0,-1),due:addDays(T0,5),repaid:10000,closedOn:null}];
+  D={members,contribs,loans,nid:{m:7,c:id,l:4}};
+}
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const savings=mid=>sum(D.contribs.filter(c=>c.m===mid),c=>c.amount);
+const cash=()=>sum(D.contribs,c=>c.amount)+sum(D.loans,l=>l.repaid)-sum(D.loans,l=>l.principal);
+const totalDue=l=>l.principal*(1+l.rate/100);
+const isOver=l=>!l.closedOn&&l.due<T0;
+const fine=l=>isOver(l)?FINE*Math.ceil((T0-l.due)/86400000/30):0;
+const bal=l=>l.closedOn?0:Math.max(0,totalDue(l)+fine(l)-l.repaid);
+const openLoan=mid=>D.loans.find(l=>l.m===mid&&!l.closedOn);
+const nm=mid=>D.members.find(x=>x.id===mid).name;
+function loanStatus(l){if(l.closedOn||bal(l)<=0)return["good","st_paid"];if(isOver(l))return["bad","st_overdue"];if((l.due-T0)/86400000<=14)return["warn","st_soon"];return["info","st_active"]}
+function elig(mid){
+  const months=new Set(D.contribs.filter(c=>c.m===mid).map(c=>ymk(c.date))).size;
+  const cons=Math.min(months,6)/6*40;
+  const judged=D.loans.filter(l=>l.m===mid&&(l.closedOn||isOver(l)));
+  const ontime=judged.filter(l=>l.closedOn&&l.closedOn<=l.due).length;
+  const rep=judged.length?ontime/judged.length*40:25;
+  const unpaid=D.loans.filter(l=>l.m===mid&&isOver(l)).length;
+  const fin=Math.max(0,20-5*unpaid);
+  const score=Math.round(cons+rep+fin);
+  const lv=LV.find(x=>score>=x[0]);
+  const open=openLoan(mid);
+  const max=open?0:Math.floor(Math.min(savings(mid)*lv[2],Math.max(0,cash())));
+  return{score,level:lv[1],mult:lv[2],max,cons,rep,fin,open:!!open};
+}
+const lvCls=l=>({EXCELLENT:"good",GOOD:"good",FAIR:"warn",LOW:"bad"}[l]);
+let toastT;function toast(k,a){const e=$("toast");e.textContent=t(k,a);e.style.display="block";clearTimeout(toastT);toastT=setTimeout(()=>e.style.display="none",2800)}
+/* ---------- charts ---------- */
+function last6(){const a=[];for(let i=5;i>=0;i--){const d=addMonths(new Date(T0.getFullYear(),T0.getMonth(),1),-i);a.push({k:ymk(d),i:d.getMonth()})}return a}
+function niceMax(v){if(v<=0)return 1;const p=Math.pow(10,Math.floor(Math.log10(v))),f=v/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p}
+const short=n=>n>=1e6?(n/1e6)+"M":n>=1e3?(n/1e3)+"k":""+n;
+function chart(id,labels,series){
+  const W=560,H=230,l=44,r=8,tp=12,b=26,pw=W-l-r,ph=H-tp-b;
+  const mx=niceMax(Math.max(...series.flatMap(s=>s.v),0));
+  let o=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(id)}">`;
+  for(let i=0;i<=4;i++){const y=tp+ph-ph*i/4;o+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${l-6}" y="${y+4}" text-anchor="end">${short(mx*i/4)}</text>`}
+  const gw=pw/labels.length,bw=gw*.7/series.length;
+  labels.forEach((lb,i)=>{
+    o+=`<text x="${l+gw*i+gw/2}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`;
+    series.forEach((s,j)=>{const h=ph*s.v[i]/mx,x=l+gw*i+gw*.15+bw*j,y=tp+ph-h;
+      o+=`<rect class="bar s${j}${state.sel&&state.sel.c===id&&state.sel.i===i&&state.sel.s===j?" on":""}" x="${x}" y="${y}" width="${Math.max(bw-2,2)}" height="${Math.max(h,1)}" rx="2" tabindex="0" role="button" data-c="${id}" data-i="${i}" data-s="${j}" data-tip="${esc(s.tip[i])}" aria-label="${esc(s.tip[i])}"/>`})});
+  return o+"</svg>";
+}
+/* ---------- dashboard ---------- */
+function dashboard(){
+  const ms=last6(),lab=ms.map(x=>mname(x.i).slice(0,3));
+  const cm=ms.map(x=>sum(D.contribs.filter(c=>ymk(c.date)===x.k),c=>c.amount));
+  const li=ms.map(x=>sum(D.loans.filter(l=>ymk(l.issued)===x.k),l=>l.principal));
+  const rp=ms.map(x=>sum(D.loans.filter(l=>ymk(l.issued)===x.k),l=>l.repaid));
+  const tops=[...D.members].map(x=>({x,s:savings(x.id)})).sort((a,b)=>b.s-a.s).slice(0,5);
+  const topMax=Math.max(...tops.map(a=>a.s),1);
+  const over=D.loans.filter(isOver);
+  const kp=[[t("members_n"),D.members.length,""],[t("savings"),money(sum(D.contribs,c=>c.amount)),""],[t("cash"),money(cash()),cash()<20000?"bad":"good"],[t("outstanding"),money(sum(D.loans,bal)),""],[t("overdue"),over.length,over.length?"bad":"good"],[t("fines"),money(sum(D.loans,fine)),sum(D.loans,fine)?"bad":""]];
+  return `<div class="grid kpis">${kp.map(k=>`<div class="card kpi ${k[2]}"><b>${esc(k[1])}</b><span>${esc(k[0])}</span></div>`).join("")}</div>
+  <p class="note">${t("click_hint")}</p>
+  <div class="grid two">
+   <div class="card"><h2>${t("c_month")}</h2>${chart("contrib",lab,[{v:cm,tip:ms.map((x,i)=>t("tip_contrib",{m:mname(x.i),a:money(cm[i])}))}])}</div>
+   <div class="card"><h2>${t("c_loans")}</h2>${chart("loans",lab,[{v:li,tip:ms.map((x,i)=>t("tip_loan",{m:mname(x.i),s:t("issued"),a:money(li[i])}))},{v:rp,tip:ms.map((x,i)=>t("tip_loan",{m:mname(x.i),s:t("repaid"),a:money(rp[i])}))}])}
+     <div class="legend"><span><i style="background:var(--s0)"></i>${t("issued")}</span><span><i style="background:var(--s1)"></i>${t("repaid")}</span></div></div>
+  </div>
+  <div class="card"><h2>${t("c_top")}</h2>${tops.map(a=>`<button class="saver" type="button" data-top="${a.x.id}" data-tip="${esc(money(a.s))}"><span class="nm">${esc(a.x.name)}</span><span class="track"><span class="fill" style="display:block;width:${a.s/topMax*100}%"></span></span><b>${money(a.s)}</b></button>`).join("")}</div>
+  <div class="card" id="detail">${detail(ms)}</div>`;
+}
+function detail(ms){
+  const s=state.sel;if(!s)return `<h2>${t("detail")}</h2><p class="empty">${t("click_hint")}</p>`;
+  let title="",rows=[];
+  if(s.c==="contrib"){const x=ms[s.i];title=t("month_total",{m:mname(x.i)});rows=D.contribs.filter(c=>ymk(c.date)===x.k).map(c=>[ds(c.date),nm(c.m),money(c.amount)])}
+  else if(s.c==="loans"){const x=ms[s.i];title=t("loans_in",{s:t(s.s?"repaid":"issued"),m:mname(x.i)});rows=D.loans.filter(l=>ymk(l.issued)===x.k).map(l=>[ds(l.issued),nm(l.m),money(s.s?l.repaid:l.principal)])}
+  else if(s.c==="top"){title=t("savings_of",{n:nm(s.id)});rows=D.contribs.filter(c=>c.m===s.id).map(c=>[ds(c.date),nm(c.m),money(c.amount)])}
+  return `<div class="row" style="justify-content:space-between"><h2>${esc(title)}</h2><button class="btn ghost" type="button" data-clear>${t("clear")}</button></div>`+(rows.length?`<div class="tw"><table><thead><tr><th>${t("date")}</th><th>${t("member")}</th><th class="n">${t("amount")}</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td></tr>`).join("")}</tbody></table></div>`:`<p class="empty">${t("nothing_hint")}</p>`);
+}
+/* ---------- members ---------- */
+function membersTab(){
+  return `<div class="card"><div class="row"><input id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}" style="flex:1 1 200px"><select id="lf" aria-label="${t("level")}"><option value="">${t("level")}: ${t("all")}</option>${LV.map(x=>`<option value="${x[1]}">${t("lv_"+x[1])}</option>`).join("")}</select></div>
+  <div class="tw"><table><thead><tr><th>${t("name")}</th><th>${t("phone")}</th><th class="n">${t("savings")}</th><th class="n">${t("score")}</th><th>${t("level")}</th><th class="n">${t("max_loan")}</th></tr></thead><tbody id="mb"></tbody></table></div></div>
+  <div class="card"><div class="row"><input id="nn" placeholder="${t("new_name")}" aria-label="${t("new_name")}" style="flex:1 1 220px"><button class="btn" type="button" id="addm">${t("add_member")}</button></div></div>
+  <div class="card" id="mdet"></div>`;
+}
+function fillMembers(){
+  const q=($("q")?.value||"").toLowerCase(),f=$("lf")?.value||"";
+  const rows=D.members.map(m=>({m,e:elig(m.id),s:savings(m.id)})).filter(r=>r.m.name.toLowerCase().includes(q)&&(!f||r.e.level===f));
+  $("mb").innerHTML=rows.length?rows.map(r=>`<tr class="click${state.memSel===r.m.id?" sel":""}" data-mem="${r.m.id}" tabindex="0"><td>${esc(r.m.name)}</td><td>${esc(r.m.phone)}</td><td class="n">${money(r.s)}</td><td class="n t-${lvCls(r.e.level)}">${r.e.score}</td><td><span class="pill ${lvCls(r.e.level)}">${t("lv_"+r.e.level)}</span></td><td class="n">${money(r.e.max)}</td></tr>`).join(""):`<tr><td colspan="6" class="empty">${t("none")}</td></tr>`;
+  const d=$("mdet");if(!d)return;
+  if(!state.memSel){d.innerHTML=`<p class="empty">${t("sel_member")}</p>`;return}
+  const e=elig(state.memSel);const part=(lb,v,mx)=>`<div><div class="row" style="justify-content:space-between"><span>${lb}</span><b>${Math.round(v)} / ${mx}</b></div><div class="meter"><i style="width:${v/mx*100}%;background:var(--${v/mx>=.75?"good":v/mx>=.5?"s1":"bad"})"></i></div></div>`;
+  d.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${esc(nm(state.memSel))}</h2><span class="big t-${lvCls(e.level)}">${e.score}/100</span></div><div class="grid" style="gap:10px">${part(t("saving"),e.cons,40)}${part(t("repay"),e.rep,40)}${part(t("fine_c"),e.fin,20)}</div><p>${t("max_loan")}: <b>${money(e.max)}</b></p>`;
+}
+/* ---------- loans ---------- */
+function loansTab(){
+  const free=D.members.map(m=>`<option value="${m.id}"${state.pick===m.id?" selected":""}>${esc(m.name)}</option>`).join("");
+  return `<div class="card"><h2>${t("calc")}</h2><div class="calc">
+   <div class="grid" style="gap:12px">
+    <label class="field">${t("member")}<select id="cm">${free}</select></label>
+    <label class="field">${t("amount")}: <b id="cav" style="color:var(--fg)"></b><input id="ca" type="range" min="0" max="500000" step="1000" value="30000"></label>
+    <div class="row"><label class="field">${t("months")}<select id="cmo">${[1,2,3,4,5,6,9,12].map(x=>`<option${x===3?" selected":""}>${x}</option>`).join("")}</select></label><label class="field">${t("rate")}<input id="cr" type="number" min="0" max="50" step="0.5" value="10" style="width:100px"></label></div>
+   </div>
+   <div class="grid" style="gap:10px"><dl class="res" id="cres"></dl><div id="cmsg"></div><button class="btn" type="button" id="issue">${t("issue")}</button></div></div></div>
+  <div class="card"><div class="row"><input id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}" style="flex:1 1 200px"><select id="sf" aria-label="${t("status")}"><option value="">${t("status")}: ${t("all")}</option>${["st_active","st_soon","st_overdue","st_paid"].map(k=>`<option value="${k}">${t(k)}</option>`).join("")}</select></div>
+  <div class="tw"><table><thead><tr><th>${t("member")}</th><th class="n">${t("principal")}</th><th class="n">${t("total_due")}</th><th>${t("due")}</th><th class="n">${t("balance")}</th><th>${t("status")}</th><th>${t("pay")}</th></tr></thead><tbody id="lb"></tbody></table></div></div>`;
+}
+function calcUpdate(){
+  const mid=+$("cm").value,e=elig(mid),a=+$("ca").value,n=+$("cmo").value,r=+$("cr").value||0;
+  state.pick=mid;
+  const maxSlide=Math.max(1000,Math.ceil(Math.max(cash(),e.max)/1000)*1000);
+  const sl=$("ca");if(+sl.max!==maxSlide){sl.max=maxSlide}
+  $("cav").textContent=money(a);
+  const total=a*(1+r/100),int=total-a;
+  $("cres").innerHTML=`<dt>${t("interest")}</dt><dd>${money(int)}</dd><dt>${t("total_due")}</dt><dd>${money(total)}</dd><dt>${t("monthly")}</dt><dd>${money(total/n)}</dd><dt>${t("score")}</dt><dd><span class="pill ${lvCls(e.level)}">${e.score} · ${t("lv_"+e.level)}</span></dd><dt>${t("max_loan")}</dt><dd>${money(e.max)}</dd>`;
+  let msg="",ok=true;
+  if(a<=0){msg=`<div class="msg bad">${t("e_amt")}</div>`;ok=false}
+  else if(e.open){msg=`<div class="msg bad">${t("e_open")}</div>`;ok=false}
+  else if(a>cash()){msg=`<div class="msg bad">${t("e_cash",{a:money(cash())})}</div>`;ok=false}
+  else if(a>e.max)msg=`<div class="msg warn">${t("w_rec",{m:money(e.max)})}</div>`;
+  else msg=`<div class="msg good">${t("ok_loan")}</div>`;
+  $("cmsg").innerHTML=msg;$("issue").disabled=!ok;
+}
+function fillLoans(){
+  const q=($("q")?.value||"").toLowerCase(),f=$("sf")?.value||"";
+  const rows=D.loans.filter(l=>nm(l.m).toLowerCase().includes(q)&&(!f||loanStatus(l)[1]===f)).sort((a,b)=>b.id-a.id);
+  $("lb").innerHTML=rows.length?rows.map(l=>{const[c,k]=loanStatus(l),b=bal(l),r=b/totalDue(l);
+    const bc=b<=0?"good":(isOver(l)||r>.5)?(isOver(l)?"bad":"warn"):"good";
+    return `<tr><td>${esc(nm(l.m))}</td><td class="n">${money(l.principal)}</td><td class="n">${money(totalDue(l))}</td><td>${ds(l.due)}</td><td class="n t-${bc}">${money(b)}</td><td><span class="pill ${c}">${t(k)}</span></td><td>${b>0?`<span class="row" style="flex-wrap:nowrap"><input type="number" min="1" max="${Math.ceil(b)}" value="${Math.ceil(Math.min(b,10000))}" style="width:96px" aria-label="${t("amount")}" data-pi="${l.id}"><button class="btn" type="button" data-pay="${l.id}">${t("pay")}</button></span>`:""}</td></tr>`}).join(""):`<tr><td colspan="7" class="empty">${t("none")}</td></tr>`;
+}
+/* ---------- contributions ---------- */
+function contribTab(){
+  const opts=D.members.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join("");
+  const ms=last6();
+  return `<div class="card"><h2>${t("add_contrib")}</h2><div class="row"><select id="km" aria-label="${t("member")}">${opts}</select><input id="ka" type="number" min="1" value="10000" style="width:130px" aria-label="${t("amount")}"><button class="btn" type="button" id="addc">${t("add")}</button></div></div>
+  <div class="card"><div class="row"><input id="q" type="search" placeholder="${t("search")}" aria-label="${t("search")}" style="flex:1 1 200px"><select id="mf" aria-label="${t("date")}"><option value="">${t("date")}: ${t("all")}</option>${ms.map(x=>`<option value="${x.k}">${mname(x.i)}</option>`).join("")}</select></div>
+  <div class="tw"><table><thead><tr><th>${t("date")}</th><th>${t("member")}</th><th class="n">${t("amount")}</th></tr></thead><tbody id="kb"></tbody><tfoot><tr><th colspan="2">${t("total")}</th><th class="n" id="kt"></th></tr></tfoot></table></div></div>`;
+}
+function fillContrib(){
+  const q=($("q")?.value||"").toLowerCase(),f=$("mf")?.value||"";
+  const rows=D.contribs.filter(c=>nm(c.m).toLowerCase().includes(q)&&(!f||ymk(c.date)===+f)).sort((a,b)=>b.date-a.date||b.id-a.id);
+  $("kb").innerHTML=rows.length?rows.map(c=>`<tr><td>${ds(c.date)}</td><td>${esc(nm(c.m))}</td><td class="n">${money(c.amount)}</td></tr>`).join(""):`<tr><td colspan="3" class="empty">${t("none")}</td></tr>`;
+  $("kt").textContent=money(sum(rows,c=>c.amount));
+}
+/* ---------- shell ---------- */
+function alerts(){
+  const a=[];
+  D.loans.filter(l=>!l.closedOn).forEach(l=>{
+    if(isOver(l))a.push({id:"o"+l.id,c:"bad",x:nm(l.m)+" — "+t("al_overdue",{d:ds(l.due),b:money(bal(l)),f:money(fine(l))})});
+    else if((l.due-T0)/86400000<=7)a.push({id:"s"+l.id,c:"warn",x:nm(l.m)+" — "+t("al_soon",{d:ds(l.due),b:money(bal(l))})});
+  });
+  $("alerts").innerHTML=a.filter(x=>!state.alertsOff[x.id]).map(x=>`<div class="alert ${x.c}"><span>${esc(x.x)}</span><button type="button" data-ax="${x.id}" aria-label="${t("clear")}">×</button></div>`).join("");
+}
+function shell(){
+  $("sub").textContent=t("sub");$("reset").textContent=t("reset");$("dl").textContent=t("dl");$("foot").textContent=t("foot");
+  const tabs=[["dash","dash"],["members","members"],["loans","loans"],["contribs","contribs"]];
+  $("tabs").innerHTML=tabs.map(x=>`<button type="button" role="tab" data-tab="${x[0]}" aria-selected="${state.tab===x[0]}">${t(x[1])}</button>`).join("");
+  const m=$("main");
+  m.style.cssText="display:flex;flex-direction:column;gap:12px";
+  m.innerHTML=state.tab==="dash"?dashboard():state.tab==="members"?membersTab():state.tab==="loans"?loansTab():contribTab();
+  if(state.tab==="members")fillMembers();
+  if(state.tab==="loans"){fillLoans();calcUpdate()}
+  if(state.tab==="contribs")fillContrib();
+  alerts();
+}
+document.addEventListener("click",e=>{
+  const g=s=>e.target.closest(s);let x;
+  if(x=g("[data-tab]")){state.tab=x.dataset.tab;state.sel=null;shell();return}
+  if(x=g(".bar")){state.sel={c:x.dataset.c,i:+x.dataset.i,s:+x.dataset.s};shell();$("detail")?.scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  if(x=g("[data-top]")){state.sel={c:"top",id:+x.dataset.top};shell();return}
+  if(g("[data-clear]")){state.sel=null;shell();return}
+  if(x=g("[data-ax]")){state.alertsOff[x.dataset.ax]=1;alerts();return}
+  if(x=g("[data-mem]")){state.memSel=+x.dataset.mem;fillMembers();return}
+  if(x=g("[data-pay]")){const id=+x.dataset.pay,l=D.loans.find(z=>z.id===id),v=Math.round(+document.querySelector(`[data-pi="${id}"]`).value);
+    if(v>0){const pay=Math.min(v,Math.ceil(bal(l)));l.repaid+=pay;if(bal(l)<=0)l.closedOn=new Date(T0);toast("t_pay",{a:money(pay)});fillLoans();calcUpdate();alerts()}return}
+  if(g("#issue")){const mid=+$("cm").value,a=+$("ca").value,n=+$("cmo").value,r=+$("cr").value||0;
+    D.loans.push({id:D.nid.l++,m:mid,principal:a,rate:r,issued:new Date(T0),due:addMonths(T0,n),repaid:0,closedOn:null});toast("t_loan",{a:money(a),n:nm(mid)});fillLoans();calcUpdate();alerts();return}
+  if(g("#addc")){const mid=+$("km").value,a=Math.round(+$("ka").value);if(a>0){D.contribs.push({id:D.nid.c++,m:mid,amount:a,date:new Date(T0)});toast("t_contrib",{a:money(a),n:nm(mid)});fillContrib()}return}
+  if(g("#addm")){const v=$("nn").value.trim();if(v){D.members.push({id:D.nid.m++,name:v.slice(0,40),phone:"—"});$("nn").value="";toast("t_member",{n:v.slice(0,40)});fillMembers()}return}
+  if(g("#reset")){seed();state.sel=null;state.memSel=null;state.alertsOff={};toast("t_reset");shell()}
+});
+document.addEventListener("input",e=>{
+  const i=e.target.id;
+  if(i==="q"||i==="lf"||i==="sf"||i==="mf"){state.tab==="members"?fillMembers():state.tab==="loans"?fillLoans():fillContrib()}
+  else if(["cm","ca","cmo","cr"].includes(i))calcUpdate();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const x=e.target.closest(".bar,[data-mem]");if(x&&x!==document.activeElement.closest("button")){e.preventDefault();x.dispatchEvent(new MouseEvent("click",{bubbles:true}))}}});
+const tip=$("tip");
+document.addEventListener("mousemove",e=>{const x=e.target.closest("[data-tip]");if(!x){tip.style.display="none";return}tip.textContent=x.dataset.tip;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-250)+"px";tip.style.top=(e.clientY+14)+"px"});
+document.addEventListener("mouseleave",()=>tip.style.display="none");
+$("lang").addEventListener("change",e=>{state.lang=e.target.value;document.documentElement.lang=state.lang==="rw"?"rw":"en";shell()});
+seed();shell();
+(async()=>{try{const d=await Promise.race([claude.use("downloads"),new Promise(r=>setTimeout(()=>r(null),8000))]);if(!d)return;$("dl").hidden=false;
+$("dl").addEventListener("click",async()=>{try{await d.save({filename:"Ikimina_Manager_Demo.html",data:new TextEncoder().encode(SRC)});toast("dl_ok")}catch(e){toast("dl_no")}})}catch(e){}})();
+</script>
