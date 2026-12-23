@@ -17,4 +17,3 @@ A Java Swing desktop inventory management app built with Maven and backed by XAM
 1. Start **MySQL** in XAMPP and create `corpstock_db` with the `firms`, `staff`, `products`, and `stock_movements` tables.
 2. Update the database credentials in `DatabaseConnection.java` if needed.
 3. Open the project in NetBeans and run `CorpStock.java`.
-```[cite: 1, 2, 3, 4, 5, 6, 7, 8]
