@@ -32,7 +32,7 @@ src/main/java/edu/unibank/
     └── SecurityUtil.java         # SHA-256 salted PIN hashing
 ```
 
-## Demo Student Accounts (Auto-Seeded on First Launch)
+## Demo Student Accounts (filled initial values for the First Launch)
 
 | Student ID | Name | PIN | Starting Balance | Notes |
 | --- | --- | --- | --- | --- |
