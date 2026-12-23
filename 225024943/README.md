@@ -10,12 +10,11 @@ A Java Swing desktop inventory management app built with Maven and backed by XAM
 - Staff and firm profile management
 
 ## Stack
-- Java (JDK 27), Swing (NetBeans), Maven (`maven-jar-plugin`, `maven-shade-plugin`)
+- Java (JDK 27), Swing (NetBeans), Maven
 - MySQL via XAMPP (`corpstock_db`) and `mysql-connector-j` 8.4.0
 
-## Setup & Run
-1. Start **MySQL** in XAMPP and import/create `corpstock_db` with your `firms`, `staff`, `products`, and `stock_movements` tables.
-2. Check your database credentials in `DatabaseConnection.java`.
-3. Build the shaded JAR:
-   ```bash
-   mvn clean package
+## Setup
+1. Start **MySQL** in XAMPP and create `corpstock_db` with the `firms`, `staff`, `products`, and `stock_movements` tables.
+2. Update the database credentials in `DatabaseConnection.java` if needed.
+3. Open the project in NetBeans and run `CorpStock.java`.
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8]
