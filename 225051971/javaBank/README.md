@@ -2,7 +2,7 @@
 
 A KISS, beginner-friendly **Java Swing (`JFrame`) + MVC + SQLite JDBC** desktop banking simulator built with Maven so it opens and runs seamlessly in both **Apache NetBeans IDE** and **VS Code**.
 
-## Project Architecture (KISS MVC)
+## Project Architecture (MVC)
 
 ```text
 src/main/java/edu/unibank/
