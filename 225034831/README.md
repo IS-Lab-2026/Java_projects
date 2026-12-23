@@ -31,13 +31,7 @@ test/ikimina/ControllerTest.java         automated checks (40)
 android/                                 Android Studio project (VIEWS for phones)
   app/src/main/java/ikimina/model        copy of src/ikimina/model
   app/src/main/java/ikimina/controller   copy of src/ikimina/controller
-  app/src/main/java/ikimina/android      Android screens
-```
-If you change `model` or `controller`, copy them again into the Android project:
-```bash
-rm -rf android/app/src/main/java/ikimina/model android/app/src/main/java/ikimina/controller
-cp -r src/ikimina/model src/ikimina/controller android/app/src/main/java/ikimina/
-```
+  ```
 
 ## Desktop: build and run (JDK 17+)
 ```bash
