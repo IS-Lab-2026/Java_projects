@@ -12,8 +12,7 @@ FOLDER
 Documentation/   project documentation (PDF to submit, Word to edit)
 src/             desktop app: model, controller, view (MVC)
 test/            automated tests
-android/         Android Studio project (open this folder in Android Studio, not VS Code)
 ikimina.jar      runnable desktop app: java -jar ikimina.jar
 
 
-NOTE: the Android phone project is a separate download (Ikimina_Android_Project.zip) so that VS Code does not try to import it. Open that one in Android Studio.
+
