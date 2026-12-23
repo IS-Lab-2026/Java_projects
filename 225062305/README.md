@@ -5,9 +5,9 @@ Java project
 A Java desktop application for managing Ikibina savings rounds, member records, contributions, and payouts using an MVC-style layout backed by MySQL (`ikibina_db`).
 
 ## Project Structure
-- `src/ikibina/` — `IkibinaApp.java`, `IkibinaManager.java`, `Member.java`
-- `src/com/mycompany/ikibinanamager/` — `DatabaseConnection.java`, `IkibinaDAO.java`, `IkibinaFrame.java`, `TableHeaderStyler.java`
-- `database/ikibina_db.sql` — Database schema / setup script for `ikibina_db`
+- `src/ikibina/`:`IkibinaApp.java`, `IkibinaManager.java`, `Member.java`
+- `src/com/mycompany/ikibinanamager/`:`DatabaseConnection.java`, `IkibinaDAO.java`, `IkibinaFrame.java`, `TableHeaderStyler.java`
+- `database/ikibina_db.sql` : Database schema / setup script for `ikibina_db`
 
 ## Setup 
 1. Import and run `database/ikibina_db.sql` in MySQL to create `ikibina_db`.
