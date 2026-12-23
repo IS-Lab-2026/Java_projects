@@ -1,0 +1,176 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="3" />
+    <Property name="title" type="java.lang.String" value="Tailoring Management - Production" />
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
+    <SyntheticProperty name="generateCenter" type="boolean" value="false" />
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" attributes="0" groupAlignment="0">
+        <Group type="102" attributes="0" alignment="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Group type="102" attributes="0">
+              <Component id="title" min="-2" pref="692" max="-2" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="labelOrder" min="-2" pref="170" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="orders" min="-2" pref="510" max="32767" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="current" min="-2" pref="692" max="-2" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="labelStatus" min="-2" pref="170" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="status" min="-2" pref="510" max="32767" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="labelNotes" min="-2" pref="170" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="notes" min="-2" pref="510" max="32767" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="save" min="-2" pref="145" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="clear" min="-2" pref="145" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="refresh" min="-2" pref="145" max="-2" attributes="0" />
+              <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+              <Component id="back" min="-2" pref="145" max="-2" attributes="0" />
+            </Group>
+            <Group type="102" attributes="0">
+              <Component id="scroll" min="-2" pref="692" max="32767" attributes="0" />
+            </Group>
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" attributes="0" groupAlignment="0">
+        <Group type="102" attributes="0" alignment="0">
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="title" min="-2" pref="32" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="labelOrder" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="orders" min="-2" pref="32" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="current" min="-2" pref="32" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="labelStatus" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="status" min="-2" pref="32" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="labelNotes" min="-2" pref="32" max="-2" attributes="0" />
+            <Component id="notes" min="-2" pref="32" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="save" min="-2" pref="34" max="-2" attributes="0" />
+            <Component id="clear" min="-2" pref="34" max="-2" attributes="0" />
+            <Component id="refresh" min="-2" pref="34" max="-2" attributes="0" />
+            <Component id="back" min="-2" pref="34" max="-2" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="12" max="-2" attributes="0" />
+          <Group type="103" attributes="0" groupAlignment="0">
+            <Component id="scroll" min="-2" pref="220" max="32767" attributes="0" />
+          </Group>
+          <EmptySpace min="-2" pref="20" max="-2" attributes="0" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="title">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Production Management" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="labelOrder">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Select order" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="orders" />
+    <Component class="javax.swing.JLabel" name="current">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Current status" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JLabel" name="labelStatus">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Next status" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="status" />
+    <Component class="javax.swing.JLabel" name="labelNotes">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Notes" />
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="notes" />
+    <Component class="javax.swing.JButton" name="save">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Update status" />
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="saveActionPerformed" />
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="clear">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Clear notes" />
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="clearActionPerformed" />
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="refresh">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Refresh" />
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="refreshActionPerformed" />
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="back">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Back" />
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="backActionPerformed" />
+      </Events>
+    </Component>
+    <Container class="javax.swing.JScrollPane" name="scroll">
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+      <SubComponents>
+        <Component class="javax.swing.JTable" name="table" />
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

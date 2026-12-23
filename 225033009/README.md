@@ -1,1 +1,12 @@
+# Tailoring Management — integrated classroom version
+Java 17, Maven, NetBeans 25, Swing, MySQL JDBC. Existing seven-table schema is required; no schema changes or data deletion.
 
+1. Extract into a new directory, open project in NetBeans, retain TAILORING_DB_PASSWORD environment variable and existing tailoring_app permissions. Clean and Build.
+2. Before F6, open AuthDAO.java and Run File (Shift+F6). If users table is empty, choose a private password of at least 10 characters for username admin. If users already exist, bootstrap refuses; existing hashes must use this application's format. The old admin123 login is removed.
+3. Run project and log in. Dashboard Tools menu lists orders, payments and production history; administrators can create staff/admin accounts. Staff have access to business modules. No account editing/deactivation in this version.
+4. Customers, measurements and orders use existing model/DAO classes. Order IDs are available in Orders and Tools. Payment accepts order ID, decimal amount, and exact method Cash, Mobile Money or Bank Transfer. Receipt printing is offered immediately after saving. Do not repeat a payment if printing fails; check history first.
+5. Production accepts order ID and next status: Pending -> Cutting -> Sewing -> Finishing -> Ready -> Delivered. Unpaid Pending orders may be Cancelled. Report accepts ISO dates YYYY-MM-DD, shows order value/current balance for orders dated in range and payments received in range; printable.
+6. Test with sample data: create customer, measurements, order, partial payment, reject overpayment, advance production, generate report, create staff, log out and log in. Verify database rows and Design view.
+
+## Architecture
+GUI_main launches Welcome; Login uses AuthDAO (salted PBKDF2-HMAC-SHA256); Dashboard navigates to JFrame forms. CustomerModel/DAO, MeasurementModel/DAO and OrderModel/DAO handle data; BusinessDAO handles payments, production, history and reports. DatabaseConnection uses JDBC and environment credentials. Existing .form files retained. Dashboard Tools menu and dialogs are runtime-created, not editable through Design; edit their Java code. This is a classroom application, not production-grade access control: database credentials are shared by desktop clients. No refunds, receipt reprints, full account CRUD or automatic dashboard refresh while open. Java compilation verified; live database and GUI Builder not tested here.
