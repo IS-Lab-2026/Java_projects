@@ -34,14 +34,23 @@ The project contains 16 Java files:
 
 
 Java        : Implements application logic.
+
 Java Swing  : Creates graphical user interfaces.
+
 JFrame      : Creates application windows.
+
 NetBeans    : Develops and runs Java applications.
+
 MariaDB     : Stores application information.
+
 XAMPP       : Runs the local database server.
+
 phpMyAdmin  : Manages database tables.
+
 JDBC        : Connects Java to the database.
+
 Maven       : Manages dependencies and project builds.
+
 SQL         : Manages database records.
 
 
