@@ -1,4 +1,4 @@
-Campus Lost and Found Matching System
+     Campus Lost and Found Matching System
 
 This is my Java desktop project for managing lost and found items on campus. Users can record lost or found items, search for them, match a lost item with a found item, and mark items as returned. Everything is saved in a MySQL database so the data stays there even after closing the app.
 
