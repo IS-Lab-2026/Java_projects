@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Smart Student Attendance Management System" version="1.0">
+  <title>Smart Student Attendance Management System</title>
+  <project_type>Desktop-based student attendance management application</project_type>
+  <description>A Java Swing application designed to help administrators and lecturers manage classes, student records, daily attendance, and attendance history.</description>
+  <development_environment>NetBeans IDE</development_environment>
+  <developer>
+    <name>[Insert your full name]</name>
+    <institution>[Insert your institution]</institution>
+    <department_or_program>[Insert your department or program]</department_or_program>
+    <academic_year>[Insert academic year]</academic_year>
+  </developer>
+  <technologies>
+    <technology name="Java">
+      <purpose>Application programming language</purpose>
+    </technology>
+    <technology name="Java Swing and AWT">
+      <purpose>Desktop graphical user interface</purpose>
+    </technology>
+    <technology name="JDBC">
+      <purpose>Database connectivity</purpose>
+    </technology>
+    <technology name="MySQL-compatible database">
+      <purpose>Persistent storage for users, classes, students, and attendance</purpose>
+    </technology>
+    <technology name="PBKDF2WithHmacSHA256">
+      <purpose>Password hashing</purpose>
+    </technology>
+    <technology name="NetBeans IDE">
+      <purpose>Development environment</purpose>
+    </technology>
+  </technologies>
+  <functionalities>
+    <feature>User login with individual accounts</feature>
+    <feature>Role-based access for administrators and lecturers</feature>
+    <feature>Administrator account management, including lecturer account creation and password reset</feature>
+    <feature>Class creation, editing, and deletion</feature>
+    <feature>Student registration, editing, searching, and deletion</feature>
+    <feature>Attendance marking using Present, Absent, and Late statuses</feature>
+    <feature>Attendance history viewing</feature>
+    <feature>Dashboard attendance summaries</feature>
+    <feature>Student search by registration number, name, or course</feature>
+    <feature>Lecturer access limited to their own classes</feature>
+    <feature>Password change and password recovery features</feature>
+    <feature>Attendance date selection that prevents future dates</feature>
+  </functionalities>
+  <user_roles>
+    <role name="ADMIN">
+      <responsibilities>Manage user accounts, create or reset lecturer accounts, and access administrative class-management functions.</responsibilities>
+    </role>
+    <role name="LECTURER">
+      <responsibilities>Use an individual account to manage assigned classes and students, record attendance, review attendance history, and change their password.</responsibilities>
+    </role>
+  </user_roles>
+  <database>
+    <engine>MySQL-compatible relational database</engine>
+    <connection>Configured through the project's DatabaseConnection.java class.</connection>
+    <tables>
+      <table name="users">
+        <field>user_id</field>
+        <field>username</field>
+        <field>password_hash</field>
+        <field>role</field>
+        <field>recovery question and answer fields used by the login/password-recovery workflow</field>
+      </table>
+      <table name="classes">
+        <field>class_id</field>
+        <field>class_name</field>
+        <field>description</field>
+        <field>year_of_study</field>
+        <field>user_id</field>
+      </table>
+      <table name="students">
+        <field>student_id</field>
+        <field>registration_number</field>
+        <field>full_name</field>
+        <field>course</field>
+        <field>class_id</field>
+      </table>
+      <table name="attendance">
+        <field>student_id</field>
+        <field>attendance_date</field>
+        <field>status</field>
+      </table>
+    </tables>
+    <attendance_unique_key>A unique constraint on (student_id, attendance_date) is required for the attendance upsert operation.</attendance_unique_key>
+    <ownership_rule>Class-related operations use lecturer ownership conditions so lecturers work with their own classes.</ownership_rule>
+  </database>
+  <security>
+    <password_storage>Passwords are hashed using PBKDF2WithHmacSHA256 with a salt and 120,000 iterations.</password_storage>
+    <account_policy>Each administrator or lecturer should use an individual account. Accounts should not be shared.</account_policy>
+  </security>
+  <project_files>
+    <file name="WelcomeGUI.java">
+      <description>Welcome screen and Get Started entry point.</description>
+    </file>
+    <file name="LoginGUI.java">
+      <description>Login interface and password-recovery workflow; can also be run directly.</description>
+    </file>
+    <file name="MainGUI.java">
+      <description>Main dashboard and core class, student, and attendance operations.</description>
+    </file>
+    <file name="StudentDAO.java">
+      <description>Student data-access helper.</description>
+    </file>
+    <file name="DatabaseConnection.java">
+      <description>Database connection configuration; ensure this file is included and configured.</description>
+    </file>
+    <file name="README.md">
+      <description>Project documentation and setup guide.</description>
+    </file>
+  </project_files>
+  <installation>
+    <step>Install a compatible Java Development Kit (JDK).</step>
+    <step>Install NetBeans IDE or another Java IDE.</step>
+    <step>Install and start a MySQL-compatible database server.</step>
+    <step>Create the project database and required tables using the database SQL script.</step>
+    <step>Configure the database URL, database name, username, and password in DatabaseConnection.java.</step>
+    <step>Ensure the MySQL JDBC driver is included in the project libraries.</step>
+    <step>Open the project in NetBeans and build the project.</step>
+    <step>Run WelcomeGUI.java as the recommended starting screen, or run LoginGUI.java directly.</step>
+  </installation>
+  <submission_notes>
+    <required_before_submission>Replace the developer placeholders with the correct details. Include DatabaseConnection.java and the SQL database creation script.</required_before_submission>
+    <verification>The database connection class and SQL schema script were not available in the reviewed project materials. Confirm their actual contents and table definitions before running or submitting the project.</verification>
+    <format_note>This XML file documents the project. It does not convert Java source code into XML or replace the original NetBeans project files.</format_note>
+  </submission_notes>
+</project>
