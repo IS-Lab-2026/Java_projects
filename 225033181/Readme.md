@@ -1006,6 +1006,3 @@ Three frames have matching .form files:
 - RecordSales.java
 
 The other six frames are designed through Java code.
-
-
-========================================================
