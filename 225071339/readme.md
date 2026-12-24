@@ -1,6 +1,7 @@
  Movie Ticket Booking System
 
  About the Project
+
 The Movie Ticket Booking System is a Java desktop application that makes booking movie tickets easier and faster. It allows customers to browse movies, view showtimes, select seats and book tickets without having to stand in long queues.
 
  Technologies Used
@@ -25,6 +26,7 @@ Customer
 - View booking history.
 
  Architecture
+
 The project uses MVC (Model-View-Controller) to organize the application into different components, making the code easier to manage and maintain.
 
 DAO classes are used to handle database operations.
