@@ -1,12 +1,100 @@
-# Tailoring Management — integrated classroom version
-Java 17, Maven, NetBeans 25, Swing, MySQL JDBC. Existing seven-table schema is required; no schema changes or data deletion.
+Tailoring Management System
 
-1. Extract into a new directory, open project in NetBeans, retain TAILORING_DB_PASSWORD environment variable and existing tailoring_app permissions. Clean and Build.
-2. Before F6, open AuthDAO.java and Run File (Shift+F6). If users table is empty, choose a private password of at least 10 characters for username admin. If users already exist, bootstrap refuses; existing hashes must use this application's format. The old admin123 login is removed.
-3. Run project and log in. Dashboard Tools menu lists orders, payments and production history; administrators can create staff/admin accounts. Staff have access to business modules. No account editing/deactivation in this version.
-4. Customers, measurements and orders use existing model/DAO classes. Order IDs are available in Orders and Tools. Payment accepts order ID, decimal amount, and exact method Cash, Mobile Money or Bank Transfer. Receipt printing is offered immediately after saving. Do not repeat a payment if printing fails; check history first.
-5. Production accepts order ID and next status: Pending -> Cutting -> Sewing -> Finishing -> Ready -> Delivered. Unpaid Pending orders may be Cancelled. Report accepts ISO dates YYYY-MM-DD, shows order value/current balance for orders dated in range and payments received in range; printable.
-6. Test with sample data: create customer, measurements, order, partial payment, reject overpayment, advance production, generate report, create staff, log out and log in. Verify database rows and Design view.
+Java Swing Desktop Application
 
-## Architecture
-GUI_main launches Welcome; Login uses AuthDAO (salted PBKDF2-HMAC-SHA256); Dashboard navigates to JFrame forms. CustomerModel/DAO, MeasurementModel/DAO and OrderModel/DAO handle data; BusinessDAO handles payments, production, history and reports. DatabaseConnection uses JDBC and environment credentials. Existing .form files retained. Dashboard Tools menu and dialogs are runtime-created, not editable through Design; edit their Java code. This is a classroom application, not production-grade access control: database credentials are shared by desktop clients. No refunds, receipt reprints, full account CRUD or automatic dashboard refresh while open. Java compilation verified; live database and GUI Builder not tested here.
+1. Project Description
+
+Tailoring Management System is a desktop application developed to help tailoring businesses manage customers, measurements, orders, payments, and production activities in one system.
+
+The application provides a centralized way to organize tailoring operations and track customer orders from registration to delivery.
+
+2. Technologies Used
+
+* Java 17
+* Java Swing
+* Apache Maven
+* MySQL / MariaDB
+* JDBC
+* NetBeans IDE 25
+
+3. Main Features
+
+* Customer Management: Register and manage customer information.
+* Measurement Management: Record and manage customer measurements.
+* Order Management: Create and track tailoring orders.
+* Payment Management: Record payments and monitor outstanding balances.
+* Production Management: Track order progress through production stages.
+* Reports: Generate reports showing order values and payment information.
+* User Authentication: Login system with administrator and staff roles.
+
+4. Production Workflow
+
+Orders can progress through the following stages:
+
+Pending → Cutting → Sewing → Finishing → Ready → Delivered.
+
+Unpaid pending orders may also be cancelled.
+
+5. System Architecture
+
+The application follows the Model-View-Controller (MVC) architectural approach.
+
+* Model: Handles application data and business objects.
+* View: Provides the graphical user interface using Java Swing forms.
+* Controller: Handles application actions and communication between the interface and data operations.
+* DAO: Manages database operations.
+
+6. Database
+
+The application uses a MySQL database named tailoring_management.
+
+The database backup is available in:
+
+database/tailoring_management.sql
+
+The database contains seven main tables:
+
+1. Customers
+2. Measurements
+3. Orders
+4. Order Measurements
+5. Payments
+6. Production History
+7. Users
+
+7. Installation and Setup
+
+1. Install JDK 17, Maven, NetBeans IDE, and MySQL or MariaDB.
+2. Download or clone this repository.
+3. Import database/tailoring_management.sql into your database server.
+4. Configure the database connection and create the required database user with appropriate permissions.
+5. Set the TAILORING_DB_PASSWORD environment variable to the database user’s password.
+6. Open the project in NetBeans.
+7. Select Clean and Build.
+8. Open AuthDAO.java and run the file using Shift + F6 to create the initial administrator account if the users table is empty.
+9. Run the main project and log in.
+
+The initial administrator account uses the username admin. Choose a private password of at least 10 characters during setup.
+
+8. Project Structure
+
+TailoringManagement/
+│
+├── database/
+│   └── tailoring_management.sql
+│
+├── src/
+│   └── main/
+│       └── java/
+│           └── com/mycompany/tailoringmanagement/
+│
+├── pom.xml
+├── README.md
+└── README_FIRST.md
+
+9. Conclusion
+
+The Tailoring Management System provides a computerized solution for managing daily tailoring activities. It brings customer records, measurements, orders, payments, and production tracking together in one application, helping improve organization and business operations.
+
+Project: Tailoring Management System
+Platform: Java Swing Desktop Application
