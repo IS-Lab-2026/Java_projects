@@ -1,6 +1,0 @@
-The lib folder contains the unmodified MariaDB Connector/J 4.0.0 runtime JAR.
-MariaDB Connector/J is distributed under the GNU Lesser General Public License,
-version 2.1 or later. Its license and corresponding source JAR are in this folder.
-
-Release source: https://github.com/mariadb-corporation/mariadb-connector-j/tree/4.0.0
-Maven artifacts: https://repo.maven.apache.org/maven2/org/mariadb/jdbc/mariadb-java-client/4.0.0/
