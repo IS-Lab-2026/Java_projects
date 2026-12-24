@@ -37,6 +37,7 @@ DAO classes are used to handle database operations.
 5. Run the application from NetBeans.
 
  Note
+
 Payments are simulated. The system records the selected payment method and payment status but does not transfer real money.
 
 
