@@ -1,7 +1,7 @@
                REG NO : 225033181
                Names: DUSINGIZIMANA Edinamique
               
-              PHARMACY MANAGEMENT SYSTEM
+               PHARMACY MANAGEMENT SYSTEM
                 
 
 
@@ -904,9 +904,9 @@ Example:
 JButton loginButton = Theme.primary("Login");
 
 
-========================================================
+
 7. HOW ALL JAVA CLASSES WORK TOGETHER
-========================================================
+
 
 EXAMPLE: RECORDING A SALE
 
