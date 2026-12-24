@@ -1,7 +1,8 @@
                REG NO : 225033181
                Names: DUSINGIZIMANA Edinamique
+              
               PHARMACY MANAGEMENT SYSTEM
-                 PROJECT SUMMARY
+                
 
 
 1. PROJECT OVERVIEW
