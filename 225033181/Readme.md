@@ -3,9 +3,9 @@
               PHARMACY MANAGEMENT SYSTEM
                  PROJECT SUMMARY
 
-========================================================
+
 1. PROJECT OVERVIEW
-========================================================
+
 
 The Pharmacy Management System is a Java desktop
 application used to manage medicines, available stock,
@@ -30,9 +30,8 @@ The project contains 16 Java files:
 - 7 supporting Java classes
 
 
-========================================================
 2. TECHNOLOGIES USED
-========================================================
+
 
 Java        : Implements application logic.
 Java Swing  : Creates graphical user interfaces.
@@ -46,9 +45,8 @@ Maven       : Manages dependencies and project builds.
 SQL         : Manages database records.
 
 
-========================================================
+
 3. USER ACCOUNTS AND RESPONSIBILITIES
-========================================================
 
 ADMINISTRATOR
 
@@ -82,9 +80,8 @@ Responsibilities:
 These are the default accounts for a new installation.
 
 
-========================================================
 4. GENERAL SYSTEM WORKFLOW
-========================================================
+
 
 1. The application starts from Welcome.java.
 
@@ -112,9 +109,8 @@ These are the default accounts for a new installation.
     to the Welcome page.
 
 
-========================================================
+
 5. EXPLANATION OF ALL JFRAME CLASSES
-========================================================
 
 --------------------------------------------------------
 5.1 Welcome.java
@@ -605,9 +601,8 @@ Medicines linked to existing sales are protected
 from deletion by foreign key constraints.
 
 
-========================================================
+
 6. SUPPORTING JAVA CLASSES
-========================================================
 
 --------------------------------------------------------
 6.1 Database.java
@@ -895,9 +890,8 @@ Theme.java
 Controls the graphical appearance of the interface.
 
 
-========================================================
+
 8. DATABASE STRUCTURE
-========================================================
 
 Database Name: pharmacy_db
 
@@ -954,9 +948,8 @@ Stores sales transactions.
 - total_price     Total amount
 - sale_datetime   Date and time
 
-========================================================
+
 9. JAVA SWING COMPONENTS
-========================================================
 
 JFrame          : Creates windows.
 JPanel          : Groups components.
@@ -975,9 +968,9 @@ DefaultTableModel: Manages table records.
 Timer           : Repeats operations at intervals.
 SwingWorker     : Performs background operations.
 
-========================================================
+
 10. CONFIGURATION FILES
-========================================================
+
 
 database.properties
 
