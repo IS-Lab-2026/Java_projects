@@ -1,6 +1,5 @@
 # Umutungo Land Payment & Record Tracker
 
-- **Student Reg:** 225041999
 - **Stack:** Java (Maven), Swing, JDBC, MySQL (`umutungo_db`)
 
 ## Features
