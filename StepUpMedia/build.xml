@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NetBeans uses this file to build and run the project. You do not need to change it. -->
+<project name="StepUpMedia" default="default" basedir=".">
+    <description>Builds, tests, and runs the project StepUpMedia.</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>
