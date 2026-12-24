@@ -996,7 +996,6 @@ Main information:
 
 
 12. JAVA SWING COMPONENTS
-========================================================
 
 JFrame
 Creates application windows.
