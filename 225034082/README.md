@@ -42,11 +42,6 @@ Orders are entered by staff (a Sales Officer) on behalf of customers. Customers 
    If NetBeans complains about the Java version, open `pom.xml` and change `maven.compiler.release`
    (17) to the JDK version you use.
 
-### Desktop icon (optional)
-1. Do **Clean and Build** first (it creates `target/SCM-1.0-SNAPSHOT.jar`).
-2. Double-click `Create-Desktop-Icon.bat`. An **SCM** icon appears on your Desktop.
-3. Start MySQL in XAMPP, then double-click the SCM icon.
-
 ## 4. Logging in
 
 There is no self-registration: only the Admin can create accounts (the system controls stock and money).
@@ -133,24 +128,16 @@ This cannot be undone. To keep only the admin, then open the **SQL** tab (with `
 DELETE FROM users WHERE username <> 'admin';
 ```
 
-## 11. After you receive a new version
-
-1. Extract the new zip into a **fresh folder** and open that folder in NetBeans (not an old copy).
-2. Right-click SCM -> **Clean and Build** -> **Run**.
-3. Check the title bar. It must end with the version, e.g. `SCM - Main Menu  [v1.4]`.
-4. If you use the desktop icon, run `Create-Desktop-Icon.bat` again, otherwise the icon starts the OLD version.
-
-## 12. Troubleshooting
+## 11. Troubleshooting
 
 | Problem | What to do |
 |---------|-----------|
 | "Cannot reach the database" at login | Start **MySQL** in XAMPP (green, port 3306) and make sure `scm_db` was imported |
 | phpMyAdmin says "target machine actively refused it" or "server has gone away" | MySQL is not running. Start it, then open phpMyAdmin in a **new tab** (not Back or Refresh) |
 | MySQL keeps stopping | Always click **Stop** next to MySQL (and Apache) before closing XAMPP or shutting the PC down. Add `D:\xampp` to the antivirus exclusions. Never delete files in `xampp\mysql\data` |
-| Old colours or no version number | You are running an old copy: see section 11 |
 | Wrong username or password | Check caps lock; passwords are case-sensitive. The Admin can reset any password |
 
-## 13. Version history
+## 12. Version history
 
 - **v1.4** - green and beige colours after login; README rewritten
 - **v1.3** - My Account for every role, Rename User, version number in title bars, smaller table font
