@@ -60,22 +60,34 @@ SQL         : Manages database records.
 ADMINISTRATOR
 
 Username : admin
+
 Password : admin123
 
 Responsibilities:
 
 - Add medicine
+  
 - Update medicine
+  
 - View available stock
+
+  
 - Record sales
+
+  
 - View total sales
+
+  
 - Delete medicine
+
+  
 - Logout
 
 
 PHARMACY WORKER
 
 Username : worker1
+
 Password : worker123
 
 Responsibilities:
@@ -131,7 +143,9 @@ The starting window of the application.
 Buttons:
 
 Admin Login  : Opens administrator login.
+
 Worker Login : Opens pharmacy worker login.
+
 Exit         : Terminates the application.
 
 Important methods:
@@ -170,9 +184,16 @@ Authenticates users before accessing the system.
 Components:
 
 - Username field
+  
 - Password field
+
+  
 - Show Password checkbox
+
+  
 - Login button
+
+  
 - Back button
 
 Important methods:
@@ -260,9 +281,13 @@ Input fields:
 Buttons:
 
 Add to stock : Saves medicine information.
+
 Search       : Finds medicines by name.
+
 Refresh      : Retrieves updated records.
+
 Back         : Returns to the main menu.
+
 Logout       : Ends the session.
 
 Important methods:
@@ -306,10 +331,15 @@ Modifies existing medicine information.
 Buttons:
 
 Search  : Finds medicine by name or ID.
+
 Update  : Saves modified information.
+
 Clear   : Resets selection and search.
+
 Refresh : Reloads medicine records.
+
 Back    : Returns to the main menu.
+
 Logout  : Ends the session.
 
 Important methods:
@@ -426,10 +456,15 @@ Input fields:
 Buttons:
 
 Record sale : Saves the transaction.
+
 Search      : Finds available medicines.
+
 Refresh     : Updates stock and sales history.
+
 Back        : Returns to the main menu.
+
 Logout      : Ends the session.
+
 
 Important methods:
 
@@ -727,11 +762,17 @@ Represents an individual sales transaction.
 Attributes:
 
 time      : Transaction date and time
+
 customer  : Customer name
+
 phone     : Customer contact
+
 medicine  : Sold medicine
+
 quantity  : Quantity sold
+
 total     : Total selling amount
+
 worker    : Person who recorded the sale
 
 Important methods:
@@ -961,20 +1002,33 @@ Stores sales transactions.
 9. JAVA SWING COMPONENTS
 
 JFrame          : Creates windows.
+
 JPanel          : Groups components.
+
 JButton         : Performs actions.
+
 JLabel          : Displays information.
+
 JTextField      : Receives text.
+
 JPasswordField  : Receives masked passwords.
+
 JCheckBox       : Selects an option.
+
 JTable          : Displays records.
+
 JComboBox       : Provides dropdown selections.
-JSpinner        : Receives numerical selections.
+
 JScrollPane     : Provides scrolling.
+
 JOptionPane     : Displays messages and confirmations.
+
 JMenuBar        : Displays session controls.
+
 DefaultTableModel: Manages table records.
+
 Timer           : Repeats operations at intervals.
+
 SwingWorker     : Performs background operations.
 
 
