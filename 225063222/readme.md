@@ -90,6 +90,25 @@ Important classes include:
 - `logout.java` – Handles logout confirmation.
 - `DBConnection.java` – Connects the application to MySQL.
 - `Theme.java` – Handles application styling.
+additional:How to Run the Application
+
+##  How to Access the System
+
+### Customer Portal
+1. Launch the SWMS application.
+2. On the login screen, register a new customer account if you do not have one.
+3. Enter your username and password.
+4. After successful authentication, the system opens the Customer Dashboard.
+5. Customers can submit waste reports, view their reports, track collection status, and access collection information.
+
+### Administrator Portal
+1. Launch the SWMS application.
+2. Enter the administrator username and password on the login screen.
+3. The system checks the account role.
+4. After successful authentication, the system opens the Administrator Dashboard.
+5. Administrators can view customer reports, monitor statistics, and update report statuses.
+
+**Note:** Administrator accounts must be created or configured with the administrator role in the database. Regular customer accounts cannot access administrator functions.
 
 ## 8. Security
 
