@@ -1,1 +1,171 @@
+Smart Student Attendance Management System
+Version: 1.0
+Platform: Desktop application
+Language: Java
+User interface: Java Swing
+Database: MySQL-compatible relational database
+Package: gui_is
+1. Project Overview
+The Smart Student Attendance Management System is a Java desktop application designed to help manage student registration, classes, and daily attendance records.
 
+The application provides a graphical interface through which an administrator and lecturers can manage academic records according to their account permissions. Attendance can be recorded as Present, Absent, or Late, and the system provides attendance summaries and individual student attendance history.
+2. Main Features
+- Welcome screen: Introduces the system and provides access to the login page.
+- Individual user accounts: Each administrator or lecturer signs in using their own username and password.
+- Role-based access: The system recognises ADMIN and LECTURER roles.
+- Class management: Create, view, edit, and delete classes. Each class has a name, description, and year of study.
+- Student management: Register students and edit or delete their registration number, full name, and course.
+- Daily attendance: Mark each student Present, Absent, or Late for a selected date.
+- Attendance dashboard: Display the total number of students and the Present, Absent, and Late counts for the selected class and date.
+- Student search: Search within the selected class using a registration number, name, or course.
+- Attendance history: View a selected student's attendance records by date.
+- Date control: The date selector does not allow future dates. It updates to the new current date when the day changes while the application is running.
+- Password management: Users can change their own passwords. The login page also provides password recovery using a recovery question and answer.
+- Administrator account management: The administrator can view registered accounts, create lecturer accounts, and reset lecturer passwords.
+3. User Roles
+Administrator (ADMIN)
+The administrator has system-wide access and can:
+- View classes belonging to different lecturers.
+- Create, edit, and delete classes.
+- Register, edit, and delete students in accessible classes.
+- Record and review attendance.
+- Manage lecturer accounts.
+- Reset lecturer passwords.
+Lecturer (LECTURER)
+Each lecturer uses an individual account. A lecturer can:
+- Create and manage their own classes.
+- Register, edit, and delete students in their own classes.
+- Record attendance for students in their own classes.
+- Search for students and view their attendance history.
+- View attendance dashboard summaries.
+- Change their own password.
+Lecturers are restricted from editing or deleting another lecturer's classes and from managing other users' accounts.
+4. Technologies Used
+- Java: Application programming language.
+- Java Swing / AWT: Graphical user interface.
+- JDBC: Communication between the Java application and the database.
+- MySQL-compatible SQL: Persistent storage of users, classes, students, and attendance.
+- PBKDF2WithHmacSHA256: Password and recovery-answer hashing in the account interface.
+5. Project Files
+The supplied source files include:
+File	Responsibility
+WelcomeGUI.java	Displays the welcome screen and opens the login screen.
+LoginGUI.java	Handles login, first administrator setup, lecturer registration, and password recovery.
+MainGUI.java	Main dashboard, class and student management, attendance recording, history, and account administration.
+StudentDAO.java	Data-access helper for adding, listing, and searching student records.
+DatabaseConnection.java	Required database connection class referenced by the application; include the project's configured version.
+All Java source files should use the package declaration package gui_is; and be placed in the corresponding package folder.
+Important: DatabaseConnection.java and the database creation script were not among the source files supplied with this project. They must be included/configured before the application can connect to a database and run successfully.
+
+6. Requirements
+Before running the application, make sure the computer has:
+1. Java Development Kit (JDK) installed.
+2. A Java IDE such as Apache NetBeans, or another Java build environment.
+3. MySQL Server or a compatible MySQL database server.
+4. MySQL Connector/J JDBC driver.
+5. The project's DatabaseConnection.java class, configured with the correct database URL, username, and password.
+6. A database whose tables and columns match the SQL statements used by the application.
+The source code uses MySQL-style SQL statements, including ON DUPLICATE KEY UPDATE and joined UPDATE/DELETE statements. Use a compatible MySQL database.
+7. Database Requirements
+The application expects the following tables and fields. The exact SQL data types and constraints should be defined in the database setup script.
+users
+Field	Purpose
+user_id	Unique account identifier
+username	Account username; should be unique
+password_hash	Hashed password
+role	Account role: ADMIN or LECTURER
+recovery_question	Password recovery question
+recovery_answer_hash	Hashed recovery answer
+The recovery fields are used by the recovery workflow in LoginGUI.
+classes
+Field	Purpose
+class_id	Unique class identifier
+class_name	Class name
+description	Class description
+year_of_study	Year of study (1–4)
+user_id	User ID of the lecturer who owns the class
+students
+Field	Purpose
+student_id	Unique student identifier
+registration_number	Student registration number
+full_name	Student's full name
+course	Student's course
+class_id	Class to which the student belongs
+attendance
+Field	Purpose
+student_id	Student whose attendance is recorded
+attendance_date	Date of the attendance record
+status	Present, Absent, or Late
+Database constraint: The attendance table must enforce a unique key on (student_id, attendance_date). The application uses this key to update an existing attendance record for the same student and date instead of inserting a duplicate.
+
+Foreign keys should connect classes.user_id to users.user_id, students.class_id to classes.class_id, and attendance.student_id to students.student_id. Configure deletion rules consistently with the intended record-retention policy.
+8. Setup and Installation
+Step 1: Prepare the database
+1. Install and start MySQL Server.
+2. Create the database required by the project.
+3. Create the users, classes, students, and attendance tables with the fields and constraints described above.
+4. Ensure the first-run account setup can query the users table.
+Use the database name, table definitions, and credentials configured in your own DatabaseConnection.java file. Do not use example credentials from a README as real credentials.
+Step 2: Configure the database connection
+1. Add DatabaseConnection.java to the gui_is package.
+2. Set its JDBC connection URL, database name, username, and password to match your MySQL installation.
+3. Add MySQL Connector/J to the project's Libraries / classpath.
+4. Test that DatabaseConnection.getConnection() successfully returns a database connection.
+Step 3: Open the project in NetBeans
+1. Open Apache NetBeans.
+2. Open the Java project containing the source files.
+3. Confirm that the files are in the gui_is package.
+4. Confirm that the MySQL JDBC driver is listed under the project's Libraries.
+5. Build the project and resolve any missing dependency or database configuration errors.
+Step 4: Run the application
+Run WelcomeGUI.java as the starting class. It displays the welcome page, and the GET STARTED button opens the login page.
+
+LoginGUI.java also contains a main method and can be run directly to open the login screen.
+9. First-Time Use
+1. Start the application and open the login page.
+2. If the users table is empty, the application prompts for creation of the first administrator account.
+3. Enter an administrator username, a password of at least 8 characters, a recovery question, and a recovery answer.
+4. Log in using the administrator account.
+5. Use ACCOUNT MANAGEMENT to create individual lecturer accounts.
+6. Lecturers can then log in with their own credentials and manage their classes and student records.
+Choose a recovery question and answer that can be remembered. Recovery answers are checked without storing them as plain text.
+10. Basic User Guide
+Administrator
+1. Log in using the administrator account.
+2. Use ACCOUNT MANAGEMENT to create lecturer accounts or reset a lecturer's password.
+3. Create or select a class.
+4. Register students in the selected class.
+5. Record attendance and review the dashboard or student history.
+Lecturer
+1. Log in using the lecturer's own account.
+2. Create a class and provide its name, description, and year of study.
+3. Add students using their registration number, full name, and course.
+4. Select the appropriate attendance date.
+5. Click the relevant attendance status for each student.
+6. Use search, refresh, and attendance history when required.
+7. Use CHANGE PASSWORD to update the account password.
+11. Security and Data Notes
+- Passwords are stored as salted PBKDF2-HMAC-SHA256 hashes rather than plain-text passwords.
+- Recovery answers are hashed before storage.
+- Database queries use prepared statements for user-provided values.
+- Account roles and class ownership are checked in the application before protected operations.
+- Each lecturer should have a separate account. Do not share account credentials.
+- Back up the database regularly. Deleting a student also deletes that student's attendance history according to the application's delete operation.
+- Keep database credentials private and do not commit real passwords to a public repository.
+12. Troubleshooting
+Problem	What to check
+Database connection error	Confirm that MySQL is running and the connection settings in DatabaseConnection.java are correct.
+DatabaseConnection cannot be found	Add the missing DatabaseConnection.java class to the gui_is package.
+JDBC driver error	Add the MySQL Connector/J library to the project classpath.
+Table or column does not exist	Check that the database schema matches the table and column requirements in this README.
+Login fails	Check the username and password, and confirm that the account exists in the users table with a valid role.
+Lecturer cannot see a class	Confirm that the class is assigned to that lecturer's user_id.
+Attendance is not saved	Check the attendance table fields and the unique key on (student_id, attendance_date).
+13. Limitations and Scope
+This is a desktop Java application that depends on a configured relational database. The supplied source files do not include the database connection implementation or a database installation script. Therefore, the database setup must be completed separately before deployment.
+
+The project is intended for student and class attendance administration. It does not, in the supplied source, provide a web or mobile client.
+14. Conclusion
+The Smart Student Attendance Management System provides a centralised desktop solution for managing classes, student information, user accounts, and daily attendance. Its role-based access and attendance history features help support organised and consistent attendance management.
+Project: Smart Student Attendance Management System
+Version: 1.0
