@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Future Harvest Bookings | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #26352a;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 250px;
+            height: 100vh;
+            background: #174d32;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .brand span { color: #a8d66d; }
+
+        .sidebar a {
+            display: block;
+            color: #e5f1e8;
+            text-decoration: none;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2b7048;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .topbar p { color: #718074; }
+
+        .back-link {
+            background: #174d32;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+
+        .message {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .success { background: #e1f4e5; color: #176334; }
+        .error { background: #fde8e8; color: #a12626; }
+
+        .intro {
+            background: linear-gradient(120deg, #24633e, #79a94d);
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
+
+        .intro h2 { margin-bottom: 10px; }
+        .intro p { line-height: 1.6; }
+
+        .booking-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.04);
+        }
+
+        .booking-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .booking-header h3 {
+            font-size: 20px;
+            color: #174d32;
+        }
+
+        .status {
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #fff2d6;
+            color: #936000;
+        }
+
+        .status.ACCEPTED,
+        .status.FULFILLED {
+            background: #e1f4e5;
+            color: #176334;
+        }
+
+        .status.REJECTED {
+            background: #fde8e8;
+            color: #a12626;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 20px;
+        }
+
+        .detail {
+            padding: 13px;
+            background: #f7f9f6;
+            border-radius: 8px;
+        }
+
+        .detail span {
+            display: block;
+            color: #718074;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .detail strong {
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+
+        .actions form { margin: 0; }
+
+        .actions button {
+            padding: 11px 20px;
+            border: none;
+            border-radius: 7px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .accept { background: #247344; }
+        .reject { background: #bd4141; }
+
+        .accept:hover { background: #174d32; }
+        .reject:hover { background: #962d2d; }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #174d32;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .empty {
+            background: white;
+            padding: 55px 25px;
+            text-align: center;
+            border-radius: 12px;
+        }
+
+        .empty .icon { font-size: 45px; margin-bottom: 15px; }
+        .empty h2 { margin-bottom: 10px; }
+
+        .empty p {
+            color: #718074;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                padding: 10px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .booking-header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .actions { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">SARURA<span>SOKO</span></div>
+
+    <a th:href="@{/farmer/dashboard}">🏡 Dashboard</a>
+    <a th:href="@{/farmer/produce}">🌾 My Produce</a>
+    <a th:href="@{/farmer/purchase-requests}">📦 My Orders</a>
+    <a th:href="@{/farmer/future-bookings}" class="active">📅 Future Bookings</a>
+    <a href="#">👤 My Profile</a>
+    <a th:href="@{/support}">🎧 Customer Support</a>
+</aside>
+
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h1>Future Harvest Bookings</h1>
+            <p>Review and manage advance produce requests from buyers.</p>
+        </div>
+
+        <a th:href="@{/farmer/dashboard}" class="back-link">
+            ← Dashboard
+        </a>
+    </header>
+
+    <div th:if="${successMessage}"
+         class="message success"
+         th:text="${successMessage}">
+    </div>
+
+    <div th:if="${errorMessage}"
+         class="message error"
+         th:text="${errorMessage}">
+    </div>
+
+    <section class="intro">
+        <h2>Plan Ahead. Secure Future Buyers.</h2>
+        <p>
+            Review bookings for your expected harvests. Check the requested
+            quantities, your listed prices and expected harvest dates.
+            Accept or reject pending bookings. Only accepted bookings
+            count against your expected harvest quantity.
+        </p>
+    </section>
+
+    <section th:if="${!#lists.isEmpty(bookings)}">
+
+        <article class="booking-card"
+                 th:each="booking : ${bookings}">
+
+            <div class="booking-header">
+                <h3 th:text="${booking.produce.productName}">
+                    Product Name
+                </h3>
+
+                <span class="status"
+                      th:classappend="${booking.status.name()}"
+                      th:text="${booking.status}">
+                    REQUESTED
+                </span>
+            </div>
+
+            <div class="details">
+
+                <div class="detail">
+                    <span>Buyer</span>
+                    <strong th:text="${booking.buyer.fullName}">
+                        Buyer Name
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Buyer's Requested Quantity</span>
+                    <strong th:text="${booking.buyerRequestedQuantity + ' ' + booking.buyerRequestedUnit}">
+                        2 Kilograms
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Converted Quantity (Your Listing Unit)</span>
+                    <strong th:text="${booking.requestedQuantity + ' ' + booking.produce.unit}">
+                        0.002 Tonnes
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Your Listed Price</span>
+                    <strong>
+                        <span th:text="${booking.currency}">RWF</span>
+                        <span th:text="${#numbers.formatDecimal(
+                            booking.unitPrice, 1, 'COMMA', 2, 'POINT')}">
+                            1000.00
+                        </span>
+                        per
+                        <span th:text="${booking.priceUnit}">Kilograms</span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Total Booking Amount</span>
+                    <strong>
+                        <span th:text="${booking.currency}">RWF</span>
+                        <span th:text="${#numbers.formatDecimal(
+                            booking.totalPrice, 1, 'COMMA', 2, 'POINT')}">
+                            2000.00
+                        </span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Expected Harvest Date</span>
+                    <strong th:text="${#temporals.format(booking.expectedHarvestDate, 'dd MMM yyyy')}">
+                        20 Jan 2027
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Booking Date</span>
+                    <strong th:text="${#temporals.format(booking.createdAt, 'dd MMM yyyy HH:mm')}">
+                        13 Dec 2026
+                    </strong>
+                </div>
+
+            </div>
+
+            <a th:href="@{/farmer/future-bookings/{id}(id=${booking.id})}"
+               class="view-btn">
+                View Booking Details →
+            </a>
+
+            <div class="actions"
+                 th:if="${booking.status.name() == 'REQUESTED'}">
+
+                <form th:action="@{/farmer/future-bookings/{id}/accept(id=${booking.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            class="accept"
+                            onclick="return confirm('Are you sure you want to accept this future harvest booking?')">
+                        ✓ Accept Booking
+                    </button>
+                </form>
+
+                <form th:action="@{/farmer/future-bookings/{id}/reject(id=${booking.id})}"
+                      method="post">
+
+                    <button type="submit"
+                            class="reject"
+                            onclick="return confirm('Are you sure you want to reject this future harvest booking?')">
+                        ✕ Reject Booking
+                    </button>
+                </form>
+
+            </div>
+
+        </article>
+
+    </section>
+
+    <section class="empty"
+             th:if="${#lists.isEmpty(bookings)}">
+
+        <div class="icon">🌱</div>
+
+        <h2>No Future Harvest Bookings Yet</h2>
+
+        <p>
+            You haven't received any future harvest bookings.
+            When buyers request your expected produce, their bookings
+            will appear here.
+        </p>
+
+    </section>
+
+</main>
+
+</body>
+</html>

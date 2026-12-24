@@ -1,0 +1,1957 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="SARURASOKO connects farmers directly with buyers, helping fresh produce find its market through available produce listings, expected harvests and buyer demands.">
+
+    <meta name="theme-color" content="#102d24">
+
+    <title>SARURASOKO | A Harvest Deserves a Market</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <style>
+
+        /* =====================================================
+           SARURASOKO — PUBLIC HOMEPAGE
+           Independent styles: does not replace shared style.css
+        ===================================================== */
+
+        :root {
+            --hb-green: #153d2e;
+            --hb-deep: #0d281f;
+            --hb-leaf: #43865c;
+            --hb-lime: #c4d98b;
+            --hb-gold: #d5a85c;
+            --hb-cream: #f8f7f1;
+            --hb-white: #ffffff;
+            --hb-text: #24372e;
+            --hb-muted: #78847c;
+            --hb-border: rgba(21, 61, 46, 0.12);
+            --hb-shadow: 0 20px 60px rgba(18, 44, 32, 0.10);
+            --hb-radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--hb-cream);
+            color: var(--hb-text);
+            overflow-x: hidden;
+        }
+
+        body.hb-menu-open {
+            overflow: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .hb-container {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .hb-serif {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        /* BRAND */
+
+        .hb-brand {
+            display: inline-flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .hb-brand-name {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+            white-space: nowrap;
+        }
+
+        .hb-brand-name .hb-sarura {
+            color: var(--hb-green);
+        }
+
+        .hb-brand-name .hb-soko {
+            color: #b68a43;
+        }
+
+        .hb-brand-caption {
+            font-size: 8px;
+            letter-spacing: 3.1px;
+            font-weight: 700;
+            color: #87938a;
+            margin-top: 6px;
+        }
+
+        /* NAVIGATION */
+
+        .hb-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(21, 61, 46, 0.08);
+        }
+
+        .hb-nav-inner {
+            min-height: 82px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hb-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 34px;
+        }
+
+        .hb-nav-links a {
+            color: #526159;
+            font-size: 13px;
+            font-weight: 600;
+            transition: color 0.25s ease;
+        }
+
+        .hb-nav-links a:hover {
+            color: var(--hb-leaf);
+        }
+
+        .hb-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hb-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid transparent;
+            border-radius: 50px;
+            padding: 14px 23px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.25s ease,
+                        background 0.25s ease,
+                        box-shadow 0.25s ease;
+        }
+
+        .hb-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .hb-btn-outline {
+            border-color: var(--hb-border);
+            color: var(--hb-green);
+            background: transparent;
+        }
+
+        .hb-btn-outline:hover {
+            background: #eef3ec;
+        }
+
+        .hb-btn-green {
+            background: var(--hb-green);
+            color: white;
+            box-shadow: 0 8px 22px rgba(21, 61, 46, 0.18);
+        }
+
+        .hb-btn-green:hover {
+            background: #24563d;
+            box-shadow: 0 12px 28px rgba(21, 61, 46, 0.25);
+        }
+
+        .hb-menu-toggle {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border: 1px solid var(--hb-border);
+            background: white;
+            border-radius: 50%;
+            color: var(--hb-green);
+            cursor: pointer;
+            font-size: 22px;
+        }
+
+        /* HERO */
+
+        .hb-hero {
+            position: relative;
+            min-height: 690px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background: var(--hb-deep);
+            isolation: isolate;
+        }
+
+        .hb-hero-background {
+            position: absolute;
+            inset: 0;
+            z-index: -3;
+            background-size: cover;
+            background-position: center;
+            animation: hb-hero-images 27s infinite;
+            transform: scale(1.04);
+        }
+
+        @keyframes hb-hero-images {
+            0%, 29% {
+                background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=85');
+                transform: scale(1.02);
+            }
+
+            33%, 62% {
+                background-image: url('https://images.unsplash.com/photo-1499529112087-3cb3b73cec95?w=2000&q=85');
+                transform: scale(1.10);
+            }
+
+            66%, 95% {
+                background-image: url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?w=2000&q=85');
+                transform: scale(1.03);
+            }
+
+            100% {
+                background-image: url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=2000&q=85');
+                transform: scale(1.02);
+            }
+        }
+
+        .hb-hero-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(7, 30, 22, 0.91) 0%,
+                    rgba(10, 38, 27, 0.76) 49%,
+                    rgba(10, 38, 27, 0.22) 100%
+                ),
+                linear-gradient(
+                    0deg,
+                    rgba(7, 30, 22, 0.45),
+                    transparent 50%
+                );
+        }
+
+        .hb-hero-content {
+            position: relative;
+            z-index: 2;
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+            padding: 110px 0 125px;
+        }
+
+        .hb-hero-copy {
+            max-width: 700px;
+            color: white;
+        }
+
+        .hb-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 11px;
+            color: var(--hb-lime);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .hb-eyebrow::before {
+            content: "";
+            width: 29px;
+            height: 1px;
+            background: var(--hb-gold);
+        }
+
+        .hb-hero h1 {
+            margin-top: 29px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(49px, 6.5vw, 83px);
+            line-height: 1.08;
+            letter-spacing: -2.7px;
+            font-weight: 600;
+        }
+
+        .hb-hero h1 span {
+            display: block;
+            color: var(--hb-lime);
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hb-hero-description {
+            max-width: 565px;
+            margin-top: 26px;
+            color: rgba(255, 255, 255, 0.84);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .hb-hero-actions {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 37px;
+        }
+
+        .hb-btn-light {
+            background: var(--hb-lime);
+            color: var(--hb-deep);
+            padding: 17px 28px;
+        }
+
+        .hb-btn-light:hover {
+            background: #d5e5aa;
+        }
+
+        .hb-btn-ghost {
+            color: white;
+            border-color: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 17px 27px;
+        }
+
+        .hb-btn-ghost:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hb-hero-note {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 49px;
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 12px;
+            letter-spacing: 0.4px;
+        }
+
+        .hb-note-line {
+            width: 42px;
+            height: 1px;
+            background: var(--hb-gold);
+        }
+
+        .hb-scroll-indicator {
+            position: absolute;
+            bottom: 27px;
+            right: max(24px, calc((100% - 1180px) / 2));
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            writing-mode: vertical-rl;
+        }
+
+        /* INTRO STRIP */
+
+        .hb-intro-strip {
+            background: var(--hb-green);
+            color: white;
+            padding: 26px 0;
+        }
+
+        .hb-intro-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .hb-intro-message {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 23px;
+        }
+
+        .hb-intro-message span {
+            color: var(--hb-lime);
+            font-style: italic;
+        }
+
+        .hb-intro-caption {
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* SECTION COMMON */
+
+        .hb-section {
+            padding: 110px 0;
+        }
+
+        .hb-section-heading {
+            max-width: 720px;
+            margin: 0 auto 57px;
+            text-align: center;
+        }
+
+        .hb-section-kicker {
+            color: var(--hb-leaf);
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hb-section-heading h2 {
+            margin-top: 17px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(34px, 4.2vw, 53px);
+            line-height: 1.18;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: var(--hb-green);
+        }
+
+        .hb-section-heading p:last-child {
+            margin-top: 19px;
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--hb-muted);
+        }
+
+        /* THE PROBLEM / SOLUTION */
+
+        .hb-story {
+            background: var(--hb-cream);
+        }
+
+        .hb-story-grid {
+            display: grid;
+            grid-template-columns: 1fr 0.95fr;
+            gap: 75px;
+            align-items: center;
+        }
+
+        .hb-story-image {
+            position: relative;
+            min-height: 480px;
+        }
+
+        .hb-story-image-main {
+            position: absolute;
+            inset: 0 42px 30px 0;
+            width: calc(100% - 42px);
+            height: calc(100% - 30px);
+            object-fit: cover;
+            border-radius: 5px 70px 5px 5px;
+        }
+
+        .hb-story-image-small {
+            position: absolute;
+            width: 43%;
+            height: 190px;
+            right: 0;
+            bottom: 0;
+            object-fit: cover;
+            border: 9px solid var(--hb-cream);
+            border-radius: 5px 5px 25px 5px;
+        }
+
+        .hb-story-stamp {
+            position: absolute;
+            top: 27px;
+            left: 25px;
+            padding: 13px 17px;
+            background: var(--hb-lime);
+            color: var(--hb-deep);
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hb-story-copy .hb-section-kicker {
+            text-align: left;
+        }
+
+        .hb-story-copy h2 {
+            margin-top: 20px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(35px, 4vw, 50px);
+            color: var(--hb-green);
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .hb-story-copy h2 span {
+            color: #b68a43;
+            font-style: italic;
+        }
+
+        .hb-story-copy > p {
+            margin-top: 22px;
+            color: var(--hb-muted);
+            font-size: 15px;
+            line-height: 1.95;
+        }
+
+        .hb-story-points {
+            display: grid;
+            gap: 19px;
+            margin-top: 30px;
+        }
+
+        .hb-story-point {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .hb-point-icon {
+            width: 35px;
+            height: 35px;
+            flex: 0 0 35px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #e7eddf;
+            color: var(--hb-green);
+            font-weight: 800;
+        }
+
+        .hb-story-point strong {
+            display: block;
+            font-size: 14px;
+            color: var(--hb-green);
+        }
+
+        .hb-story-point p {
+            margin-top: 5px;
+            color: var(--hb-muted);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* MARKETPLACE ROLES */
+
+        .hb-marketplace {
+            background: #ffffff;
+        }
+
+        .hb-role-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 26px;
+        }
+
+        .hb-role-card {
+            position: relative;
+            min-height: 450px;
+            overflow: hidden;
+            border-radius: var(--hb-radius);
+            isolation: isolate;
+            background: var(--hb-green);
+        }
+
+        .hb-role-card img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            transition: transform 0.7s ease;
+        }
+
+        .hb-role-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .hb-role-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                0deg,
+                rgba(7, 30, 22, 0.94),
+                rgba(7, 30, 22, 0.16) 100%
+            );
+        }
+
+        .hb-role-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 39px;
+            color: white;
+        }
+
+        .hb-role-label {
+            color: var(--hb-lime);
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .hb-role-content h3 {
+            margin-top: 13px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 35px;
+            font-weight: 600;
+        }
+
+        .hb-role-content p {
+            max-width: 420px;
+            margin-top: 12px;
+            font-size: 13px;
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.82);
+        }
+
+        .hb-role-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 23px;
+            color: var(--hb-lime);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.7px;
+        }
+
+        .hb-role-link span {
+            transition: transform 0.25s ease;
+        }
+
+        .hb-role-link:hover span {
+            transform: translateX(6px);
+        }
+
+        /* MARKETPLACE FEATURES */
+
+        .hb-features {
+            background: #f0f2e9;
+        }
+
+        .hb-feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 21px;
+        }
+
+        .hb-feature-card {
+            padding: 35px 29px;
+            background: white;
+            border: 1px solid rgba(21, 61, 46, 0.06);
+            border-radius: 17px;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .hb-feature-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--hb-shadow);
+        }
+
+        .hb-feature-number {
+            color: #b68a43;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 29px;
+        }
+
+        .hb-feature-card h3 {
+            margin-top: 21px;
+            color: var(--hb-green);
+            font-size: 17px;
+        }
+
+        .hb-feature-card p {
+            margin-top: 12px;
+            color: var(--hb-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* HOW IT WORKS */
+
+        .hb-process {
+            background: white;
+        }
+
+        .hb-process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            position: relative;
+        }
+
+        .hb-process-card {
+            position: relative;
+            padding: 35px 28px;
+            border-top: 1px solid var(--hb-border);
+        }
+
+        .hb-process-number {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--hb-green);
+            color: var(--hb-lime);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 20px;
+        }
+
+        .hb-process-card h3 {
+            margin-top: 26px;
+            color: var(--hb-green);
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 24px;
+        }
+
+        .hb-process-card p {
+            margin-top: 13px;
+            color: var(--hb-muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* FINAL CTA */
+
+        .hb-cta {
+            position: relative;
+            overflow: hidden;
+            background: var(--hb-deep);
+            color: white;
+            padding: 100px 0;
+            isolation: isolate;
+        }
+
+        .hb-cta::before {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            background: rgba(196, 217, 139, 0.09);
+            top: -300px;
+            right: -90px;
+            z-index: -1;
+        }
+
+        .hb-cta-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 45px;
+        }
+
+        .hb-cta-copy {
+            max-width: 650px;
+        }
+
+        .hb-cta-copy .hb-section-kicker {
+            color: var(--hb-lime);
+        }
+
+        .hb-cta-copy h2 {
+            margin-top: 18px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: clamp(36px, 4.5vw, 57px);
+            line-height: 1.2;
+            font-weight: 600;
+        }
+
+        .hb-cta-copy p {
+            margin-top: 19px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .hb-cta-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 13px;
+            flex-shrink: 0;
+        }
+
+        .hb-cta-actions .hb-btn {
+            min-width: 210px;
+        }
+
+        .hb-cta-login {
+            color: white;
+            font-size: 12px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hb-cta-login a {
+            color: var(--hb-lime);
+            font-weight: 800;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        /* FOOTER */
+
+        .hb-footer {
+            padding: 65px 0 25px;
+            background: #091d16;
+            color: white;
+        }
+
+        .hb-footer-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 45px;
+            padding-bottom: 45px;
+        }
+
+        .hb-footer .hb-brand-name .hb-sarura {
+            color: white;
+        }
+
+        .hb-footer .hb-brand-name .hb-soko {
+            color: var(--hb-lime);
+        }
+
+        .hb-footer .hb-brand-caption {
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .hb-footer-about {
+            max-width: 370px;
+        }
+
+        .hb-footer-about p {
+            margin-top: 18px;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .hb-footer-links h4 {
+            color: var(--hb-lime);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .hb-footer-links div {
+            display: grid;
+            gap: 14px;
+            margin-top: 19px;
+        }
+
+        .hb-footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 12px;
+            transition: color 0.2s ease;
+        }
+
+        .hb-footer-links a:hover {
+            color: var(--hb-lime);
+        }
+
+        .hb-footer-bottom {
+            padding-top: 23px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: rgba(255, 255, 255, 0.48);
+            font-size: 11px;
+        }
+
+        /* REVEAL ANIMATIONS */
+
+        .hb-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s ease,
+                        transform 0.75s ease;
+        }
+
+        .hb-reveal.hb-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hb-delay-1 {
+            transition-delay: 0.12s;
+        }
+
+        .hb-delay-2 {
+            transition-delay: 0.24s;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .hb-nav-links {
+                gap: 19px;
+            }
+
+            .hb-nav-links a {
+                font-size: 12px;
+            }
+
+            .hb-story-grid {
+                gap: 40px;
+            }
+
+            .hb-feature-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hb-cta-inner {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hb-cta-actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 700px) {
+
+            .hb-container {
+                width: min(100% - 34px, 540px);
+            }
+
+            .hb-nav-inner {
+                min-height: 72px;
+            }
+
+            .hb-menu-toggle {
+                display: grid;
+                place-items: center;
+            }
+
+            .hb-nav-links {
+                display: none;
+                position: fixed;
+                top: 72px;
+                left: 0;
+                right: 0;
+                padding: 27px 25px;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                background: white;
+                border-top: 1px solid var(--hb-border);
+                box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
+            }
+
+            .hb-nav-links.hb-open {
+                display: flex;
+            }
+
+            .hb-nav-links a {
+                padding: 16px 0;
+                border-bottom: 1px solid var(--hb-border);
+                font-size: 14px;
+            }
+
+            .hb-nav-actions {
+                gap: 7px;
+            }
+
+            .hb-nav-actions .hb-btn {
+                padding: 11px 14px;
+                font-size: 11px;
+            }
+
+            .hb-brand-name {
+                font-size: 20px;
+            }
+
+            .hb-brand-caption {
+                font-size: 7px;
+            }
+
+            .hb-hero {
+                min-height: 650px;
+            }
+
+            .hb-hero-content {
+                width: calc(100% - 38px);
+                padding: 100px 0 115px;
+            }
+
+            .hb-hero-overlay {
+                background: linear-gradient(
+                    90deg,
+                    rgba(7, 30, 22, 0.91),
+                    rgba(7, 30, 22, 0.66)
+                );
+            }
+
+            .hb-hero h1 {
+                font-size: clamp(43px, 12vw, 63px);
+                letter-spacing: -1.7px;
+            }
+
+            .hb-hero-description {
+                font-size: 14px;
+                line-height: 1.85;
+            }
+
+            .hb-hero-actions {
+                align-items: stretch;
+                flex-direction: column;
+                max-width: 300px;
+            }
+
+            .hb-hero-actions .hb-btn {
+                width: 100%;
+            }
+
+            .hb-scroll-indicator {
+                display: none;
+            }
+
+            .hb-intro-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 9px;
+            }
+
+            .hb-intro-message {
+                font-size: 20px;
+            }
+
+            .hb-section {
+                padding: 76px 0;
+            }
+
+            .hb-section-heading {
+                margin-bottom: 38px;
+            }
+
+            .hb-story-grid {
+                grid-template-columns: 1fr;
+                gap: 38px;
+            }
+
+            .hb-story-image {
+                min-height: 350px;
+            }
+
+            .hb-story-copy h2 {
+                font-size: 39px;
+            }
+
+            .hb-role-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hb-role-card {
+                min-height: 400px;
+            }
+
+            .hb-role-content {
+                padding: 27px;
+            }
+
+            .hb-role-content h3 {
+                font-size: 30px;
+            }
+
+            .hb-feature-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hb-process-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .hb-process-card {
+                padding: 25px 8px;
+            }
+
+            .hb-cta {
+                padding: 76px 0;
+            }
+
+            .hb-cta-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hb-cta-actions .hb-btn {
+                width: 100%;
+            }
+
+            .hb-footer-top {
+                flex-direction: column;
+                gap: 36px;
+            }
+
+            .hb-footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+
+        @media (max-width: 390px) {
+
+            .hb-nav-actions .hb-btn {
+                padding: 10px 11px;
+                font-size: 10px;
+            }
+
+            .hb-brand-name {
+                font-size: 18px;
+            }
+        }
+
+        /* ACCESSIBILITY: REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .hb-reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="hb-nav">
+
+        <div class="hb-container hb-nav-inner">
+
+            <a th:href="@{/}" class="hb-brand" aria-label="SARURASOKO homepage">
+
+                <span class="hb-brand-name">
+                    <span class="hb-sarura">SARURA</span><span class="hb-soko">SOKO</span>
+                </span>
+
+                <span class="hb-brand-caption">HARVESTBRIDGE</span>
+
+            </a>
+
+            <nav class="hb-nav-links" id="hbNavigation">
+
+                <a href="#hb-home">Home</a>
+                <a href="#hb-story">Our Purpose</a>
+                <a href="#hb-marketplace">For Farmers & Buyers</a>
+                <a href="#hb-how">How It Works</a>
+
+            </nav>
+
+            <div class="hb-nav-actions">
+
+                <a th:href="@{/login}" class="hb-btn hb-btn-outline">
+                    Log in
+                </a>
+
+                <a th:href="@{/register}" class="hb-btn hb-btn-green">
+                    Get Started
+                </a>
+
+            </div>
+
+            <button class="hb-menu-toggle"
+                    id="hbMenuToggle"
+                    type="button"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="hbNavigation">
+
+                ☰
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hb-hero" id="hb-home">
+
+            <div class="hb-hero-background"></div>
+            <div class="hb-hero-overlay"></div>
+
+            <div class="hb-hero-content">
+
+                <div class="hb-hero-copy">
+
+                    <div class="hb-eyebrow">
+                        WHERE HARVESTS MEET OPPORTUNITIES
+                    </div>
+
+                    <h1>
+                        A harvest
+                        deserves a
+                        <span>market.</span>
+                    </h1>
+
+                    <p class="hb-hero-description">
+                        From the fields where food is grown to the
+                        businesses and people who need it,
+                        SARURASOKO brings farmers and buyers closer.
+                        Share what is ready, plan what is coming,
+                        and make better connections around every harvest.
+                    </p>
+
+                    <div class="hb-hero-actions">
+
+                        <a th:href="@{/register}"
+                           class="hb-btn hb-btn-light">
+
+                            Join the Marketplace <span>→</span>
+
+                        </a>
+
+                        <a href="#hb-how"
+                           class="hb-btn hb-btn-ghost">
+
+                            Discover How It Works
+
+                        </a>
+
+                    </div>
+
+                    <div class="hb-hero-note">
+
+                        <span class="hb-note-line"></span>
+
+                        <span>
+                            GROWING TOGETHER. CONNECTING OPPORTUNITY.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hb-scroll-indicator">
+                Explore SARURASOKO ↓
+            </div>
+
+        </section>
+
+
+        <!-- BRAND STATEMENT -->
+
+        <section class="hb-intro-strip">
+
+            <div class="hb-container hb-intro-inner">
+
+                <p class="hb-intro-message">
+                    Better connections. <span>Stronger harvests.</span>
+                </p>
+
+                <p class="hb-intro-caption">
+                    From the farm to the marketplace
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- OUR PURPOSE -->
+
+        <section class="hb-section hb-story" id="hb-story">
+
+            <div class="hb-container hb-story-grid">
+
+                <div class="hb-story-image hb-reveal">
+
+                    <img class="hb-story-image-main"
+                         src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=1100&q=85"
+                         alt="Expansive agricultural farmland">
+
+                    <img class="hb-story-image-small"
+                         src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=700&q=85"
+                         alt="Fresh vegetables ready for market">
+
+                    <div class="hb-story-stamp">
+                        From farm to market
+                    </div>
+
+                </div>
+
+
+                <div class="hb-story-copy hb-reveal hb-delay-1">
+
+                    <div class="hb-section-kicker">
+                        WHY SARURASOKO EXISTS
+                    </div>
+
+                    <h2>
+                        Good food should find
+                        <span>its way to people.</span>
+                    </h2>
+
+                    <p>
+                        A successful harvest is only part of the journey.
+                        Farmers also need dependable markets, while
+                        buyers need access to the produce they depend on.
+                    </p>
+
+                    <p>
+                        When those connections come too late, fresh
+                        produce can go unsold, storage becomes costly,
+                        and valuable harvests lose their worth.
+                    </p>
+
+                    <div class="hb-story-points">
+
+                        <div class="hb-story-point">
+
+                            <div class="hb-point-icon">01</div>
+
+                            <div>
+                                <strong>Find buyers earlier</strong>
+
+                                <p>
+                                    Farmers can announce expected harvests
+                                    and receive booking requests before
+                                    their produce is ready.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="hb-story-point">
+
+                            <div class="hb-point-icon">02</div>
+
+                            <div>
+                                <strong>Source with greater confidence</strong>
+
+                                <p>
+                                    Buyers can discover available produce,
+                                    request future harvests and publish
+                                    their supply needs.
+                                </p>
+                            </div>
+
+                        </div>
+
+                        <div class="hb-story-point">
+
+                            <div class="hb-point-icon">03</div>
+
+                            <div>
+                                <strong>Make the connection count</strong>
+
+                                <p>
+                                    Bring supply and demand together
+                                    through a shared agricultural marketplace.
+                                </p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOR FARMERS AND BUYERS -->
+
+        <section class="hb-section hb-marketplace"
+                 id="hb-marketplace">
+
+            <div class="hb-container">
+
+                <div class="hb-section-heading hb-reveal">
+
+                    <div class="hb-section-kicker">
+                        ONE MARKETPLACE. TWO SIDES.
+                    </div>
+
+                    <h2>
+                        Bringing the people who grow food
+                        closer to the people who need it.
+                    </h2>
+
+                    <p>
+                        Whether you grow, source or plan agricultural
+                        produce, SARURASOKO gives you a place to connect.
+                    </p>
+
+                </div>
+
+
+                <div class="hb-role-grid">
+
+                    <!-- FARMERS -->
+
+                    <article class="hb-role-card hb-reveal">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a6b87?w=1100&q=85"
+                            alt="Farmer working in an agricultural field"
+                            loading="lazy">
+
+                        <div class="hb-role-content">
+
+                            <div class="hb-role-label">
+                                For farmers
+                            </div>
+
+                            <h3>Your harvest has a market.</h3>
+
+                            <p>
+                                Publish produce that is ready for sale.
+                                Announce expected harvests, receive
+                                booking requests and connect with buyers
+                                looking for what you grow.
+                            </p>
+
+                            <a th:href="@{/register}"
+                               class="hb-role-link">
+
+                                Join as a Farmer <span>→</span>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- BUYERS -->
+
+                    <article class="hb-role-card hb-reveal hb-delay-1">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=1100&q=85"
+                            alt="Fresh agricultural produce at a market"
+                            loading="lazy">
+
+                        <div class="hb-role-content">
+
+                            <div class="hb-role-label">
+                                For buyers
+                            </div>
+
+                            <h3>Find the produce you need.</h3>
+
+                            <p>
+                                Explore available harvests, request
+                                produce ahead of time and publish your
+                                requirements to connect with farmers
+                                who can meet your demand.
+                            </p>
+
+                            <a th:href="@{/register}"
+                               class="hb-role-link">
+
+                                Join as a Buyer <span>→</span>
+
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MARKETPLACE FEATURES -->
+
+        <section class="hb-section hb-features">
+
+            <div class="hb-container">
+
+                <div class="hb-section-heading hb-reveal">
+
+                    <div class="hb-section-kicker">
+                        BUILT AROUND REAL AGRICULTURAL NEEDS
+                    </div>
+
+                    <h2>
+                        More than a place to list produce.
+                    </h2>
+
+                    <p>
+                        The marketplace supports connections at different
+                        stages of the agricultural supply journey.
+                    </p>
+
+                </div>
+
+
+                <div class="hb-feature-grid">
+
+                    <article class="hb-feature-card hb-reveal">
+
+                        <div class="hb-feature-number">01</div>
+
+                        <h3>Available Produce</h3>
+
+                        <p>
+                            Farmers publish produce that is ready for
+                            sale, with quantities, locations and fixed
+                            asking prices buyers can review.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-feature-card hb-reveal hb-delay-1">
+
+                        <div class="hb-feature-number">02</div>
+
+                        <h3>Expected Harvests</h3>
+
+                        <p>
+                            Farmers announce upcoming harvests so buyers
+                            can discover future supply and request
+                            bookings in advance.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-feature-card hb-reveal hb-delay-2">
+
+                        <div class="hb-feature-number">03</div>
+
+                        <h3>Buyer Demand</h3>
+
+                        <p>
+                            Buyers publish the products and quantities
+                            they need, helping farmers identify
+                            opportunities in the market.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-feature-card hb-reveal">
+
+                        <div class="hb-feature-number">04</div>
+
+                        <h3>Supply Connections</h3>
+
+                        <p>
+                            Farmers can respond to buyer demand with
+                            their available produce and contribute
+                            towards fulfilling requirements.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-feature-card hb-reveal hb-delay-1">
+
+                        <div class="hb-feature-number">05</div>
+
+                        <h3>Future Planning</h3>
+
+                        <p>
+                            Buyers and farmers can plan around harvest
+                            dates, quantities and anticipated supply
+                            instead of relying only on what is available today.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-feature-card hb-reveal hb-delay-2">
+
+                        <div class="hb-feature-number">06</div>
+
+                        <h3>Direct Connections</h3>
+
+                        <p>
+                            Requests and accepted supply responses
+                            create opportunities for buyers and farmers
+                            to connect around their transactions.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS -->
+
+        <section class="hb-section hb-process" id="hb-how">
+
+            <div class="hb-container">
+
+                <div class="hb-section-heading hb-reveal">
+
+                    <div class="hb-section-kicker">
+                        A CLEARER WAY FORWARD
+                    </div>
+
+                    <h2>
+                        From opportunity to connection.
+                    </h2>
+
+                    <p>
+                        Three steps bring farmers and buyers into
+                        the same marketplace.
+                    </p>
+
+                </div>
+
+
+                <div class="hb-process-grid">
+
+                    <article class="hb-process-card hb-reveal">
+
+                        <div class="hb-process-number">01</div>
+
+                        <h3>Join SARURASOKO</h3>
+
+                        <p>
+                            Create your account as a farmer or buyer
+                            and access the marketplace built around
+                            your role.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-process-card hb-reveal hb-delay-1">
+
+                        <div class="hb-process-number">02</div>
+
+                        <h3>Publish or discover</h3>
+
+                        <p>
+                            List available produce, announce an expected
+                            harvest, browse listings or publish what
+                            your business needs.
+                        </p>
+
+                    </article>
+
+
+                    <article class="hb-process-card hb-reveal hb-delay-2">
+
+                        <div class="hb-process-number">03</div>
+
+                        <h3>Connect and fulfil</h3>
+
+                        <p>
+                            Submit requests, respond to demand and
+                            develop supply relationships through
+                            marketplace transactions.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FINAL CALL TO ACTION -->
+
+        <section class="hb-cta">
+
+            <div class="hb-container hb-cta-inner">
+
+                <div class="hb-cta-copy">
+
+                    <div class="hb-section-kicker">
+                        THE NEXT HARVEST STARTS WITH A CONNECTION
+                    </div>
+
+                    <h2>
+                        Let your next harvest meet its market.
+                    </h2>
+
+                    <p>
+                        Whether you are growing, sourcing or planning
+                        agricultural produce, your next opportunity
+                        could begin here.
+                    </p>
+
+                </div>
+
+
+                <div class="hb-cta-actions">
+
+                    <a th:href="@{/register}"
+                       class="hb-btn hb-btn-light">
+
+                        Create Your Account <span>→</span>
+
+                    </a>
+
+                    <a th:href="@{/login}"
+                       class="hb-cta-login">
+
+                        Already a member? <span>Log in</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="hb-footer">
+
+        <div class="hb-container">
+
+            <div class="hb-footer-top">
+
+                <div class="hb-footer-about">
+
+                    <a th:href="@{/}" class="hb-brand">
+
+                        <span class="hb-brand-name">
+                            <span class="hb-sarura">SARURA</span><span class="hb-soko">SOKO</span>
+                        </span>
+
+                        <span class="hb-brand-caption">
+                            HARVESTBRIDGE
+                        </span>
+
+                    </a>
+
+                    <p>
+                        Connecting farmers to buyers.
+                        Creating better opportunities for agricultural
+                        trade, one harvest at a time.
+                    </p>
+
+                </div>
+
+
+                <div class="hb-footer-links">
+
+                    <h4>Explore</h4>
+
+                    <div>
+                        <a th:href="@{/}">Home</a>
+                        <a href="#hb-story">Our Purpose</a>
+                        <a href="#hb-marketplace">Marketplace</a>
+                        <a href="#hb-how">How It Works</a>
+                    </div>
+
+                </div>
+
+
+                <div class="hb-footer-links">
+
+                    <h4>Your Account</h4>
+
+                    <div>
+                        <a th:href="@{/login}">Log in</a>
+                        <a th:href="@{/register}">Create an Account</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hb-footer-bottom">
+
+                <p>
+                    © 2026 SARURASOKO | HarvestBridge.
+                    All rights reserved.
+                </p>
+
+                <p>
+                    Growing Together.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SMALL INTERACTIONS -->
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuButton = document.getElementById("hbMenuToggle");
+            const navigation = document.getElementById("hbNavigation");
+
+            // MOBILE NAVIGATION
+
+            if (menuButton && navigation) {
+
+                menuButton.addEventListener("click", function () {
+
+                    const isOpen = navigation.classList.toggle("hb-open");
+
+                    document.body.classList.toggle("hb-menu-open", isOpen);
+
+                    menuButton.setAttribute("aria-expanded", String(isOpen));
+
+                    menuButton.setAttribute(
+                        "aria-label",
+                        isOpen ? "Close navigation menu" : "Open navigation menu"
+                    );
+
+                    menuButton.textContent = isOpen ? "×" : "☰";
+
+                });
+
+                navigation.querySelectorAll("a").forEach(function (link) {
+
+                    link.addEventListener("click", function () {
+
+                        navigation.classList.remove("hb-open");
+
+                        document.body.classList.remove("hb-menu-open");
+
+                        menuButton.setAttribute("aria-expanded", "false");
+
+                        menuButton.setAttribute(
+                            "aria-label",
+                            "Open navigation menu"
+                        );
+
+                        menuButton.textContent = "☰";
+
+                    });
+
+                });
+
+            }
+
+
+            // SCROLL REVEAL ANIMATIONS
+
+            const revealElements = document.querySelectorAll(".hb-reveal");
+
+            if ("IntersectionObserver" in window) {
+
+                const observer = new IntersectionObserver(function (entries) {
+
+                    entries.forEach(function (entry) {
+
+                        if (entry.isIntersecting) {
+
+                            entry.target.classList.add("hb-visible");
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                }, {
+                    threshold: 0.12
+                });
+
+                revealElements.forEach(function (element) {
+
+                    observer.observe(element);
+
+                });
+
+            } else {
+
+                revealElements.forEach(function (element) {
+
+                    element.classList.add("hb-visible");
+
+                });
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

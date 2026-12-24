@@ -1,0 +1,731 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Administration Control Center | SARURASOKO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #F3F6FB;
+            color: #102A43;
+        }
+
+        header {
+            background: #102A43;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 850;
+            letter-spacing: .4px;
+        }
+
+        .brand span {
+            color: #38BDF8;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .admin-label {
+            color: #CBD5E1;
+            font-size: 13px;
+        }
+
+        .logout {
+            background: #DC2626;
+            color: white;
+            text-decoration: none;
+            padding: 10px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .logout:hover {
+            background: #B91C1C;
+        }
+
+        main {
+            width: 92%;
+            max-width: 1350px;
+            margin: 32px auto;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #102A43, #1D4ED8);
+            color: white;
+            padding: 36px;
+            border-radius: 19px;
+            margin-bottom: 27px;
+            box-shadow: 0 10px 28px rgba(16, 42, 67, .12);
+        }
+
+        .welcome .eyebrow {
+            color: #93C5FD;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .welcome h1 {
+            font-size: 30px;
+            margin-bottom: 11px;
+        }
+
+        .welcome p {
+            color: #DBEAFE;
+            line-height: 1.7;
+            max-width: 750px;
+        }
+
+        .section-title {
+            margin: 30px 0 17px;
+        }
+
+        .section-title h2 {
+            font-size: 21px;
+            margin-bottom: 6px;
+        }
+
+        .section-title p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .navigation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .nav-card {
+            display: block;
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 15px;
+            padding: 23px;
+            text-decoration: none;
+            color: #102A43;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .045);
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .nav-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 11px 25px rgba(16, 42, 67, .09);
+        }
+
+        .nav-icon {
+            font-size: 27px;
+            margin-bottom: 14px;
+        }
+
+        .nav-card h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .nav-card p {
+            font-size: 13px;
+            color: #64748B;
+            line-height: 1.6;
+        }
+
+        .nav-card .arrow {
+            display: inline-block;
+            margin-top: 17px;
+            font-weight: 800;
+            font-size: 13px;
+            color: #2563EB;
+        }
+
+        .platform-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 17px;
+            margin-bottom: 30px;
+        }
+
+        .platform-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            border: 1px solid #E8EEF5;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .045);
+        }
+
+        .platform-card .icon {
+            font-size: 24px;
+            margin-bottom: 13px;
+        }
+
+        .platform-card p {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 11px;
+        }
+
+        .platform-card h2 {
+            font-size: 31px;
+        }
+
+        .primary h2 {
+            color: #2563EB;
+        }
+
+        .farmer-card h2 {
+            color: #16A34A;
+        }
+
+        .buyer-card h2 {
+            color: #0D9488;
+        }
+
+        .admin-card h2 {
+            color: #7C3AED;
+        }
+
+        .owner-card h2 {
+            color: #D97706;
+        }
+
+        .support-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 24px;
+            border-radius: 15px;
+            border: 1px solid #E8EEF5;
+            box-shadow: 0 5px 18px rgba(16, 42, 67, .045);
+        }
+
+        .stat-card p {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h2 {
+            font-size: 32px;
+        }
+
+        .stat-card.total h2 {
+            color: #2563EB;
+        }
+
+        .stat-card.open h2 {
+            color: #D97706;
+        }
+
+        .section {
+            background: white;
+            border-radius: 16px;
+            padding: 27px;
+            box-shadow: 0 5px 20px rgba(16, 42, 67, .05);
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            margin-bottom: 21px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+            margin-bottom: 7px;
+        }
+
+        .section-heading p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #F1F5F9;
+            color: #475569;
+            text-align: left;
+            font-size: 12px;
+            padding: 15px;
+        }
+
+        td {
+            padding: 16px 15px;
+            border-bottom: 1px solid #E8EEF5;
+            font-size: 13px;
+            vertical-align: top;
+        }
+
+        .person {
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .email {
+            color: #64748B;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .role {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .farmer {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .buyer {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .status {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #92400E;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+
+        .empty {
+            padding: 38px 20px;
+            text-align: center;
+            background: #F8FAFC;
+            border-radius: 12px;
+            color: #64748B;
+            line-height: 1.8;
+        }
+
+        .empty h3 {
+            color: #334155;
+            margin-bottom: 7px;
+        }
+
+        .restricted-note {
+            padding: 22px;
+            border-radius: 13px;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: #1E40AF;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748B;
+            padding: 30px 15px;
+            font-size: 12px;
+        }
+
+        @media(max-width: 650px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            .welcome {
+                padding: 26px;
+            }
+
+            .welcome h1 {
+                font-size: 24px;
+            }
+
+            .section {
+                padding: 18px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="brand">
+        SARURA<span>SOKO</span>
+    </div>
+
+    <div class="header-right">
+
+        <div class="admin-label">
+            Administration Control Center
+        </div>
+
+<form th:action="@{/logout}" method="post" style="margin: 0;">
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <button type="submit" class="logout"
+            style="border: none; cursor: pointer;">
+        Logout
+    </button>
+</form>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+
+        <div class="eyebrow">
+            SARURASOKO | HARVESTBRIDGE
+        </div>
+
+        <h1>Administration Control Center</h1>
+
+        <p>
+            Welcome to the SARURASOKO administration platform.
+            Manage your authorized responsibilities, support our
+            farmers and buyers, and help maintain a trusted
+            agricultural marketplace.
+        </p>
+
+    </section>
+
+    <!-- AUTHORIZED MODULES -->
+    <div class="section-title">
+        <h2>Management Modules</h2>
+        <p>Access the administration areas available to your account.</p>
+    </div>
+
+    <section class="navigation-grid">
+
+        <a th:if="${canManageSupport}"
+           th:href="@{/admin/support}"
+           class="nav-card">
+
+            <div class="nav-icon">🎧</div>
+            <h3>Customer Support</h3>
+            <p>
+                Review customer requests, manage conversations,
+                respond to farmers and buyers, and track resolutions.
+            </p>
+            <span class="arrow">Open Support Center →</span>
+
+        </a>
+
+        <a th:if="${canManageAnnouncements}"
+           th:href="@{/admin/announcements}"
+           class="nav-card">
+
+            <div class="nav-icon">📢</div>
+            <h3>Announcements</h3>
+            <p>
+                Create platform announcements, select audiences,
+                schedule publication, and manage existing notices.
+            </p>
+            <span class="arrow">Manage Announcements →</span>
+
+        </a>
+
+        <a th:if="${canManageUsers}"
+           th:href="@{/admin/owner/users}"
+           class="nav-card">
+
+            <div class="nav-icon">👥</div>
+            <h3>User Management</h3>
+            <p>
+                Access platform user management where your
+                account has been authorized.
+            </p>
+            <span class="arrow">Manage Users →</span>
+
+        </a>
+
+        <a th:if="${canManageAdmins}"
+           th:href="@{/admin/owner/admins}"
+           class="nav-card">
+
+            <div class="nav-icon">🛡️</div>
+            <h3>Administrator Management</h3>
+            <p>
+                Manage administrator accounts and their
+                assigned responsibilities.
+            </p>
+            <span class="arrow">Manage Administrators →</span>
+
+        </a>
+
+        <div th:if="${canViewOverview}"
+             class="nav-card"
+             style="border-left: 4px solid #2563EB;">
+
+            <div class="nav-icon">📊</div>
+            <h3>Platform Overview</h3>
+            <p>
+                Review registered users and platform account
+                statistics.
+            </p>
+            <span class="arrow">Overview Available</span>
+
+        </div>
+
+    </section>
+
+    <!-- PLATFORM OVERVIEW -->
+    <section th:if="${canViewOverview}">
+
+        <div class="section-title">
+            <h2>Platform Overview</h2>
+            <p>Registration statistics across SARURASOKO.</p>
+        </div>
+
+        <div class="platform-stats">
+
+            <div class="platform-card primary">
+                <div class="icon">👥</div>
+                <p>Total Registered Users</p>
+                <h2 th:text="${totalUsers}">0</h2>
+            </div>
+
+            <div class="platform-card farmer-card">
+                <div class="icon">🌱</div>
+                <p>Registered Farmers</p>
+                <h2 th:text="${totalFarmers}">0</h2>
+            </div>
+
+            <div class="platform-card buyer-card">
+                <div class="icon">🛒</div>
+                <p>Registered Buyers</p>
+                <h2 th:text="${totalBuyers}">0</h2>
+            </div>
+
+            <div class="platform-card admin-card">
+                <div class="icon">🛡️</div>
+                <p>Administrators</p>
+                <h2 th:text="${totalAdmins}">0</h2>
+            </div>
+
+            <div class="platform-card owner-card">
+                <div class="icon">👑</div>
+                <p>System Owners</p>
+                <h2 th:text="${totalSuperAdmins}">0</h2>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- SUPPORT OVERVIEW -->
+    <section th:if="${canManageSupport}">
+
+        <div class="section-title">
+            <h2>Customer Support Overview</h2>
+            <p>Monitor customer assistance requests.</p>
+        </div>
+
+        <div class="support-stats">
+
+            <div class="stat-card total">
+                <p>Total Support Requests</p>
+                <h2 th:text="${totalRequests}">0</h2>
+            </div>
+
+            <div class="stat-card open">
+                <p>Requests Awaiting Assistance</p>
+                <h2 th:text="${openRequests}">0</h2>
+            </div>
+
+        </div>
+
+        <section class="section">
+
+            <div class="section-heading">
+                <h2>Customer Requests</h2>
+                <p>
+                    Review requests from farmers and buyers.
+                    Open a request in the Support Center to
+                    read the full conversation and respond.
+                </p>
+            </div>
+
+            <div th:if="${#lists.isEmpty(supportRequests)}"
+                 class="empty">
+
+                <h3>No support requests yet.</h3>
+                <p>
+                    New requests from farmers and buyers
+                    will appear here.
+                </p>
+
+            </div>
+
+            <div th:unless="${#lists.isEmpty(supportRequests)}"
+                 class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Account Type</th>
+                            <th>Issue</th>
+                            <th>Description</th>
+                            <th>Date Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr th:each="request : ${supportRequests}">
+
+                            <td>
+                                <div class="person"
+                                     th:text="${request.user.fullName}">
+                                    Customer Name
+                                </div>
+
+                                <div class="email"
+                                     th:text="${request.user.email}">
+                                    customer@email.com
+                                </div>
+                            </td>
+
+                            <td>
+
+                                <span class="role"
+                                      th:classappend="${request.user.role.name() == 'FARMER'} ? ' farmer' : ' buyer'"
+                                      th:text="${request.user.role}">
+                                    FARMER
+                                </span>
+
+                            </td>
+
+                            <td th:text="${request.subject}">
+                                Issue subject
+                            </td>
+
+                            <td th:text="${request.message}">
+                                Issue description
+                            </td>
+
+                            <td th:text="${#temporals.format(request.createdAt, 'dd MMM yyyy, HH:mm')}">
+                                Submission date
+                            </td>
+
+                            <td>
+                                <span class="status"
+                                      th:text="${request.status}">
+                                    OPEN
+                                </span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div style="margin-top: 20px;">
+
+                <a th:href="@{/admin/support}"
+                   style="
+                       display: inline-block;
+                       background: #2563EB;
+                       color: white;
+                       padding: 12px 19px;
+                       border-radius: 8px;
+                       text-decoration: none;
+                       font-weight: 700;
+                       font-size: 13px;
+                   ">
+                    Open Full Support Inbox →
+                </a>
+
+            </div>
+
+        </section>
+
+    </section>
+
+    <!-- NO MODULE ASSIGNED -->
+    <section th:if="${!canViewOverview
+                     and !canManageSupport
+                     and !canManageAnnouncements
+                     and !canManageUsers
+                     and !canManageAdmins}"
+             class="restricted-note">
+
+        <strong>No management modules are currently assigned.</strong>
+
+        <p>
+            Your administrator account is active, but the
+            Super Admin has not yet assigned management permissions.
+            Please contact the Super Admin.
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SARURASOKO | HarvestBridge
+    <br>
+    Growing Together — Where Harvests Meet Opportunities.
+</footer>
+
+</body>
+</html>

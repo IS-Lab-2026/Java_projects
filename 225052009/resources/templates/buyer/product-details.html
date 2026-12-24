@@ -1,0 +1,611 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details | SARURASOKO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #F4F7FB;
+            color: #102A43;
+        }
+
+        header {
+            background: #102A43;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 25px;
+            color: #2563EB;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .product-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(16, 42, 67, 0.07);
+        }
+
+        .product-visual {
+            min-height: 420px;
+            background: linear-gradient(145deg, #DDF5E8, #E8F1FF);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 110px;
+        }
+
+        .product-content {
+            padding: 38px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #E0F2FE;
+            color: #0369A1;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .listing-status {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin: 0 0 18px 8px;
+        }
+
+        .available-status {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .expected-status {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #64748B;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .price {
+            color: #0D9488;
+            font-size: 29px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            border-top: 1px solid #E2E8F0;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 25px 0;
+        }
+
+        .detail small {
+            display: block;
+            color: #94A3B8;
+            margin-bottom: 7px;
+            font-size: 12px;
+        }
+
+        .detail strong {
+            font-size: 15px;
+        }
+
+        .farmer-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #F8FAFC;
+            padding: 18px;
+            border-radius: 12px;
+            margin-top: 25px;
+        }
+
+        .farmer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #D1FAE5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+        }
+
+        .farmer-card small {
+            display: block;
+            color: #64748B;
+            margin-bottom: 5px;
+        }
+
+        .purchase-form {
+            margin-top: 28px;
+            padding: 22px;
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+        }
+
+        .purchase-form h2 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .purchase-form p {
+            color: #64748B;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .purchase-form label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .purchase-form input,
+        .purchase-form select {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .purchase-form button {
+            width: 100%;
+            padding: 14px;
+            background: #0D9488;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .purchase-form button:hover {
+            background: #0F766E;
+        }
+
+        .expected-notice {
+            margin-top: 28px;
+            padding: 20px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-left: 5px solid #D97706;
+            border-radius: 12px;
+            color: #92400E;
+            line-height: 1.7;
+        }
+
+        .expected-notice h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .expected-notice p {
+            font-size: 14px;
+        }
+
+        .message {
+            padding: 13px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .success-message {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .error-message {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        @media (max-width: 750px) {
+            .product-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .product-visual {
+                min-height: 230px;
+                font-size: 80px;
+            }
+
+            .product-content {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 25px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🌱 SARURASOKO</div>
+    <a th:href="@{/buyer/marketplace}">← Back to Marketplace</a>
+</header>
+
+<main class="container">
+
+    <a th:href="@{/buyer/marketplace}" class="back-link">
+        ← Continue browsing products
+    </a>
+
+    <section class="product-layout">
+
+        <div class="product-visual">
+            🌾
+        </div>
+
+        <div class="product-content">
+
+            <span class="category"
+                  th:text="${produce.category != null ? produce.category : 'General Produce'}">
+                Vegetables
+            </span>
+
+            <span th:if="${produce.listingType.name() == 'AVAILABLE'}"
+                  class="listing-status available-status">
+                AVAILABLE NOW
+            </span>
+
+            <span th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}"
+                  class="listing-status expected-status">
+                EXPECTED HARVEST
+            </span>
+
+            <h1 th:text="${produce.productName}">
+                Product Name
+            </h1>
+
+            <p class="description"
+               th:text="${produce.description != null and !produce.description.isBlank() ? produce.description : 'Fresh agricultural produce available from a local farmer.'}">
+                Product description
+            </p>
+
+            <div class="price"
+                 th:text="${produce.currency + ' ' + #numbers.formatDecimal(produce.price, 1, 2) + ' per ' + produce.priceUnit}">
+                RWF 1,500.00 per Kilograms
+            </div>
+
+            <div class="details">
+
+                <!-- Quantity for already harvested produce -->
+                <div class="detail"
+                     th:if="${produce.listingType.name() == 'AVAILABLE'}">
+                    <small>Available Quantity</small>
+                    <strong th:text="${availableQuantity + ' ' + produce.unit}">
+                        500 kg
+                    </strong>
+                </div>
+
+                <!-- Quantity for future harvest -->
+                <div class="detail"
+                     th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}">
+                    <small>Expected Quantity</small>
+                    <strong th:text="${produce.quantity + ' ' + produce.unit}">
+                        500 kg
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <small>Location</small>
+                    <strong th:text="${produce.location}">
+                        Kigali
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <small>Harvest Date</small>
+                    <strong th:text="${produce.harvestDate != null ? #temporals.format(produce.harvestDate, 'dd MMM yyyy') : 'Not specified'}">
+                        15 Dec 2026
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <small>Published</small>
+                    <strong th:text="${#temporals.format(produce.createdAt, 'dd MMM yyyy')}">
+                        12 Dec 2026
+                    </strong>
+                </div>
+
+            </div>
+
+            <div class="farmer-card">
+
+                <div class="farmer-avatar">👨‍🌾</div>
+
+                <div>
+                    <small>Product published by</small>
+                    <strong th:text="${produce.farmer.fullName}">
+                        Farmer Name
+                    </strong>
+                </div>
+
+            </div>
+
+            <div th:if="${successMessage}"
+                 class="message success-message"
+                 th:text="${successMessage}">
+            </div>
+
+            <div th:if="${errorMessage}"
+                 class="message error-message"
+                 th:text="${errorMessage}">
+            </div>
+
+            <!-- Purchase form: only for already harvested produce -->
+            <div class="purchase-form"
+                 th:if="${produce.listingType.name() == 'AVAILABLE'}">
+
+                <h2>Request This Product</h2>
+
+                <p>
+                    Enter your desired quantity and select your preferred
+                    measurement unit. The farmer's listed price will apply.
+                </p>
+
+                <form th:action="@{/buyer/product/{id}/request(id=${produce.id})}"
+                      method="post">
+
+                    <label for="requestedQuantity">
+                        Requested Quantity
+                    </label>
+
+                    <input type="number"
+                           id="requestedQuantity"
+                           name="requestedQuantity"
+                           min="0.00000001"
+                           step="0.00000001"
+                           placeholder="Enter quantity"
+                           required>
+
+                    <label for="buyerUnit">
+                        Select Measurement Unit
+                    </label>
+
+                    <select id="buyerUnit"
+                            name="buyerUnit"
+                            required>
+
+                        <!-- Weight -->
+                        <optgroup label="Weight"
+                                  th:if="${produce.unit == 'Grams' or produce.unit == 'Kilograms' or produce.unit == 'Tonnes'}">
+
+                            <option value="Grams"
+                                    th:selected="${produce.unit == 'Grams'}">
+                                Grams (g)
+                            </option>
+
+                            <option value="Kilograms"
+                                    th:selected="${produce.unit == 'Kilograms'}">
+                                Kilograms (kg)
+                            </option>
+
+                            <option value="Tonnes"
+                                    th:selected="${produce.unit == 'Tonnes'}">
+                                Metric Tonnes (t)
+                            </option>
+
+                        </optgroup>
+
+                        <!-- Volume -->
+                        <optgroup label="Volume"
+                                  th:if="${produce.unit == 'Millilitres' or produce.unit == 'Litres'}">
+
+                            <option value="Millilitres"
+                                    th:selected="${produce.unit == 'Millilitres'}">
+                                Millilitres (ml)
+                            </option>
+
+                            <option value="Litres"
+                                    th:selected="${produce.unit == 'Litres'}">
+                                Litres (L)
+                            </option>
+
+                        </optgroup>
+
+                        <!-- Count -->
+                        <optgroup label="Count"
+                                  th:if="${produce.unit == 'Pieces'}">
+
+                            <option value="Pieces" selected>
+                                Pieces
+                            </option>
+
+                        </optgroup>
+
+                    </select>
+
+                    <button type="submit">
+                        Submit Purchase Request
+                    </button>
+
+                </form>
+
+                <p style="margin-top: 15px;">
+                    Your request will be sent to the farmer for review.
+                    The final amount is calculated using the farmer's listed price.
+                </p>
+
+            </div>
+
+            <!-- Notice: future produce cannot be ordered immediately -->
+          
+<!-- Future harvest booking form -->
+<div class="purchase-form"
+     th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}">
+
+    <h2>🌱 Book This Future Harvest</h2>
+
+    <p>
+        Request part of this farmer's expected harvest in advance.
+        The farmer will review your booking and decide whether to accept it.
+        The farmer's listed price will apply.
+    </p>
+
+    <form th:action="@{/buyer/product/{id}/future-booking(id=${produce.id})}"
+          method="post">
+
+        <label for="futureRequestedQuantity">
+            Quantity You Want to Book
+        </label>
+
+        <input type="number"
+               id="futureRequestedQuantity"
+               name="requestedQuantity"
+               min="0.00000001"
+               step="0.00000001"
+               placeholder="Enter quantity"
+               required>
+
+        <label for="futureBuyerUnit">
+            Select Measurement Unit
+        </label>
+
+        <select id="futureBuyerUnit"
+                name="buyerUnit"
+                required>
+
+            <!-- Weight -->
+            <optgroup label="Weight"
+                      th:if="${produce.unit == 'Grams' or produce.unit == 'Kilograms' or produce.unit == 'Tonnes'}">
+
+                <option value="Grams"
+                        th:selected="${produce.unit == 'Grams'}">
+                    Grams (g)
+                </option>
+
+                <option value="Kilograms"
+                        th:selected="${produce.unit == 'Kilograms'}">
+                    Kilograms (kg)
+                </option>
+
+                <option value="Tonnes"
+                        th:selected="${produce.unit == 'Tonnes'}">
+                    Metric Tonnes (t)
+                </option>
+
+            </optgroup>
+
+            <!-- Volume -->
+            <optgroup label="Volume"
+                      th:if="${produce.unit == 'Millilitres' or produce.unit == 'Litres'}">
+
+                <option value="Millilitres"
+                        th:selected="${produce.unit == 'Millilitres'}">
+                    Millilitres (ml)
+                </option>
+
+                <option value="Litres"
+                        th:selected="${produce.unit == 'Litres'}">
+                    Litres (L)
+                </option>
+
+            </optgroup>
+
+            <!-- Count -->
+            <optgroup label="Count"
+                      th:if="${produce.unit == 'Pieces'}">
+
+                <option value="Pieces" selected>
+                    Pieces
+                </option>
+
+            </optgroup>
+
+        </select>
+
+        <button type="submit">
+            Submit Future Harvest Booking
+        </button>
+
+    </form>
+
+    <p style="margin-top: 15px;">
+        Your booking will initially have REQUESTED status.
+        The farmer must accept it before the quantity is reserved.
+        Submitting a booking does not guarantee that it will be accepted.
+    </p>
+
+</div>
+
+
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

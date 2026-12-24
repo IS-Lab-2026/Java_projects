@@ -1,0 +1,1094 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Browse Produce | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        :root {
+            --navy: #102A43;
+            --blue: #2563EB;
+            --blue-dark: #1D4ED8;
+            --turquoise: #0D9488;
+            --background: #F4F7FB;
+            --text: #26384A;
+            --muted: #7B8794;
+            --border: #E6ECF2;
+            --white: #FFFFFF;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 255px;
+            background: var(--navy);
+            color: white;
+            padding: 28px 18px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            padding: 5px 12px 35px;
+        }
+
+        .brand h2 {
+            font-size: 25px;
+            letter-spacing: 1px;
+            color: white;
+        }
+
+        .brand span {
+            color: #5EEAD4;
+        }
+
+        .brand p {
+            color: #A9BDCF;
+            font-size: 11px;
+            margin-top: 7px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-label {
+            color: #8299AD;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            padding: 15px 13px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #D2DCE7;
+            padding: 13px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #244768;
+            color: white;
+        }
+
+        .nav-link.active {
+            border-left: 3px solid #5EEAD4;
+        }
+
+        .nav-icon {
+            font-size: 18px;
+            width: 23px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .help-card {
+            background: #1D405E;
+            border-radius: 12px;
+            padding: 17px;
+            margin: 12px 4px 20px;
+        }
+
+        .help-card h4 {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .help-card p {
+            color: #B8CADA;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .help-card a {
+            display: inline-block;
+            color: #5EEAD4;
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* MAIN */
+
+        .main {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 78px;
+            background: white;
+            border-bottom: 1px solid var(--border);
+            padding: 0 38px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .topbar h3 {
+            color: var(--navy);
+            font-size: 17px;
+        }
+
+        .topbar p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            background: #DBEAFE;
+            color: var(--blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 17px;
+        }
+
+        .profile-info strong {
+            display: block;
+            font-size: 13px;
+            color: var(--navy);
+        }
+
+        .profile-info small {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .content {
+            padding: 35px 38px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* PAGE INTRO */
+
+        .page-intro {
+            background: linear-gradient(115deg, #102A43, #1D4ED8);
+            border-radius: 18px;
+            padding: 35px;
+            color: white;
+            margin-bottom: 28px;
+        }
+
+        .page-intro span {
+            display: inline-block;
+            background: rgba(94,234,212,0.16);
+            color: #99F6E4;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 11px;
+            margin-bottom: 15px;
+        }
+
+        .page-intro h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .page-intro p {
+            color: #D7E6F5;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        /* SEARCH */
+
+        .search-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 24px;
+            margin-bottom: 28px;
+        }
+
+        .search-panel h2 {
+            font-size: 17px;
+            color: var(--navy);
+            margin-bottom: 8px;
+        }
+
+        .search-panel p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 17px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-form input {
+            flex: 1;
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 14px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .search-form input:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px #DBEAFE;
+        }
+
+        .search-form button {
+            border: none;
+            background: var(--blue);
+            color: white;
+            padding: 0 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .search-form button:hover {
+            background: var(--blue-dark);
+        }
+
+        .clear-search {
+            display: inline-block;
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* CATEGORY FILTERS */
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 17px;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 19px;
+            color: var(--navy);
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .category-list {
+            display: flex;
+            gap: 11px;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: white;
+            color: var(--navy);
+            border: 1px solid var(--border);
+            border-radius: 25px;
+            padding: 11px 19px;
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+
+        /* PRODUCT GRID */
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transition: 0.25s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(16,42,67,0.08);
+            border-color: #BBD2F8;
+        }
+
+        .product-banner {
+            height: 105px;
+            background: linear-gradient(120deg, #E2F7F2, #DBEAFE);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 43px;
+        }
+
+        .product-content {
+            padding: 21px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #E8F0FF;
+            color: var(--blue);
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            width: fit-content;
+        }
+
+.listing-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 12px;
+    width: fit-content;
+}
+
+.available-status {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.expected-status {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+.expected-note {
+    background: #FFFBEB;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: auto;
+}
+
+.sold-out {
+    background: #E2E8F0;
+    color: #475569;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+        .product-content h3 {
+            font-size: 17px;
+            color: var(--navy);
+            margin-bottom: 9px;
+        }
+
+        .description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 17px;
+            min-height: 38px;
+            overflow-wrap: anywhere;
+        }
+
+        .product-details {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 15px 0;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px 10px;
+            margin-bottom: 17px;
+        }
+
+        .detail small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+            margin-bottom: 5px;
+        }
+
+        .detail strong {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+        .price {
+            color: var(--turquoise) !important;
+            font-size: 15px !important;
+        }
+
+        .farmer-info {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 17px;
+        }
+
+        .farmer-avatar {
+            width: 33px;
+            height: 33px;
+            background: #E2F7F2;
+            color: var(--turquoise);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .farmer-info small {
+            display: block;
+            color: var(--muted);
+            font-size: 10px;
+        }
+
+        .farmer-info strong {
+            display: block;
+            color: var(--navy);
+            font-size: 12px;
+        }
+
+    
+.request-btn {
+    display: block;
+    text-align: center;
+    background: var(--blue);
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: auto;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.request-btn:hover {
+    background: var(--blue-dark);
+}
+
+.request-note {
+    font-size: 10px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 8px;
+}
+
+
+        .request-note {
+            font-size: 10px;
+            color: var(--muted);
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #CBD8E5;
+            border-radius: 14px;
+            padding: 55px 25px;
+            text-align: center;
+            grid-column: 1 / -1;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .empty-state a {
+            display: inline-block;
+            background: var(--blue);
+            color: white;
+            padding: 11px 20px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        footer {
+            padding: 25px 38px;
+            color: var(--muted);
+            font-size: 11px;
+            border-top: 1px solid var(--border);
+            background: white;
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 1150px) {
+            .product-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 760px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 15px;
+            }
+
+            .brand {
+                padding: 5px 10px 15px;
+            }
+
+            .sidebar nav {
+                display: flex;
+                overflow-x: auto;
+                gap: 5px;
+            }
+
+            .nav-label,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .nav-link {
+                white-space: nowrap;
+                font-size: 12px;
+                padding: 10px;
+            }
+
+            .topbar {
+                padding: 0 18px;
+            }
+
+            .content {
+                padding: 22px 17px;
+            }
+
+            .page-intro {
+                padding: 27px 23px;
+            }
+
+            .page-intro h1 {
+                font-size: 23px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 20px;
+            }
+        }
+
+        @media(max-width: 430px) {
+            .search-form {
+                flex-direction: column;
+            }
+
+            .search-form button {
+                padding: 13px;
+            }
+
+            .profile-info {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>SARURA<span>SOKO</span></h2>
+            <p>SMART AGRICULTURAL MARKETPLACE</p>
+        </div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav>
+            <a th:href="@{/buyer/dashboard}" class="nav-link">
+                <span class="nav-icon">⌂</span>
+                Dashboard
+            </a>
+
+            <a th:href="@{/buyer/marketplace}"
+               class="nav-link active">
+                <span class="nav-icon">▦</span>
+                Browse Produce
+            </a>
+
+        <a th:href="@{/buyer/my-orders}" class="nav-link">
+                <span class="nav-icon">▤</span>
+                My Orders
+            </a>
+
+            <a th:href="@{/buyer/saved}" class="nav-link">
+                <span class="nav-icon">♡</span>
+                Saved Products
+            </a>
+
+            <a th:href="@{/support}" class="nav-link">
+                <span class="nav-icon">🎧</span>
+                Customer Support
+            </a>
+        </nav>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <nav>
+            <a th:href="@{/buyer/profile}" class="nav-link">
+                <span class="nav-icon">◉</span>
+                My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <h4>Need assistance?</h4>
+                <p>We're here to help you find the right agricultural products for your business.</p>
+                <a th:href="@{/support}">Contact Support →</a>
+            </div>
+
+         
+<form th:action="@{/logout}" method="post" style="margin: 0;">
+
+    <input type="hidden"
+           th:name="${_csrf.parameterName}"
+           th:value="${_csrf.token}">
+
+    <button type="submit"
+            class="nav-link"
+            style="width:100%;
+                   border:none;
+                   background:transparent;
+                   cursor:pointer;
+                   text-align:left;
+                   font:inherit;">
+
+        <span class="nav-icon">↪</span>
+        Logout
+
+    </button>
+
+</form>
+
+
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+
+            <div>
+                <h3>Buyer Workspace</h3>
+                <p>Your agricultural sourcing center</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">B</div>
+
+                <div class="profile-info">
+                    <strong th:text="${firstName}">Buyer</strong>
+                    <small>Verified marketplace role</small>
+                </div>
+            </div>
+
+        </header>
+
+        <div class="content">
+
+            <!-- INTRODUCTION -->
+            <section class="page-intro">
+                <span>✦ SARURASOKO MARKETPLACE</span>
+
+                <h1>Discover Fresh Produce</h1>
+
+                <p>
+                    Explore agricultural products published by farmers.
+                    Find the produce your business needs and plan your
+                    sourcing with confidence.
+                </p>
+            </section>
+
+            <!-- SEARCH -->
+            <section class="search-panel">
+
+                <h2>Find the produce you need</h2>
+
+                <p>
+                    Search for products by name, such as tomatoes,
+                    beans, rice or potatoes.
+                </p>
+
+                <form class="search-form"
+                      th:action="@{/buyer/marketplace}"
+                      method="get">
+
+                    <input
+                        type="text"
+                        name="keyword"
+                        th:value="${keyword}"
+                        placeholder="Search for tomatoes, beans, rice..."
+                    >
+
+                    <button type="submit">Search Produce</button>
+
+                </form>
+
+                <a th:if="${keyword != null or category != null}"
+                   th:href="@{/buyer/marketplace}"
+                   class="clear-search">
+                    Clear search and filters
+                </a>
+
+            </section>
+
+            <!-- CATEGORIES -->
+            <section class="category-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Explore Categories</h2>
+                        <p>Choose a category to narrow your search.</p>
+                    </div>
+                </div>
+
+                <div class="category-list">
+
+                    <a th:href="@{/buyer/marketplace}"
+                       class="category-btn"
+                       th:classappend="${category == null and keyword == null} ? ' active' : ''">
+                        All Produce
+                    </a>
+
+                    <a th:href="@{/buyer/marketplace(category='Vegetables')}"
+                       class="category-btn"
+                       th:classappend="${category == 'Vegetables'} ? ' active' : ''">
+                        🥬 Vegetables
+                    </a>
+
+                    <a th:href="@{/buyer/marketplace(category='Fruits')}"
+                       class="category-btn"
+                       th:classappend="${category == 'Fruits'} ? ' active' : ''">
+                        🍎 Fruits
+                    </a>
+
+                    <a th:href="@{/buyer/marketplace(category='Grains')}"
+                       class="category-btn"
+                       th:classappend="${category == 'Grains'} ? ' active' : ''">
+                        🌾 Grains
+                    </a>
+
+                    <a th:href="@{/buyer/marketplace(category='Legumes')}"
+                       class="category-btn"
+                       th:classappend="${category == 'Legumes'} ? ' active' : ''">
+                        🫘 Legumes
+                    </a>
+
+                </div>
+
+            </section>
+
+            <!-- PRODUCTS -->
+            <section>
+
+                <div class="section-heading">
+                    <div>
+                       <h2>Produce Listings</h2>
+
+                       <p th:if="${keyword == null and category == null}">
+    Explore harvested produce and upcoming harvests from our farming community.
+</p>
+
+                        <p th:if="${category != null}"
+                           th:text="'Category: ' + ${category}">
+                            Selected category
+                        </p>
+
+                        <p th:if="${keyword == null and category == null}">
+                            Fresh listings from our farming community.
+                        </p>
+                    </div>
+
+                    <span style="font-size:12px;color:#7B8794;"
+                          th:text="${#lists.size(produceList)} + ' listing(s)'">
+                        0 listings
+                    </span>
+                </div>
+
+                <div class="product-grid">
+
+                    <!-- PRODUCT CARD -->
+           <article class="product-card"
+         th:each="produce : ${produceList}"
+         th:onclick="|window.location.href='@{/buyer/product/{id}(id=${produce.id})}'|"
+         style="cursor: pointer;">
+
+                        <div class="product-banner">
+                            🌱
+                        </div>
+
+                        <div class="product-content">
+
+                            <span class="product-category"
+                                  th:text="${produce.category != null ? produce.category : 'General Produce'}">
+                                Vegetables
+                            </span>
+
+<span th:if="${produce.listingType.name() == 'AVAILABLE'}"
+      class="listing-status available-status">
+    AVAILABLE NOW
+</span>
+
+<span th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}"
+      class="listing-status expected-status">
+    EXPECTED HARVEST
+</span>
+
+                        
+                            
+
+                            <h3 th:text="${produce.productName}">
+                                Fresh Tomatoes
+                            </h3>
+
+                            <p class="description"
+                               th:text="${produce.description != null and !produce.description.isBlank() ? produce.description : 'Fresh agricultural produce available from a local farmer.'}">
+                                Product description
+                            </p>
+
+                            <div class="product-details">
+
+   
+<!-- Already harvested produce -->
+<div class="detail"
+     th:if="${produce.listingType.name() == 'AVAILABLE'}">
+
+    <small>Available Quantity</small>
+
+    <strong th:text="${availableQuantities[produce.id] + ' ' + produce.unit}">
+        500 kg
+    </strong>
+
+</div>
+
+<!-- Future harvest produce -->
+<div class="detail"
+     th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}">
+
+    <small>Expected Quantity</small>
+
+    <strong th:text="${produce.quantity + ' ' + produce.unit}">
+        500 kg
+    </strong>
+
+</div>
+
+
+                               <div class="detail">
+    <small>Price per Unit</small>
+    <strong class="price"
+            th:text="${produce.currency} + ' ' + ${#numbers.formatDecimal(produce.price, 1, 2)} + ' per ' + ${produce.priceUnit}">
+        RWF 1,500.00 per Kilograms
+    </strong>
+</div>
+
+                                <div class="detail">
+                                    <small>Location</small>
+                                    <strong th:text="${produce.location}">
+                                        Kigali
+                                    </strong>
+                                </div>
+
+                                <div class="detail">
+                                    <small>Expected Harvest</small>
+                                    <strong th:text="${produce.harvestDate != null ? #temporals.format(produce.harvestDate, 'dd MMM yyyy') : 'Not specified'}">
+                                        15 Dec 2026
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <div class="farmer-info">
+
+                                <div class="farmer-avatar">👨‍🌾</div>
+
+                                <div>
+                                    <small>Published by farmer</small>
+
+                                    <strong th:text="${produce.farmer.fullName}">
+                                        Farmer
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                           
+<!-- Purchase option for available produce with remaining stock -->
+<a th:if="${produce.listingType.name() == 'AVAILABLE'
+           and availableQuantities[produce.id] > 0}"
+   th:href="@{/buyer/product/{id}(id=${produce.id})}"
+   class="request-btn"
+   onclick="event.stopPropagation();">
+
+    View Product & Request
+</a>
+
+<!-- Sold-out available produce -->
+<div class="sold-out"
+     th:if="${produce.listingType.name() == 'AVAILABLE'
+             and availableQuantities[produce.id] <= 0}">
+
+    Currently Out of Stock
+
+</div>
+
+<!-- Expected harvest cannot be ordered immediately -->
+<div class="expected-note"
+     th:if="${produce.listingType.name() == 'EXPECTED_HARVEST'}">
+
+    This produce is not yet harvested.
+    You can view its expected harvest details,
+    but immediate purchase requests are not available.
+
+</div>
+
+
+                        </div>
+
+                    </article>
+
+                    <!-- EMPTY STATE -->
+                    <div class="empty-state"
+                         th:if="${#lists.isEmpty(produceList)}">
+
+                        <div class="empty-icon">🌱</div>
+
+                        <h3>No produce found</h3>
+
+                        <p>
+                            We couldn't find any listings matching your
+                            search or selected category.
+                            Try another product or explore all produce.
+                        </p>
+
+                        <a th:href="@{/buyer/marketplace}">
+                            View All Produce
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <footer>
+            <span>© 2026 SARURASOKO. All rights reserved.</span>
+            <span>Connecting Farmers. Empowering Buyers. Growing Markets.</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

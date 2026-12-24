@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Booking Details | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #26352a;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #174d32, #79a94d);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            line-height: 1.6;
+            color: #e5f1e8;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #e3ebe2;
+        }
+
+        .card h2 {
+            color: #174d32;
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .detail {
+            background: #f7f9f6;
+            padding: 15px;
+            border-radius: 9px;
+        }
+
+        .detail span {
+            display: block;
+            color: #718074;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .detail strong {
+            color: #174d32;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 20px;
+            background: #fff2d6;
+            color: #936000;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .status.ACCEPTED,
+        .status.FULFILLED {
+            background: #e1f4e5;
+            color: #176334;
+        }
+
+        .status.REJECTED {
+            background: #fde8e8;
+            color: #a12626;
+        }
+
+        .contact {
+            background: #e8f7ed;
+            border: 1px solid #b9e5c5;
+        }
+
+        .contact h2 {
+            color: #176334;
+        }
+
+        .notice {
+            background: #fff7e6;
+            color: #805b12;
+            padding: 17px;
+            border-radius: 9px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #174d32;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media(max-width: 500px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .header, .card {
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <h1>Future Harvest Booking Details</h1>
+        <p>
+            Review the buyer's future harvest booking and access
+            their contact information after accepting the booking.
+        </p>
+    </header>
+
+    <section class="card">
+        <h2>Booking Information</h2>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>Booking Number</span>
+                <strong th:text="${booking.id}">1</strong>
+            </div>
+
+            <div class="detail">
+                <span>Product</span>
+                <strong th:text="${booking.produce.productName}">Rice</strong>
+            </div>
+
+            <div class="detail">
+                <span>Booking Status</span>
+                <strong class="status"
+                        th:classappend="${booking.status.name()}"
+                        th:text="${booking.status}">REQUESTED</strong>
+            </div>
+
+            <div class="detail">
+                <span>Buyer</span>
+                <strong th:text="${otherPartyName}">Buyer Name</strong>
+            </div>
+
+            <div class="detail">
+                <span>Buyer's Requested Quantity</span>
+                <strong th:if="${booking.buyerRequestedQuantity != null
+                                and booking.buyerRequestedUnit != null}"
+                        th:text="${booking.buyerRequestedQuantity + ' ' + booking.buyerRequestedUnit}">
+                    5 Kilograms
+                </strong>
+
+                <strong th:if="${booking.buyerRequestedQuantity == null
+                                or booking.buyerRequestedUnit == null}"
+                        th:text="${booking.requestedQuantity + ' ' + booking.produce.unit}">
+                    5 Kilograms
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Quantity in Your Listing Unit</span>
+                <strong th:text="${booking.requestedQuantity + ' ' + booking.produce.unit}">
+                    5 Kilograms
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Your Listed Price</span>
+                <strong th:text="${booking.currency + ' ' +
+                    #numbers.formatDecimal(booking.unitPrice, 1, 2) +
+                    ' per ' + booking.priceUnit}">
+                    RWF 1,000 per Kilogram
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Total Booking Amount</span>
+                <strong th:text="${booking.currency + ' ' +
+                    #numbers.formatDecimal(booking.totalPrice, 1, 2)}">
+                    RWF 5,000
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Expected Harvest Date</span>
+                <strong th:text="${booking.expectedHarvestDate}">
+                    Expected Date
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Produce Location</span>
+                <strong th:text="${booking.produce.location}">
+                    Location
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Booking Request Date</span>
+                <strong th:text="${booking.createdAt}">
+                    Request Date
+                </strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card contact" th:if="${contactUnlocked}">
+        <h2>Buyer Contact Information</h2>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>Buyer's Name</span>
+                <strong th:text="${otherPartyName}">
+                    Buyer Name
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Buyer's Phone Number</span>
+                <strong th:text="${otherPartyPhone}">
+                    07XXXXXXXX
+                </strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card" th:unless="${contactUnlocked}">
+        <h2>Buyer Contact Information</h2>
+
+        <div class="notice">
+            The buyer's phone number is private and will become
+            available here after you accept the future harvest booking.
+        </div>
+    </section>
+
+    <a th:href="@{/farmer/future-bookings}" class="back-link">
+        ← Back to Future Bookings
+    </a>
+
+</div>
+
+</body>
+</html>
