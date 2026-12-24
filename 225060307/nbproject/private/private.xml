@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project-private xmlns="http://www.netbeans.org/ns/project-private/1">
+    <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
+    <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
+        <group>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/smartmarkettracker/SmartMarketTracker.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/model/User.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/model/Market.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/model/Product.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/model/PriceRecord.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/model/ShoppingItem.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/dao/DatabaseConnection.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/dao/UserDAO.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/dao/MarketDAO.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/dao/ProductDAO.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/dao/PriceRecordDAO.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/util/FormatUtil.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/view/LoginView.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/util/UiTheme.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/controller/LoginController.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/view/AdminDashboardView.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/controller/AdminController.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/view/ShopperDashboardView.java</file>
+            <file>file:/C:/Users/hp/Documents/NetBeansProjects/SmartMarketTracker/src/com/kigalimarket/controller/ShopperController.java</file>
+        </group>
+    </open-files>
+</project-private>

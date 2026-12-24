@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Details | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7fc;
+            color: #26384a;
+            padding: 35px 18px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: auto;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #102a43, #1d4ed8, #3985e8);
+            color: white;
+            padding: 36px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.12);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 14px;
+        }
+
+        .header h1 {
+            font-size: 29px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #d7e6f5;
+            line-height: 1.7;
+            max-width: 650px;
+        }
+
+        .card {
+            background: white;
+            padding: 28px;
+            border-radius: 15px;
+            margin-bottom: 22px;
+            border: 1px solid #e6ecf2;
+            box-shadow: 0 5px 18px rgba(25, 55, 90, 0.045);
+        }
+
+        .card h2 {
+            color: #102a43;
+            font-size: 19px;
+            margin-bottom: 21px;
+        }
+
+        .section-description {
+            color: #718096;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-top: -12px;
+            margin-bottom: 20px;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .detail {
+            background: #f5f8fc;
+            border: 1px solid #eaf0f7;
+            padding: 17px;
+            border-radius: 11px;
+            min-width: 0;
+        }
+
+        .detail span {
+            display: block;
+            color: #7b8794;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .detail strong {
+            color: #102a43;
+            overflow-wrap: anywhere;
+            font-size: 14px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 8px 13px;
+            border-radius: 20px;
+            background: #fff2d6;
+            color: #936000;
+            font-weight: bold;
+            font-size: 11px;
+        }
+
+        .status.ACCEPTED {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.DISPATCHED {
+            background: #e5efff;
+            color: #2454a0;
+        }
+
+        .status.COMPLETED {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status.REJECTED {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status.CANCELLED {
+            background: #eeeeee;
+            color: #555555;
+        }
+
+        .contact {
+            background: #effaf3;
+            border: 1px solid #b9e5c5;
+        }
+
+        .contact h2 {
+            color: #176334;
+        }
+
+        .notice {
+            background: #fff7e6;
+            color: #805b12;
+            padding: 18px;
+            border-radius: 10px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .action-card {
+            border: 1px solid #cbdcf8;
+            background: linear-gradient(145deg, #ffffff, #f3f7ff);
+        }
+
+        .action-card h2 {
+            margin-bottom: 10px;
+        }
+
+        .action-card p {
+            color: #66758a;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .action-button {
+            display: inline-block;
+            border: none;
+            padding: 13px 23px;
+            border-radius: 9px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .confirm-button {
+            background: #1d4ed8;
+            color: white;
+        }
+
+        .confirm-button:hover {
+            background: #163da9;
+            transform: translateY(-1px);
+        }
+
+        .completed-message {
+            background: #e9f7ee;
+            border: 1px solid #c4e7cf;
+            color: #176334;
+            padding: 19px;
+            border-radius: 11px;
+            line-height: 1.7;
+            font-size: 14px;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            padding: 13px 21px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 13px;
+            margin-top: 3px;
+        }
+
+        .back-link:hover {
+            background: #1d4ed8;
+        }
+
+        @media(max-width: 550px) {
+            body {
+                padding: 18px 12px;
+            }
+
+            .header {
+                padding: 25px 21px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 21px 17px;
+            }
+
+            .action-button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <span class="eyebrow">SARURASOKO | HARVESTBRIDGE</span>
+
+        <h1>Order Details</h1>
+
+        <p>
+            Track your purchase, review the farmer's listed price,
+            access contact information after acceptance and confirm
+            receipt when your order arrives.
+        </p>
+    </header>
+
+    <section class="card">
+        <h2>Order Information</h2>
+
+        <p class="section-description">
+            Review the details of your purchase request and the farmer's
+            original listed price.
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>Order Number</span>
+                <strong th:text="${request.id}">1</strong>
+            </div>
+
+            <div class="detail">
+                <span>Product</span>
+                <strong th:text="${request.produce.productName}">Rice</strong>
+            </div>
+
+            <div class="detail">
+                <span>Order Status</span>
+                <strong class="status"
+                        th:classappend="${request.status.name()}"
+                        th:text="${request.status}">
+                    REQUESTED
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Farmer</span>
+                <strong th:text="${request.produce.farmer.fullName}">
+                    Farmer Name
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Requested Quantity</span>
+
+                <strong th:text="${request.buyerRequestedQuantity != null ?
+                    request.buyerRequestedQuantity + ' ' + request.buyerRequestedUnit :
+                    request.requestedQuantity + ' ' + request.produce.unit}">
+                    5 Kilograms
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Farmer's Listed Price</span>
+
+                <strong th:text="${request.produce.currency + ' ' +
+                    #numbers.formatDecimal(request.unitPrice, 1, 2) +
+                    ' per ' + request.priceUnit}">
+                    RWF 1,000 per Kilogram
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Total Amount</span>
+
+                <strong th:text="${request.produce.currency + ' ' +
+                    #numbers.formatDecimal(request.totalPrice, 1, 2)}">
+                    RWF 5,000
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Produce Location</span>
+                <strong th:text="${request.produce.location}">Kigali</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card contact" th:if="${contactUnlocked}">
+        <h2>Farmer Contact Information</h2>
+
+        <p class="section-description">
+            The farmer has accepted your order. You can now contact them
+            directly to coordinate payment and fulfilment.
+        </p>
+
+        <div class="details">
+
+            <div class="detail">
+                <span>Farmer's Name</span>
+                <strong th:text="${otherPartyName}">
+                    Farmer Name
+                </strong>
+            </div>
+
+            <div class="detail">
+                <span>Farmer's Phone Number</span>
+                <strong th:text="${otherPartyPhone}">
+                    07XXXXXXXX
+                </strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="card" th:unless="${contactUnlocked}">
+        <h2>Farmer Contact Information</h2>
+
+        <div class="notice">
+            The farmer's phone number is private and will become
+            available here after the farmer accepts your purchase request.
+        </div>
+    </section>
+
+    <!-- Buyer confirms receipt only after farmer dispatches. -->
+    <section class="card action-card"
+             th:if="${request.status.name() == 'DISPATCHED'}">
+
+        <h2>Have You Received Your Order?</h2>
+
+        <p>
+            The farmer has marked this order as dispatched.
+            Please confirm receipt only after you have actually received
+            the produce.
+        </p>
+
+        <form th:action="@{/buyer/my-orders/{id}/complete(id=${request.id})}"
+              method="post"
+              onsubmit="return confirm('Please confirm that you have received this order. This will mark the order as completed.');">
+
+            <button type="submit" class="action-button confirm-button">
+                Confirm Receipt &amp; Complete Order
+            </button>
+
+        </form>
+    </section>
+
+    <!-- Accepted order: waiting for farmer dispatch. -->
+    <section class="card" th:if="${request.status.name() == 'ACCEPTED'}">
+
+        <h2>Order Accepted</h2>
+
+        <div class="notice">
+            The farmer has accepted your purchase request.
+            You can now contact the farmer directly. Your order is
+            waiting to be dispatched.
+        </div>
+
+    </section>
+
+    <!-- Completed order. -->
+    <section class="card" th:if="${request.status.name() == 'COMPLETED'}">
+
+        <h2>Order Successfully Completed</h2>
+
+        <div class="completed-message">
+            You have confirmed receipt of your produce.
+            This purchase order is now successfully completed.
+            Thank you for using SARURASOKO!
+        </div>
+
+    </section>
+
+    <!-- Request still awaiting farmer decision. -->
+    <section class="card" th:if="${request.status.name() == 'REQUESTED'}">
+
+        <h2>Awaiting Farmer Response</h2>
+
+        <div class="notice">
+            Your purchase request has been submitted successfully.
+            Please wait for the farmer to accept or reject it.
+        </div>
+
+    </section>
+
+    <section class="card" th:if="${request.status.name() == 'REJECTED'}">
+
+        <h2>Request Rejected</h2>
+
+        <div class="notice">
+            Unfortunately, the farmer has rejected this purchase request.
+        </div>
+
+    </section>
+
+    <section class="card" th:if="${request.status.name() == 'CANCELLED'}">
+
+        <h2>Request Cancelled</h2>
+
+        <div class="notice">
+            This purchase request has been cancelled.
+        </div>
+
+    </section>
+
+    <a th:href="@{/buyer/my-orders}" class="back-link">
+        &larr; Back to My Orders
+    </a>
+
+</div>
+
+</body>
+</html>

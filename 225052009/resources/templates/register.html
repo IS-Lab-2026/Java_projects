@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SARURASOKO</title>
+
+    <link rel="stylesheet" th:href="@{/css/auth.css}">
+</head>
+
+<body>
+
+<div class="auth-page">
+
+    <!-- LEFT SIDE: BRANDING -->
+    <section class="auth-visual">
+
+        <div class="visual-overlay"></div>
+
+        <a href="/" class="brand">
+            SARURA<span>SOKO</span>
+            <small>HARVESTBRIDGE</small>
+        </a>
+
+        <div class="visual-content">
+            <span class="visual-tag">GROW TOGETHER. TRADE BETTER.</span>
+
+            <h1>Where Harvests<br>Meet Opportunities.</h1>
+
+            <p>
+                Connect directly with trusted agricultural partners.
+                Discover markets, plan harvests and build stronger
+                business opportunities.
+            </p>
+
+            <div class="visual-footer">
+                <span>Growing connections.</span>
+                <span>Building opportunities.</span>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT SIDE: REGISTRATION FORM -->
+    <main class="auth-form-section">
+
+        <div class="form-container">
+
+            <a href="/" class="mobile-brand">
+                SARURA<span>SOKO</span>
+            </a>
+
+            <div class="form-heading">
+                <span class="eyebrow">JOIN OUR COMMUNITY</span>
+
+                <h2>Create your account</h2>
+
+                <p>
+                    Start connecting with Rwanda's agricultural
+                    marketplace.
+                </p>
+            </div>
+
+            <form th:action="@{/register}"
+                  th:object="${user}"
+                  method="post">
+
+                <div class="form-error"
+                     th:if="${error}"
+                     th:text="${error}">
+                </div>
+
+                <div class="form-group">
+                    <label for="fullName">Full name</label>
+
+                    <input type="text"
+                           id="fullName"
+                           th:field="*{fullName}"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           required>
+
+                    <small class="field-error"
+                           th:errors="*{fullName}">
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+
+                    <input type="email"
+                           id="email"
+                           th:field="*{email}"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required>
+
+                    <small class="field-error"
+                           th:errors="*{email}">
+                    </small>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="phone">Phone number</label>
+
+                        <input type="tel"
+                               id="phone"
+                               th:field="*{phone}"
+                               placeholder="+250..."
+                               autocomplete="tel"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+
+                        <input type="text"
+                               id="location"
+                               th:field="*{location}"
+                               placeholder="District / City"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="role">I want to join as a</label>
+
+                    <select id="role"
+                            th:field="*{role}"
+                            required>
+
+                        <option value="" disabled selected>
+                            Select account type
+                        </option>
+
+                        <option value="FARMER">Farmer</option>
+                        <option value="BUYER">Buyer</option>
+
+                    </select>
+
+                    <small class="field-error"
+                           th:errors="*{role}">
+                    </small>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Create password</label>
+
+                    <input type="password"
+                           id="password"
+                           th:field="*{password}"
+                           placeholder="Create a strong password"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm password</label>
+
+                    <input type="password"
+                           id="confirmPassword"
+                           name="confirmPassword"
+                           placeholder="Enter your password again"
+                           autocomplete="new-password"
+                           minlength="8"
+                           required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Create My Account
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="form-bottom">
+                Already have an account?
+                <a th:href="@{/login}">Log in</a>
+            </div>
+
+            <p class="terms">
+                By creating an account, you agree to use
+                SARURASOKO responsibly.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>

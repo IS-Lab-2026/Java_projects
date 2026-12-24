@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+<Properties><Property name="defaultCloseOperation" type="int" value="3"/><Property name="title" type="java.lang.String" value="Smart Offline Queue &amp; Service Analytics System"/></Properties>
+<SyntheticProperties><SyntheticProperty name="formSizePolicy" type="int" value="1"/></SyntheticProperties>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
+<SubComponents>
+<Container class="javax.swing.JTabbedPane" name="tabs">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout"/>
+<SubComponents>
+<Container class="javax.swing.JPanel" name="kioskPanel">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription"><JTabbedPaneConstraints tabName="Kiosk"><Property name="tabTitle" type="java.lang.String" value="Kiosk"/></JTabbedPaneConstraints></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
+<SubComponents>
+<Container class="javax.swing.JPanel" name="serviceButtons">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="North"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="rows" type="int" value="1"/><Property name="columns" type="int" value="3"/></Layout>
+<SubComponents>
+<Component class="javax.swing.JButton" name="generalButton">
+<Properties><Property name="text" type="java.lang.String" value="General"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="ff" green="c8" red="8c" type="rgb"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="generalButtonActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="priorityButton">
+<Properties><Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Priority&lt;br&gt;&lt;small&gt;Elderly / urgent&lt;/small&gt;&lt;/center&gt;&lt;/html&gt;"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="96" green="aa" red="ff" type="rgb"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="priorityButtonActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="specializedButton">
+<Properties><Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;center&gt;Specialized&lt;br&gt;&lt;small&gt;Documents / special process&lt;/small&gt;&lt;/center&gt;&lt;/html&gt;"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="aa" green="e6" red="aa" type="rgb"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="specializedButtonActionPerformed"/></Events>
+</Component>
+</SubComponents>
+</Container>
+<Container class="javax.swing.JScrollPane" name="ticketScroll">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+<SubComponents>
+<Component class="javax.swing.JTextArea" name="ticketArea">
+<Properties><Property name="editable" type="boolean" value="false"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Monospaced" size="15" style="0"/></Property></Properties>
+</Component>
+</SubComponents>
+</Container>
+<Component class="javax.swing.JCheckBox" name="pagerBox">
+<Properties><Property name="text" type="java.lang.String" value="Give visitor a smart pager"/></Properties>
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+</Component>
+</SubComponents>
+</Container>
+<Container class="javax.swing.JPanel" name="displayPanel">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription"><JTabbedPaneConstraints tabName="Display"><Property name="tabTitle" type="java.lang.String" value="Display"/></JTabbedPaneConstraints></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="rows" type="int" value="3"/><Property name="columns" type="int" value="1"/></Layout>
+<SubComponents>
+<Component class="javax.swing.JLabel" name="callLabel">
+<Properties><Property name="text" type="java.lang.String" value="Please wait / Veuillez patienter"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="22" style="1"/></Property><Property name="horizontalAlignment" type="int" value="0"/></Properties>
+</Component>
+<Container class="javax.swing.JPanel" name="countersPanel">
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="rows" type="int" value="1"/><Property name="columns" type="int" value="3"/></Layout>
+<SubComponents>
+<Component class="javax.swing.JLabel" name="counter1">
+<Properties><Property name="text" type="java.lang.String" value="---"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="40" style="1"/></Property><Property name="horizontalAlignment" type="int" value="0"/><Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo"><TitledBorder title="Counter 1"/></Border></Property></Properties>
+</Component>
+<Component class="javax.swing.JLabel" name="counter2">
+<Properties><Property name="text" type="java.lang.String" value="---"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="40" style="1"/></Property><Property name="horizontalAlignment" type="int" value="0"/><Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo"><TitledBorder title="Counter 2"/></Border></Property></Properties>
+</Component>
+<Component class="javax.swing.JLabel" name="counter3">
+<Properties><Property name="text" type="java.lang.String" value="---"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="40" style="1"/></Property><Property name="horizontalAlignment" type="int" value="0"/><Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor"><Border info="org.netbeans.modules.form.compat2.border.TitledBorderInfo"><TitledBorder title="Counter 3 (Specialized)"/></Border></Property></Properties>
+</Component>
+</SubComponents>
+</Container>
+<Container class="javax.swing.JScrollPane" name="waitingScroll">
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+<SubComponents>
+<Component class="javax.swing.JTextArea" name="waitingArea">
+<Properties><Property name="editable" type="boolean" value="false"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Monospaced" size="15" style="0"/></Property></Properties>
+</Component>
+</SubComponents>
+</Container>
+</SubComponents>
+</Container>
+<Container class="javax.swing.JPanel" name="deskPanel">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription"><JTabbedPaneConstraints tabName="Staff Desk"><Property name="tabTitle" type="java.lang.String" value="Staff Desk"/></JTabbedPaneConstraints></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
+<SubComponents>
+<Container class="javax.swing.JPanel" name="deskTop">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="North"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="rows" type="int" value="2"/><Property name="columns" type="int" value="1"/></Layout>
+<SubComponents>
+<Component class="javax.swing.JComboBox" name="counterBox">
+<Properties><Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor"><StringArray count="3"><StringItem index="0" value="Counter 1"/><StringItem index="1" value="Counter 2"/><StringItem index="2" value="Counter 3"/></StringArray></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="counterBoxActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="nextButton">
+<Properties><Property name="text" type="java.lang.String" value="NEXT"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property><Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor"><Color blue="64" green="dc" red="ff" type="rgb"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="nextButtonActionPerformed"/></Events>
+</Component>
+</SubComponents>
+</Container>
+<Component class="javax.swing.JLabel" name="deskLabel">
+<Properties><Property name="text" type="java.lang.String" value="Counter free"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="30" style="1"/></Property><Property name="horizontalAlignment" type="int" value="0"/></Properties>
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+</Component>
+<Container class="javax.swing.JPanel" name="feedbackPanel">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout"><Property name="rows" type="int" value="1"/><Property name="columns" type="int" value="4"/></Layout>
+<SubComponents>
+<Component class="javax.swing.JButton" name="happyButton">
+<Properties><Property name="text" type="java.lang.String" value="Happy"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="happyButtonActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="neutralButton">
+<Properties><Property name="text" type="java.lang.String" value="Neutral"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="neutralButtonActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="dissatisfiedButton">
+<Properties><Property name="text" type="java.lang.String" value="Dissatisfied"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="dissatisfiedButtonActionPerformed"/></Events>
+</Component>
+<Component class="javax.swing.JButton" name="noRatingButton">
+<Properties><Property name="text" type="java.lang.String" value="No rating"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="noRatingButtonActionPerformed"/></Events>
+</Component>
+</SubComponents>
+</Container>
+</SubComponents>
+</Container>
+<Container class="javax.swing.JPanel" name="reportPanel">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout" value="org.netbeans.modules.form.compat2.layouts.support.JTabbedPaneSupportLayout$JTabbedPaneConstraintsDescription"><JTabbedPaneConstraints tabName="Reports"><Property name="tabTitle" type="java.lang.String" value="Reports"/></JTabbedPaneConstraints></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout"/>
+<SubComponents>
+<Container class="javax.swing.JScrollPane" name="reportScroll">
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="Center"/></Constraint></Constraints>
+<Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout"/>
+<SubComponents>
+<Component class="javax.swing.JTextArea" name="reportArea">
+<Properties><Property name="editable" type="boolean" value="false"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Monospaced" size="15" style="0"/></Property></Properties>
+</Component>
+</SubComponents>
+</Container>
+<Component class="javax.swing.JButton" name="reportButton">
+<Properties><Property name="text" type="java.lang.String" value="Refresh report"/><Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor"><Font name="Dialog" size="18" style="1"/></Property></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="reportButtonActionPerformed"/></Events>
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+</Component>
+</SubComponents>
+</Container>
+</SubComponents>
+</Container>
+<Component class="javax.swing.JButton" name="logoutButton">
+<Properties><Property name="text" type="java.lang.String" value="Log out"/></Properties>
+<Events><EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="logoutButtonActionPerformed"/></Events>
+<Constraints><Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription"><BorderConstraints direction="South"/></Constraint></Constraints>
+</Component>
+</SubComponents>
+</Form>

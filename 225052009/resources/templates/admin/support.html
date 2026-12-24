@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Inbox | SARURASOKO Administration</title>
+
+    <style>
+        :root {
+            --navy: #14243a;
+            --navy-light: #203650;
+            --green: #16845b;
+            --green-light: #e8f5ee;
+            --background: #f4f7fa;
+            --white: #ffffff;
+            --text: #263548;
+            --muted: #718096;
+            --border: #e4eaf0;
+            --orange: #b96b13;
+            --red: #bd4242;
+            --blue: #3269b0;
+            --shadow: 0 8px 28px rgba(25, 45, 70, 0.06);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        .topbar {
+            background: var(--navy);
+            color: white;
+            padding: 17px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .brand span {
+            color: #72d5a4;
+        }
+
+        .topbar small {
+            display: block;
+            color: #b9c8d8;
+            font-size: 11px;
+            margin-top: 4px;
+            letter-spacing: 1.2px;
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .top-actions a,
+        .logout-button {
+            color: #e9f0f7;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 9px 12px;
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        .top-actions a:hover {
+            background: var(--navy-light);
+        }
+
+        .logout-button {
+            background: #a83e43;
+            border: none;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #8f3036;
+        }
+
+        .page {
+            width: min(1250px, 92%);
+            margin: 35px auto 60px;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            color: var(--green);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.6px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(25px, 4vw, 34px);
+            color: var(--navy);
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin: 9px 0 0;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .back-link {
+            color: var(--green);
+            font-weight: 700;
+            font-size: 13px;
+            text-decoration: none;
+            padding: 10px 14px;
+            border: 1px solid #cfe7d9;
+            border-radius: 8px;
+            background: white;
+        }
+
+        .back-link:hover {
+            background: var(--green-light);
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .alert-success {
+            background: #e8f7ee;
+            color: #176b43;
+            border: 1px solid #c6ead4;
+        }
+
+        .alert-error {
+            background: #fff0f0;
+            color: #a63232;
+            border: 1px solid #f1cccc;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-label {
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+        }
+
+        .stat-number {
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--navy);
+            margin-top: 9px;
+        }
+
+        .stat-card.open {
+            border-top: 4px solid var(--red);
+        }
+
+        .stat-card.progress {
+            border-top: 4px solid var(--orange);
+        }
+
+        .stat-card.resolved {
+            border-top: 4px solid var(--green);
+        }
+
+        .stat-card.total {
+            border-top: 4px solid var(--blue);
+        }
+
+        .inbox-panel {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 21px 23px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 18px;
+            color: var(--navy);
+        }
+
+        .panel-header p {
+            margin: 5px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-link {
+            text-decoration: none;
+            color: #526176;
+            background: #f1f4f7;
+            padding: 8px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .filter-link:hover,
+        .filter-link.active {
+            background: var(--navy);
+            color: white;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th {
+            text-align: left;
+            background: #f8fafc;
+            color: #68788b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .7px;
+            padding: 14px 18px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 17px 18px;
+            border-top: 1px solid #edf0f4;
+            font-size: 13px;
+            vertical-align: middle;
+        }
+
+        tbody tr:hover {
+            background: #fbfdfc;
+        }
+
+        .customer-name {
+            color: var(--navy);
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .customer-email {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .subject {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .message-preview {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.5;
+            max-width: 290px;
+            overflow-wrap: anywhere;
+        }
+
+        .role {
+            display: inline-block;
+            background: #eef3f8;
+            color: #52667e;
+            padding: 5px 8px;
+            border-radius: 5px;
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .status-open {
+            background: #fff0f0;
+            color: #b43e3e;
+        }
+
+        .status-in-progress {
+            background: #fff4e5;
+            color: #a96713;
+        }
+
+        .status-resolved {
+            background: #e8f6ed;
+            color: #207349;
+        }
+
+        .assigned {
+            color: #526176;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .unassigned {
+            color: var(--orange);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .date {
+            color: #65758a;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+
+        .open-button {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--green);
+            color: white;
+            padding: 9px 12px;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .open-button:hover {
+            background: #106b49;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            font-size: 35px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: var(--navy);
+            margin: 0 0 8px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .footer {
+            text-align: center;
+            color: #8996a6;
+            font-size: 11px;
+            padding: 25px 10px;
+        }
+
+        @media (max-width: 760px) {
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .page {
+                margin-top: 25px;
+            }
+
+            .panel-header {
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stats {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div>
+        <div class="brand">SARURASOKO <span>|</span> Administration</div>
+        <small>SMART AGRICULTURAL MARKETPLACE</small>
+    </div>
+
+    <nav class="top-actions">
+        <a th:href="@{/admin/dashboard}">Dashboard</a>
+        <a th:href="@{/admin/announcements}">Announcements</a>
+        <a th:href="@{/notifications}">Notifications</a>
+
+        <a sec:authorize="hasRole('SUPER_ADMIN')"
+           th:href="@{/admin/owner/users}">User Management</a>
+
+        <form th:action="@{/logout}" method="post" style="margin:0;">
+            <input type="hidden"
+                   th:name="${_csrf.parameterName}"
+                   th:value="${_csrf.token}">
+            <button type="submit" class="logout-button">Log out</button>
+        </form>
+    </nav>
+</header>
+
+<main class="page">
+
+    <section class="heading">
+        <div>
+            <div class="eyebrow">Customer relations</div>
+            <h1>Support Inbox</h1>
+            <p class="subtitle">
+                Manage customer questions, follow conversations and help
+                farmers and buyers resolve their issues.
+            </p>
+        </div>
+
+        <a class="back-link" th:href="@{/admin/dashboard}">
+            ← Back to Dashboard
+        </a>
+    </section>
+
+    <div th:if="${successMessage}"
+         class="alert alert-success"
+         th:text="${successMessage}"></div>
+
+    <div th:if="${errorMessage}"
+         class="alert alert-error"
+         th:text="${errorMessage}"></div>
+
+    <section class="stats">
+
+        <div class="stat-card total">
+            <div class="stat-label">All requests</div>
+            <div class="stat-number" th:text="${totalRequests}">0</div>
+        </div>
+
+        <div class="stat-card open">
+            <div class="stat-label">Awaiting attention</div>
+            <div class="stat-number" th:text="${openCount}">0</div>
+        </div>
+
+        <div class="stat-card progress">
+            <div class="stat-label">In progress</div>
+            <div class="stat-number" th:text="${inProgressCount}">0</div>
+        </div>
+
+        <div class="stat-card resolved">
+            <div class="stat-label">Resolved</div>
+            <div class="stat-number" th:text="${resolvedCount}">0</div>
+        </div>
+
+    </section>
+
+    <section class="inbox-panel">
+
+        <div class="panel-header">
+            <div>
+                <h2>Customer conversations</h2>
+                <p>Open a request to read and reply to the conversation.</p>
+            </div>
+
+            <div class="filters">
+                <a class="filter-link"
+                   th:classappend="${selectedStatus == null} ? ' active' : ''"
+                   th:href="@{/admin/support}">All</a>
+
+                <a class="filter-link"
+                   th:classappend="${selectedStatus == 'OPEN'} ? ' active' : ''"
+                   th:href="@{/admin/support(status='OPEN')}">Open</a>
+
+                <a class="filter-link"
+                   th:classappend="${selectedStatus == 'IN_PROGRESS'} ? ' active' : ''"
+                   th:href="@{/admin/support(status='IN_PROGRESS')}">In progress</a>
+
+                <a class="filter-link"
+                   th:classappend="${selectedStatus == 'RESOLVED'} ? ' active' : ''"
+                   th:href="@{/admin/support(status='RESOLVED')}">Resolved</a>
+            </div>
+        </div>
+
+        <div class="table-wrap"
+             th:if="${!#lists.isEmpty(supportRequests)}">
+
+            <table>
+                <thead>
+                <tr>
+                    <th>Customer</th>
+                    <th>Request</th>
+                    <th>Status</th>
+                    <th>Assigned administrator</th>
+                    <th>Submitted</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                <tr th:each="request : ${supportRequests}">
+
+                    <td>
+                        <div class="customer-name"
+                             th:text="${request.user.fullName}">
+                            Customer name
+                        </div>
+
+                        <div class="customer-email"
+                             th:text="${request.user.email}">
+                            customer@email.com
+                        </div>
+
+                        <div style="margin-top:7px;">
+                            <span class="role"
+                                  th:text="${request.user.role}">
+                                BUYER
+                            </span>
+                        </div>
+                    </td>
+
+                    <td>
+                        <div class="subject"
+                             th:text="${request.subject}">
+                            Request subject
+                        </div>
+
+                        <div class="message-preview"
+                             th:text="${request.message}">
+                            Customer message preview
+                        </div>
+                    </td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${request.status == 'OPEN'} ? ' status-open' :
+                                  (${request.status == 'IN_PROGRESS'} ? ' status-in-progress' : ' status-resolved')"
+                              th:text="${request.status}">
+                            OPEN
+                        </span>
+                    </td>
+
+                    <td>
+                        <div th:if="${request.handledBy != null}"
+                             class="assigned"
+                             th:text="${request.handledBy.fullName}">
+                            Administrator
+                        </div>
+
+                        <div th:if="${request.handledBy == null}"
+                             class="unassigned">
+                            Not assigned
+                        </div>
+                    </td>
+
+                    <td class="date"
+                        th:text="${#temporals.format(request.createdAt, 'dd MMM yyyy, HH:mm')}">
+                        15 Dec 2026
+                    </td>
+
+                    <td>
+                        <a class="open-button"
+                           th:href="@{/admin/support/{id}(id=${request.id})}">
+                            Open conversation →
+                        </a>
+                    </td>
+
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="empty-state"
+             th:if="${#lists.isEmpty(supportRequests)}">
+
+            <div class="empty-icon">✉</div>
+
+            <h3>No support requests found</h3>
+
+            <p>
+                There are no customer requests in this view.
+                New customer conversations will appear here.
+            </p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    SARURASOKO | HarvestBridge · Growing Together
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+
+Place the official MySQL Connector/J JAR in this folder and name it:
+mysql-connector-j.jar
+
+Download from the official MySQL Connector/J page:
+https://dev.mysql.com/downloads/connector/j/
+Then in NetBeans, right-click Libraries > Add JAR/Folder and select this JAR.

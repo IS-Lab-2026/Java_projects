@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Produce | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f7f2;
+            color: #26352b;
+        }
+
+        header {
+            background: #176b3a;
+            color: white;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            font-size: 24px;
+        }
+
+        header a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 86%;
+            max-width: 1200px;
+            margin: 35px auto;
+        }
+
+        .page-heading {
+            margin-bottom: 25px;
+        }
+
+        .page-heading h1 {
+            color: #176b3a;
+            margin-bottom: 8px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .panel h2 {
+            color: #176b3a;
+            margin-bottom: 22px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dfd5;
+            border-radius: 7px;
+            font-size: 14px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .publish-btn {
+            width: 100%;
+            padding: 14px;
+            background: #176b3a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .publish-btn:hover {
+            background: #10532d;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+        }
+
+        .success {
+            background: #e0f4e6;
+            color: #176b3a;
+        }
+
+        .error {
+            background: #ffe5e5;
+            color: #a12626;
+        }
+
+        .produce-card {
+            border: 1px solid #e2e9e1;
+            border-radius: 9px;
+            padding: 17px;
+            margin-bottom: 15px;
+        }
+
+        .produce-card h3 {
+            color: #176b3a;
+            margin-bottom: 10px;
+        }
+        .listing-status {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.available-status {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.expected-status {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+        .produce-card p {
+            margin: 7px 0;
+            font-size: 14px;
+        }
+
+        .empty-message {
+            color: #777;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #777;
+            font-size: 13px;
+        }
+
+        @media (max-width: 800px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                width: 92%;
+            }
+
+            header {
+                padding: 18px 5%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SARURASOKO</h2>
+    <a th:href="@{/farmer/dashboard}">← Back to Dashboard</a>
+</header>
+
+<div class="container">
+
+    <div class="page-heading">
+        <h1>My Produce</h1>
+        <p>Publish your agricultural products and manage your available produce.</p>
+    </div>
+
+    <div class="content-grid">
+
+        <!-- Publish Produce Form -->
+        <section class="panel">
+
+            <h2>Publish New Produce</h2>
+
+            <div th:if="${success}" class="message success"
+                 th:text="${success}"></div>
+
+            <div th:if="${error}" class="message error"
+                 th:text="${error}"></div>
+
+            <form th:action="@{/farmer/produce}"
+                  th:object="${produce}"
+                  method="post">
+
+                <div class="form-group">
+                    <label>Product Name</label>
+                    <input type="text" th:field="*{productName}"
+                           placeholder="e.g. Fresh Tomatoes" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category</label>
+                    <select th:field="*{category}">
+                        <option value="">Select category</option>
+                        <option value="Vegetables">Vegetables</option>
+                        <option value="Fruits">Fruits</option>
+                        <option value="Grains">Grains</option>
+                        <option value="Legumes">Legumes</option>
+                        <option value="Roots and Tubers">Roots and Tubers</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+    <label for="listingType">Produce Availability</label>
+
+    <select id="listingType"
+            th:field="*{listingType}"
+            required>
+
+        <option value="AVAILABLE">
+            Already Harvested - Available Now
+        </option>
+
+        <option value="EXPECTED_HARVEST">
+            Expected Future Harvest
+        </option>
+
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" step="0.01"
+                           th:field="*{quantity}"
+                           placeholder="e.g. 500" required min="0.01">
+                </div>
+
+            <div class="form-group">
+    <label>Measurement Unit</label>
+    <select th:field="*{unit}" required>
+        <option value="">Select unit</option>
+
+        <optgroup label="Weight">
+            <option value="Grams">Grams (g)</option>
+            <option value="Kilograms">Kilograms (kg)</option>
+            <option value="Tonnes">Metric tonnes (t)</option>
+        </optgroup>
+
+        <optgroup label="Volume">
+            <option value="Millilitres">Millilitres (ml)</option>
+            <option value="Litres">Litres (L)</option>
+        </optgroup>
+
+        <optgroup label="Count">
+            <option value="Pieces">Pieces</option>
+        </optgroup>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label>Price per Unit (RWF)</label>
+                    <input type="number" step="0.01"
+                           th:field="*{price}"
+                           placeholder="e.g. 800" required min="0.01">
+                </div>
+                <div class="form-group">
+    <label for="priceUnit">Price Measurement Unit</label>
+    <select id="priceUnit" th:field="*{priceUnit}" required>
+        <option value="">Select price unit</option>
+        <option value="Grams">Grams</option>
+        <option value="Kilograms">Kilograms</option>
+        <option value="Tonnes">Tonnes</option>
+        <option value="Millilitres">Millilitres</option>
+        <option value="Litres">Litres</option>
+        <option value="Pieces">Pieces</option>
+    </select>
+</div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" th:field="*{location}"
+                           placeholder="e.g. Musanze, Rwanda" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Expected Harvest Date</label>
+                    <input type="date" th:field="*{harvestDate}">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Description</label>
+                    <textarea th:field="*{description}"
+                              placeholder="Describe your produce, its quality and other important details..."></textarea>
+                </div>
+
+                <button type="submit" class="publish-btn">
+                    Publish Produce
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Farmer's Produce List -->
+        <section class="panel">
+
+            <h2>My Published Products</h2>
+
+            <div th:if="${#lists.isEmpty(produceList)}"
+                 class="empty-message">
+                <p>You haven't published any products yet.</p>
+                <p>Use the form to publish your first agricultural product.</p>
+            </div>
+
+            <div th:each="item : ${produceList}" class="produce-card">
+
+                <h3 th:text="${item.productName}">Tomatoes</h3>
+                <span th:if="${item.listingType.name() == 'AVAILABLE'}"
+      class="listing-status available-status">
+    AVAILABLE NOW
+</span>
+
+<span th:if="${item.listingType.name() == 'EXPECTED_HARVEST'}"
+      class="listing-status expected-status">
+    EXPECTED HARVEST
+</span>
+
+                <p>
+                    <strong>Category:</strong>
+                    <span th:text="${item.category ?: 'Not specified'}"></span>
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    <span th:text="${item.quantity}"></span>
+                    <span th:text="${item.unit}"></span>
+                </p>
+
+                <p>
+                    <strong>Price:</strong>
+                    <span th:text="${item.price}"></span>
+                    <span th:text="${item.currency}"></span>
+                    per unit
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    <span th:text="${item.location}"></span>
+                </p>
+
+                <p th:if="${item.harvestDate != null}">
+                    <strong>Harvest Date:</strong>
+                    <span th:text="${item.harvestDate}"></span>
+                </p>
+
+                <p th:if="${item.description != null}"
+                   th:text="${item.description}"></p>
+
+
+<div style="display: flex; gap: 10px; margin-top: 18px;">
+
+    <a th:href="@{/farmer/produce/edit/{id}(id=${item.id})}"
+       style="background: #176b3a; color: white;
+              padding: 10px 20px; border-radius: 6px;
+              text-decoration: none; font-weight: bold;">
+        Edit
+    </a>
+
+    <form th:action="@{/farmer/produce/delete/{id}(id=${item.id})}"
+          method="post"
+          onsubmit="return confirm('Are you sure you want to delete this product?');">
+
+        <button type="submit"
+                style="background: #c0392b; color: white;
+                       padding: 10px 20px; border: none;
+                       border-radius: 6px; font-weight: bold;
+                       cursor: pointer;">
+            Delete
+        </button>
+
+    </form>
+
+</div>
+
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 SARURASOKO | Connecting Farmers to Markets
+</footer>
+
+</body>
+</html>

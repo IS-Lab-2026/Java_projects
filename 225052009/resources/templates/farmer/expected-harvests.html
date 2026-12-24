@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145c38">
+    <title>Harvest Planning | SARURASOKO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #176b43;
+            --green-dark: #104d31;
+            --green-light: #eaf5ed;
+            --ink: #20352a;
+            --muted: #718078;
+            --line: #e6ede7;
+            --surface: #ffffff;
+            --background: #f5f8f4;
+            --gold: #b7791f;
+            --gold-light: #fff6df;
+            --shadow: 0 12px 35px rgba(29, 68, 43, .07);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--background);
+            color: var(--ink);
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .topbar {
+            background: var(--green-dark);
+            color: white;
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .brand {
+            font-family: 'Manrope', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+
+        .brand span {
+            color: #a9dfb5;
+        }
+
+        .back-link {
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            padding: 10px 15px;
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 42px auto 65px;
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(115deg, #145c38, #247c4c);
+            color: white;
+            padding: 36px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(20,92,56,.16);
+            margin-bottom: 30px;
+        }
+
+        .hero::after {
+            content: "🌱";
+            position: absolute;
+            right: 7%;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 100px;
+            opacity: .14;
+            pointer-events: none;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #c8efd0;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .hero h1 {
+            font-family: 'Manrope', sans-serif;
+            font-size: clamp(27px, 4vw, 36px);
+            line-height: 1.2;
+            margin-bottom: 12px;
+            max-width: 650px;
+        }
+
+        .hero p {
+            color: #e0f0e4;
+            max-width: 600px;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            margin-top: 23px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 11px;
+        }
+
+        .primary-link,
+        .secondary-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 17px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .primary-link {
+            background: white;
+            color: var(--green-dark);
+        }
+
+        .primary-link:hover {
+            background: #eaf5ed;
+            transform: translateY(-2px);
+        }
+
+        .secondary-link {
+            border: 1px solid rgba(255,255,255,.35);
+            color: white;
+        }
+
+        .secondary-link:hover {
+            background: rgba(255,255,255,.12);
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 32px 0 19px;
+        }
+
+        .section-heading h2 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -.5px;
+        }
+
+        .section-heading p {
+            margin-top: 5px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .count {
+            background: var(--green-light);
+            color: var(--green);
+            border-radius: 30px;
+            padding: 8px 13px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .harvest-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 19px;
+        }
+
+        .harvest-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            padding: 23px;
+            box-shadow: var(--shadow);
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .harvest-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 17px 38px rgba(29,68,43,.11);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .product-name {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .category {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .status {
+            background: var(--gold-light);
+            color: var(--gold);
+            padding: 7px 10px;
+            border-radius: 30px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .5px;
+            white-space: nowrap;
+        }
+
+        .harvest-date {
+            background: #f4f8f4;
+            border: 1px solid #e8f0e8;
+            border-radius: 11px;
+            padding: 14px;
+            margin-bottom: 17px;
+        }
+
+        .small-label {
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: .8px;
+            margin-bottom: 5px;
+        }
+
+        .date-value {
+            color: var(--green-dark);
+            font-family: 'Manrope', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 17px;
+        }
+
+        .detail {
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            min-width: 0;
+        }
+
+        .detail-value {
+            font-size: 15px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+            margin-top: 5px;
+        }
+
+        .description {
+            border-top: 1px solid var(--line);
+            padding-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .location {
+            color: var(--muted);
+            font-size: 12px;
+            margin-top: 13px;
+        }
+
+        .card-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: 19px;
+            padding-top: 16px;
+            border-top: 1px solid var(--line);
+        }
+
+        .edit-link {
+            background: var(--green);
+            color: white;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 800;
+            transition: .2s;
+        }
+
+        .edit-link:hover {
+            background: var(--green-dark);
+        }
+
+        .manage-note {
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd9ce;
+            border-radius: 17px;
+            padding: 55px 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .empty-icon {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 17px;
+            display: grid;
+            place-items: center;
+            border-radius: 20px;
+            background: var(--green-light);
+            font-size: 31px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Manrope', sans-serif;
+            font-size: 20px;
+            margin-bottom: 9px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 460px;
+            margin: 0 auto 21px;
+        }
+
+        .empty-button {
+            display: inline-block;
+            background: var(--green);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .empty-button:hover {
+            background: var(--green-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #87938a;
+            font-size: 12px;
+        }
+
+        @media (max-width: 760px) {
+            .container {
+                width: 92%;
+                margin-top: 25px;
+            }
+
+            .hero {
+                padding: 29px 23px;
+            }
+
+            .hero::after {
+                right: 2%;
+                font-size: 70px;
+            }
+
+            .harvest-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .topbar {
+                padding: 15px 4%;
+            }
+
+            .brand {
+                font-size: 18px;
+            }
+
+            .back-link {
+                font-size: 11px;
+                padding: 9px 10px;
+            }
+
+            .details-grid {
+                gap: 8px;
+            }
+
+            .harvest-card {
+                padding: 17px;
+            }
+
+            .card-top {
+                flex-direction: column;
+            }
+
+            .section-heading {
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" th:href="@{/farmer/dashboard}">
+        SARURA<span>SOKO</span>
+    </a>
+
+    <a class="back-link" th:href="@{/farmer/dashboard}">
+        ← Dashboard
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <div class="eyebrow">🌱 FARMER WORKSPACE · HARVEST PLANNING</div>
+
+        <h1>Plan today. Prepare for tomorrow's harvest.</h1>
+
+        <p>
+            Keep track of the crops you expect to harvest, their quantities,
+            prices and availability dates. Give buyers an opportunity to plan
+            ahead while you prepare for your next harvest.
+        </p>
+
+        <div class="hero-actions">
+            <a class="primary-link" th:href="@{/farmer/produce}">
+                + Publish Expected Harvest
+            </a>
+
+            <a class="secondary-link" th:href="@{/farmer/future-bookings}">
+                View Future Bookings →
+            </a>
+        </div>
+    </section>
+
+    <section>
+        <div class="section-heading">
+            <div>
+                <h2>Your Harvest Schedule</h2>
+                <p>Expected harvest listings published by you.</p>
+            </div>
+
+            <span class="count">
+                <span th:text="${#lists.size(expectedHarvests)}">0</span>
+                LISTINGS
+            </span>
+        </div>
+
+        <div th:if="${#lists.isEmpty(expectedHarvests)}"
+             class="empty-state">
+
+            <div class="empty-icon">🌾</div>
+
+            <h3>Your harvest schedule is waiting to grow</h3>
+
+            <p>
+                You haven't published any expected harvest listings yet.
+                Add a future harvest through My Produce and it will appear
+                here automatically.
+            </p>
+
+            <a class="empty-button" th:href="@{/farmer/produce}">
+                Create Your First Harvest Listing
+            </a>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(expectedHarvests)}"
+             class="harvest-grid">
+
+            <article class="harvest-card"
+                     th:each="item : ${expectedHarvests}">
+
+                <div class="card-top">
+                    <div>
+                        <h3 class="product-name"
+                            th:text="${item.productName}">
+                            Fresh Tomatoes
+                        </h3>
+
+                        <p class="category"
+                           th:text="${item.category ?: 'Agricultural produce'}">
+                            Vegetables
+                        </p>
+                    </div>
+
+                    <span class="status">EXPECTED HARVEST</span>
+                </div>
+
+                <div class="harvest-date">
+                    <div class="small-label">Expected harvest date</div>
+
+                    <div class="date-value"
+                         th:text="${#temporals.format(item.harvestDate, 'dd MMMM yyyy')}">
+                        25 January 2027
+                    </div>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail">
+                        <div class="small-label">Planned quantity</div>
+
+                        <div class="detail-value">
+                            <span th:text="${item.quantity}">500</span>
+                            <span th:text="${item.unit}">Kilograms</span>
+                        </div>
+                    </div>
+
+                    <div class="detail">
+                        <div class="small-label">Listed price</div>
+
+                        <div class="detail-value">
+                            <span th:text="${item.price}">800</span>
+                            <span th:text="${item.currency}">RWF</span>
+                        </div>
+
+                        <div class="small-label"
+                             style="margin-top:5px;">
+                            Per <span th:text="${item.priceUnit}">Kilograms</span>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="description"
+                   th:if="${item.description != null and !#strings.isEmpty(item.description)}"
+                   th:text="${item.description}">
+                    Quality agricultural produce.
+                </p>
+
+                <p class="location">
+                    📍 <span th:text="${item.location}">Musanze, Rwanda</span>
+                </p>
+
+                <div class="card-actions">
+                    <span class="manage-note">
+                        Manage this harvest listing
+                    </span>
+
+                    <a class="edit-link"
+                       th:href="@{/farmer/produce/edit/{id}(id=${item.id})}">
+                        Edit Listing →
+                    </a>
+                </div>
+
+            </article>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SARURASOKO · Growing opportunities for farmers and buyers.
+</footer>
+
+</body>
+</html>

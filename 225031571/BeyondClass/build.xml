@@ -1,0 +1,16 @@
+<project name="BeyondClass" default="jar" basedir=".">
+ <property file="nbproject/project.properties"/>
+ <target name="clean"><delete dir="build"/><delete dir="dist"/></target>
+ <target name="compile">
+  <mkdir dir="build/classes"/>
+  <javac srcdir="src" destdir="build/classes" source="${javac.source}" target="${javac.target}" encoding="UTF-8" includeantruntime="false" classpath="lib/mariadb.jar"/>
+ </target>
+ <target name="jar" depends="compile">
+  <mkdir dir="dist/lib"/>
+  <copy file="lib/mariadb.jar" todir="dist/lib"/>
+  <jar destfile="dist/BeyondClass.jar" basedir="build/classes"><manifest><attribute name="Main-Class" value="beyond.Main"/><attribute name="Class-Path" value="lib/mariadb.jar"/></manifest></jar>
+ </target>
+ <target name="run" depends="compile"><java classname="beyond.Main" fork="true" classpath="build/classes:lib/mariadb.jar"/></target>
+ <target name="run-single" depends="run"/>
+ <target name="compile-single" depends="compile"/>
+</project>

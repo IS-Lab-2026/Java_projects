@@ -1,0 +1,625 @@
+
+/* =========================================
+   SARURASOKO | HARVESTBRIDGE
+   Modern Agricultural Marketplace
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green-950: #102d20;
+    --green-900: #153d2b;
+    --green-800: #1b5137;
+    --green-700: #247044;
+    --green-600: #318653;
+    --green-500: #48a968;
+    --green-100: #e8f3e9;
+    --cream: #faf9f3;
+    --white: #ffffff;
+    --text: #26372d;
+    --muted: #718077;
+    --gold: #e5b85c;
+    --shadow: 0 18px 50px rgba(21, 61, 43, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    min-height: 86px;
+    padding: 15px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #edf0eb;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+    color: var(--green-950);
+    letter-spacing: -1.2px;
+    line-height: 1.1;
+}
+
+.logo span {
+    color: var(--green-600);
+}
+
+.logo small {
+    display: block;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--muted);
+    margin-top: 5px;
+    font-weight: 700;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.navbar nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #56645a;
+    transition: color 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--green-600);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn,
+.register-btn {
+    padding: 11px 21px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.login-btn {
+    color: var(--green-800);
+}
+
+.login-btn:hover {
+    background: var(--green-100);
+}
+
+.register-btn {
+    background: var(--green-700);
+    color: white;
+    box-shadow: 0 5px 15px rgba(36, 112, 68, 0.18);
+}
+
+.register-btn:hover {
+    background: var(--green-900);
+    transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 650px;
+    padding: 90px 8%;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 65px;
+    background:
+        radial-gradient(circle at 5% 10%, #edf6e9 0, transparent 35%),
+        linear-gradient(120deg, #fafbf7, #f2f7ef);
+}
+
+.hero-content {
+    max-width: 650px;
+    animation: fadeUp 0.8s ease both;
+}
+
+.tagline {
+    display: inline-block;
+    color: var(--green-700);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    background: #e5f1e5;
+    padding: 9px 15px;
+    border-radius: 30px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(42px, 5vw, 66px);
+    line-height: 1.12;
+    letter-spacing: -3px;
+    color: var(--green-950);
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--green-600);
+}
+
+.hero-description {
+    max-width: 530px;
+    color: #68776c;
+    font-size: 16px;
+    line-height: 1.9;
+    margin-bottom: 34px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.primary-btn {
+    background: var(--green-700);
+    color: white;
+    box-shadow: 0 9px 22px rgba(36, 112, 68, 0.2);
+}
+
+.primary-btn:hover {
+    background: var(--green-950);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    border: 1px solid #cbd9cc;
+    color: var(--green-800);
+    background: white;
+}
+
+.secondary-btn:hover {
+    background: var(--green-100);
+    transform: translateY(-3px);
+}
+
+.hero-image {
+    position: relative;
+    animation: fadeUp 1s ease both;
+}
+
+.hero-image::before {
+    content: "";
+    position: absolute;
+    inset: -16px 16px 16px -16px;
+    border: 2px solid #b8d5b9;
+    border-radius: 24px;
+    z-index: 0;
+}
+
+.hero-image img {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+/* ABOUT */
+
+.about {
+    padding: 105px 8%;
+    background: white;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 22px;
+}
+
+.section-heading > p {
+    color: var(--green-600);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
+}
+
+.section-heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(29px, 3.5vw, 42px);
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+    color: var(--green-950);
+}
+
+.about-text {
+    max-width: 740px;
+    margin: 20px auto 55px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.benefit-card {
+    padding: 36px 30px;
+    background: var(--cream);
+    border: 1px solid #edf0e9;
+    border-radius: 17px;
+    transition: all 0.35s ease;
+}
+
+.benefit-card::before {
+    content: "✦";
+    display: flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    color: var(--green-700);
+    background: var(--green-100);
+    border-radius: 12px;
+    font-size: 22px;
+    margin-bottom: 23px;
+}
+
+.benefit-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow);
+    border-color: #c6dec8;
+}
+
+.benefit-card h3,
+.step-card h3 {
+    font-family: 'Manrope', sans-serif;
+    color: var(--green-950);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.benefit-card p,
+.step-card p {
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--muted);
+}
+
+/* HOW IT WORKS */
+
+.how-it-works {
+    padding: 100px 8%;
+    background: #f5f8f2;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 55px;
+}
+
+.step-card {
+    background: white;
+    padding: 35px 30px;
+    border-radius: 16px;
+    border: 1px solid #e9eee7;
+    box-shadow: 0 8px 30px rgba(21, 61, 43, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.step-card span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    background: var(--green-700);
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+/* JOIN SECTION */
+
+.join-section {
+    padding: 90px 8%;
+    text-align: center;
+    background:
+        radial-gradient(circle at 90% 10%, rgba(91, 153, 99, 0.2), transparent 35%),
+        linear-gradient(120deg, var(--green-950), var(--green-800));
+    color: white;
+}
+
+.join-section h2 {
+    max-width: 750px;
+    margin: 0 auto 15px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(28px, 4vw, 43px);
+    line-height: 1.25;
+    letter-spacing: -1px;
+}
+
+.join-section > p {
+    color: #d0e0d2;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.join-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.farmer-btn,
+.buyer-btn {
+    display: inline-flex;
+    justify-content: center;
+    padding: 15px 26px;
+    border-radius: 9px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.farmer-btn {
+    color: var(--green-950);
+    background: var(--gold);
+}
+
+.farmer-btn:hover {
+    background: #f0cb7c;
+    transform: translateY(-3px);
+}
+
+.buyer-btn {
+    color: white;
+    border: 1px solid #a7c6ad;
+    background: transparent;
+}
+
+.buyer-btn:hover {
+    background: rgba(255,255,255,0.12);
+    transform: translateY(-3px);
+}
+
+.login-text {
+    margin-top: 28px;
+    font-size: 13px;
+}
+
+.login-text a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 55px 8% 25px;
+    text-align: center;
+    background: #0c2419;
+    color: white;
+}
+
+footer .logo {
+    color: white;
+    margin-bottom: 20px;
+}
+
+footer .logo span {
+    color: #70c487;
+}
+
+footer p {
+    color: #b8cbbd;
+    max-width: 430px;
+    margin: 0 auto 30px;
+    font-size: 14px;
+}
+
+footer small {
+    display: block;
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 22px;
+    color: #91a69a;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+    .navbar {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero,
+    .about,
+    .how-it-works,
+    .join-section {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+}
+
+@media (max-width: 760px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding-top: 17px;
+        padding-bottom: 17px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 23px;
+    }
+
+    .navbar nav a {
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .login-btn,
+    .register-btn {
+        padding: 9px 13px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 65px;
+        padding-bottom: 65px;
+    }
+
+    .hero h1 {
+        font-size: clamp(40px, 9vw, 55px);
+        letter-spacing: -2px;
+    }
+
+    .hero-image img {
+        height: 340px;
+    }
+
+    .benefits,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .about,
+    .how-it-works {
+        padding-top: 75px;
+        padding-bottom: 75px;
+    }
+}
+
+@media (max-width: 430px) {
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .navbar nav a {
+        font-size: 11px;
+    }
+
+    .hero-buttons,
+    .join-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .primary-btn,
+    .secondary-btn,
+    .farmer-btn,
+    .buyer-btn {
+        width: 100%;
+    }
+
+    .hero-image img {
+        height: 260px;
+    }
+
+    .benefit-card,
+    .step-card {
+        padding: 28px 23px;
+    }
+}
