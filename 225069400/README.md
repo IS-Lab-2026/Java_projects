@@ -88,7 +88,6 @@ This is the entry point of the application (main method) that connects MainFrame
 	• updateLists() refreshes the Lost and Found lists on screen whenever items are added, searched, or updated.
 	
 	How to Run the Application
-
 1. Open XAMPP and start Apache and MySQL.
    
 3. Open phpMyAdmin, create a database named campus_lost_found, and import the campus_lost_found.sql file.
