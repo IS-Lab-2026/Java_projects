@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+  <Properties>
+    <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color red="ff" green="ff" blue="ff" type="rgb" />
+    </Property>
+  </Properties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="0" />
+  </AuxValues>
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace attributes="0" min="18" pref="18" max="18" />
+          <Group type="103" groupAlignment="0" attributes="0">
+            <Component attributes="0" id="detailsScroll" min="360" pref="490" max="32767" />
+          </Group>
+          <EmptySpace attributes="0" min="18" pref="18" max="18" />
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace attributes="0" min="18" pref="18" max="18" />
+          <Group type="102" attributes="0">
+            <Component attributes="0" id="backButton" min="-2" max="-2" />
+            <EmptySpace attributes="0" min="0" pref="0" max="32767" />
+          </Group>
+          <EmptySpace attributes="0" min="18" pref="18" max="18" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace attributes="0" min="16" pref="16" max="16" />
+          <Group type="102" attributes="0">
+            <Group type="103" groupAlignment="0" attributes="0">
+              <Component attributes="0" id="detailsScroll" min="180" pref="280" max="32767" />
+            </Group>
+            <EmptySpace attributes="0" min="17" pref="17" max="17" />
+            <Component attributes="0" id="backButton" min="-2" pref="32" max="-2" />
+          </Group>
+          <EmptySpace attributes="0" min="16" pref="16" max="16" />
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Container class="javax.swing.JScrollPane" name="detailsScroll">
+      <Layout class="org.netbeans.modules.form.compat2.layouts.support.JScrollPaneSupportLayout" />
+      <SubComponents>
+        <Component class="javax.swing.JTextArea" name="detailsArea">
+          <Properties>
+            <Property name="text" type="java.lang.String" value="Ticket details appear here." />
+            <Property name="columns" type="int" value="40" />
+            <Property name="rows" type="int" value="12" />
+            <Property name="editable" type="boolean" value="false" />
+            <Property name="lineWrap" type="boolean" value="true" />
+            <Property name="wrapStyleWord" type="boolean" value="true" />
+          </Properties>
+        </Component>
+      </SubComponents>
+    </Container>
+    <Component class="javax.swing.JButton" name="backButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="← Back" />
+      </Properties>
+    </Component>
+  </SubComponents>
+</Form>
