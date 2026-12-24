@@ -60,9 +60,8 @@ SQL         : Manages database records.
 Ant         : Compiles and builds the project.
 
 
-========================================================
+
 3. USER ACCOUNTS AND RESPONSIBILITIES
-========================================================
 
 ADMINISTRATOR ACCOUNT
 
@@ -110,9 +109,8 @@ Students can only view tickets they have reported.
 Administrators can access all tickets.
 
 
-========================================================
+
 4. GENERAL SYSTEM WORKFLOW
-========================================================
 
 1. The application starts from CampusFix.java.
 
@@ -152,9 +150,8 @@ Administrators can access all tickets.
 16. The user logs out and returns to the Welcome page.
 
 
-========================================================
+
 5. PROJECT STRUCTURE
-========================================================
 
 MAIN JFRAME
 
@@ -185,9 +182,7 @@ SUPPORTING JAVA FILES
 17. TicketTable.java
 
 
-========================================================
 6. EXPLANATION OF MAIN JFRAME AND JPANELS
-========================================================
 
 --------------------------------------------------------
 6.1 CampusFixFrame.java
@@ -1407,7 +1402,7 @@ the fault_tickets database table.
 
 
 
-10. MEANING OF REPORTED_MS AND RESOLVED_MS
+8. MEANING OF REPORTED_MS AND RESOLVED_MS
 
 MS means milliseconds.
 
@@ -1449,7 +1444,7 @@ resolved_ms value.
 
 
 
-13. JAVA SWING COMPONENTS
+9. JAVA SWING COMPONENTS
 
 JFrame
 Creates the main application window.
@@ -1493,7 +1488,7 @@ Manages table rows, columns and displayed information.
 
 
 
-15. PROJECT CONFIGURATION FILES
+10. PROJECT CONFIGURATION FILES
 
 
 database-setup.sql
