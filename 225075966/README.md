@@ -1,5 +1,13 @@
 # SimplePOS – Point of Sale Management System
 
+### Login credentials
+
+| Role | Username | Password |
+|---|---|---|
+| Administrator | `admin` | `admin123` |
+| Cashier | `Promesse` | `prom123` |
+
+
 ## 1. Project Overview
 
 **SimplePOS** is a Java-based desktop Point of Sale (POS) application designed to support basic retail shop operations. It provides separate interfaces for administrators and cashiers, with a MySQL/MariaDB database used to store user accounts, product information, sales transactions, and the items included in each sale.
@@ -154,86 +162,7 @@ Before running the application, install:
 4. MySQL Connector/J JDBC driver.
 5. phpMyAdmin or another MySQL database management tool (optional, but useful for importing the database).
 
-### Step 1: Extract the project
 
-Extract the submitted ZIP archive.
-
-Open the application project directory:
-
-```text
-225075966/SimplePOS/SimplePOS/
-```
-
-### Step 2: Create and import the database
-
-Start the MySQL/MariaDB database service.
-
-Import the supplied SQL file:
-
-```text
-225075966/pos_db.sql
-```
-
-For example, using the MySQL command-line client:
-
-```bash
-mysql -u root -p < pos_db.sql
-```
-
-If the local database root account has no password, press Enter when prompted. Alternatively, import `pos_db.sql` using phpMyAdmin.
-
-The SQL script creates and populates the `pos_db` database.
-
-### Step 3: Configure the database connection
-
-Open:
-
-```text
-src/db/DBConnection.java
-```
-
-The supplied configuration is:
-
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/pos_db";
-private static final String USER = "root";
-private static final String PASSWORD = "";
-```
-
-These are the default settings in the submitted source code. Update the username and password to match the local MySQL/MariaDB configuration.
-
-For example:
-
-```java
-private static final String URL = "jdbc:mysql://localhost:3306/pos_db";
-private static final String USER = "root";
-private static final String PASSWORD = "your_database_password";
-```
-
-Make sure the database server is running and the `pos_db` database exists before starting the application.
-
-### Step 4: Configure the JDBC driver
-
-The project uses MySQL Connector/J.
-
-The submitted distribution contains the driver at:
-
-```text
-dist/lib/mysql-connector-j-26.10.0.jar
-```
-
-If NetBeans cannot resolve the driver when opening the project on another computer, add the Connector/J JAR to the project's Libraries or update the driver reference in Project Properties to point to the JAR's actual location.
-
-### Step 5: Open and run the application
-
-1. Open Apache NetBeans.
-2. Select **File → Open Project**.
-3. Browse to `SimplePOS/SimplePOS/`.
-4. Open the project named `SimplePOS`.
-5. Confirm that the JDK and MySQL Connector/J library are configured.
-6. Run the project.
-
-The application starts with the login window.
 
 ## 7. Sample Login Accounts
 
@@ -244,7 +173,6 @@ The supplied SQL file includes the following sample accounts:
 | Administrator | `admin` | `admin123` |
 | Cashier | `Promesse` | `prom123` |
 
-These are demonstration credentials from the submitted database dump. They may be changed or deleted after importing the database.
 
 ## 8. Running the Packaged Application
 
