@@ -7,12 +7,13 @@ The hardware in the original design (buttons, printer, pager, speaker) is **simu
 ## Features
 
 - **Login with roles:** visitors and staff log in separately and only see the screens meant for them.
-- **Visitor/Client page:** take a General, Priority or Specialized ticket, with an estimated waiting time and an optional smart pager. The program returns to the login screen after the ticket is taken (or after 15 seconds).
+- **Visitor/Client page:** take a General(for all), Priority(elderly, special needs) or Specialized ticket(documents attached) at, with an estimated waiting time and an optional smart pager. The program returns to the login screen after the ticket is taken (or after 15 seconds).
 - **Display (staff):** ticket shown at each of 3 counters, a bilingual call message (English and French) and the waiting list.
 - **Staff Desk (staff):** call the next visitor (Priority first, then first come first served) at your own counter, and record Happy, Neutral, Dissatisfied or No rating.
 - **Reports (staff):** completed visits, average wait and service time, peak hour, visits per service and feedback counts.
 - **Persistence:** today's waiting tickets, tickets being served and ticket numbering survive a restart.
 - **Announcements:** beeps run on a separate thread (two for a normal call, four plus a pop-up for a pager). No recorded voice.
+- **Smart pagers:** is a small optional device  given to a visitor that vibrates and flashes when their ticket is called, so they can wait anywhere instead of watching the display.
 
 ## Login and roles
 
