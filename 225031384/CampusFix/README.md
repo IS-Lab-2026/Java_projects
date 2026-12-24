@@ -1310,9 +1310,8 @@ TicketDetailsPanel.java
 Displays completed maintenance information.
 
 
-========================================================
+
 9. DATABASE STRUCTURE
-========================================================
 
 Database Name: campusfix_db
 
