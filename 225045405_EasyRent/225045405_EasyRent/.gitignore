@@ -1,0 +1,34 @@
+# Compiled Java bytecode & build output
+*.class
+out/
+bin/
+target/
+build/
+
+# Java archives & logs
+*.log
+hs_err_pid*
+replay_pid*
+
+# Local environment / secrets (SMTP & Africa's Talking keys)
+.env
+*.env
+.env.*
+
+# Saved local app state & uploaded property photos
+images/*
+!images/.gitkeep
+*.properties
+
+# Extracted library source folders (keep only the compiled .jar files if you commit Lib/)
+Lib/mysql-connector-j-*/
+
+# VS Code & IDE files
+.vscode/
+.idea/
+*.iml
+
+# OS junk files
+Thumbs.db
+Desktop.ini
+.DS_Store
