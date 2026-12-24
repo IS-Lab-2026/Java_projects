@@ -1,6 +1,6 @@
  # Imizi Fresh – Fresh Produce Delivery (Java Swing + MySQL)
 
-Imizi Fresh is a Java Swing desktop application connected to MySQL that connects households, vendors (farms), and an administrator for ordering and delivering fresh produce.
+Imizi Fresh is a Java Swing application connected to MySQL that connects households, vendors (farms), and an administrator for ordering and delivering fresh produce.
 
 ## Tech Stack
 - **Language:** Java 17
