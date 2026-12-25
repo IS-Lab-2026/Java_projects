@@ -96,5 +96,6 @@ lib/          Holds the MariaDB driver (mariadb-java-client.jar). Without it, Ja
 nbproject/  	NetBeans settings: the main class (queuesystem.Main), the Java version and the path to the driver in lib/. Because of it, NetBeans recognises the folder as a project.
 
 build.xml and manifest.mf 	Tell NetBeans' build tool (Ant) how to compile the project and make the .jar file.
+
 database.sql  	Not needed to run, because the app creates its own database. It's a backup way to set it up by hand in phpMyAdmin.
 
