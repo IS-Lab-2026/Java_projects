@@ -42,8 +42,11 @@ free learning resources.
 ## Database
 
 Database Name: OpportunityBridge_DB
+
 Username: root
+
 Password: Empty
+
 Port: 3306
 
 The database is created automatically when the application runs
@@ -52,16 +55,23 @@ for the first time.
 ## Default Login Accounts
 
 Admin
+
 Email: admin@example.com
+
 Password: Admin@2027
 
 Student
+
 Email: student@example.com
+
 Password: Student@2027
 
 ## How to Run
 
 1. Start MySQL in XAMPP.
+   
 2. Open the project in NetBeans.
-3. Run the project 
+
+3. Run the project
+
 4. Login using the default accounts.
