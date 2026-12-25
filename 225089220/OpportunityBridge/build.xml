@@ -1,0 +1,18 @@
+<project name="OpportunityBridge" default="jar" basedir=".">
+ <property file="nbproject/project.properties"/>
+ <target name="clean"><delete dir="build"/><delete dir="dist"/></target>
+ <target name="compile">
+  <mkdir dir="build/classes"/>
+  <javac srcdir="src" destdir="build/classes" encoding="UTF-8" release="17" includeantruntime="false" classpath="${javac.classpath}"/>
+  <copy todir="build/classes"><fileset dir="src" excludes="**/*.java,**/*.form"/></copy>
+ </target>
+ <target name="jar" depends="compile">
+  <copy todir="dist/lib"><fileset dir="lib"/></copy>
+  <jar destfile="${dist.jar}" basedir="build/classes"><manifest>
+  <attribute name="Main-Class" value="bridge.App"/><attribute name="Class-Path" value="lib/mariadb.jar"/>
+  </manifest></jar>
+ </target>
+ <target name="run" depends="compile"><java classname="bridge.App" fork="true" classpath="${run.classpath}" failonerror="true"/></target>
+ <target name="run-single" depends="run"/>
+ <target name="compile-single" depends="compile"/>
+</project>
