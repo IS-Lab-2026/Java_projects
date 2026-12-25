@@ -85,3 +85,12 @@ Table `tickets`:
 - **MySQL on another port:** change `3306` in `Database.java`.
 - **Wrong username or password on the login screen:** use the defaults above, or check the `users` table.
 
+
+## About files submitted ##
+Folder or file	What it does when the project runs
+src/queuesystem/	Holds all the Java code. NetBeans compiles it and runs Main, which opens the login screen. MainFrame.form is only used if someone edits the window in NetBeans Design view.
+lib/	Holds the MariaDB driver (mariadb-java-client.jar). Without it, Java can't talk to MySQL and the program fails on startup, so it must be submitted.
+nbproject/	NetBeans settings: the main class (queuesystem.Main), the Java version and the path to the driver in lib/. Because of it, NetBeans recognises the folder as a project.
+build.xml and manifest.mf	Tell NetBeans' build tool (Ant) how to compile the project and make the .jar file.
+database.sql	Not needed to run, because the app creates its own database. It's a backup way to set it up by hand in phpMyAdmin.
+
