@@ -1,0 +1,496 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Supply Responses | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f7f3;
+            color: #26352b;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #12552f, #21834a);
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+        }
+
+        .header h2 {
+            font-size: 23px;
+            letter-spacing: 0.3px;
+        }
+
+        .header a {
+            color: white;
+            text-decoration: none;
+            background: rgba(255,255,255,0.16);
+            padding: 11px 17px;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+
+        .header a:hover {
+            background: rgba(255,255,255,0.27);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1150px;
+            margin: 38px auto;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro h1 {
+            color: #176b3a;
+            font-size: 30px;
+            margin-bottom: 9px;
+        }
+
+        .intro p {
+            color: #647268;
+            line-height: 1.7;
+            max-width: 720px;
+        }
+
+        .response-card {
+            background: white;
+            border-radius: 15px;
+            padding: 26px;
+            margin-bottom: 24px;
+            box-shadow: 0 5px 20px rgba(25,75,42,0.06);
+            border: 1px solid #e2ece4;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            padding-bottom: 17px;
+            border-bottom: 1px solid #edf1ed;
+        }
+
+        .card-header h2 {
+            color: #176b3a;
+            font-size: 21px;
+        }
+
+        .status {
+            padding: 8px 14px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+        }
+
+        .PENDING {
+            background: #fff1cc;
+            color: #966400;
+        }
+
+        .ACCEPTED {
+            background: #d8f5df;
+            color: #176b3a;
+        }
+
+        .REJECTED {
+            background: #ffe0e0;
+            color: #a32323;
+        }
+
+        .WITHDRAWN {
+            background: #e8e8e8;
+            color: #555;
+        }
+
+        .section-title {
+            margin: 25px 0 14px;
+            color: #176b3a;
+            font-size: 17px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 14px;
+        }
+
+        .detail {
+            background: #f7faf7;
+            padding: 15px;
+            border-radius: 9px;
+            border: 1px solid #edf2ed;
+        }
+
+        .detail span {
+            display: block;
+            color: #718075;
+            font-size: 12px;
+            margin-bottom: 7px;
+        }
+
+        .detail strong {
+            color: #26352b;
+            font-size: 15px;
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .message {
+            margin-top: 19px;
+            padding: 16px;
+            background: #f1f7f1;
+            border-left: 4px solid #176b3a;
+            border-radius: 7px;
+            line-height: 1.7;
+        }
+
+        .message p {
+            margin-top: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-section {
+            margin-top: 23px;
+            padding: 19px;
+            background: #edf8ef;
+            border: 1px solid #cde8d2;
+            border-radius: 11px;
+        }
+
+        .contact-section h3 {
+            color: #176b3a;
+            font-size: 18px;
+            margin-bottom: 9px;
+        }
+
+        .contact-section p {
+            color: #52675a;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 25px;
+            align-items: center;
+        }
+
+        .contact-details strong {
+            color: #26352b;
+        }
+
+        .contact-details a {
+            color: #176b3a;
+            font-weight: bold;
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-details a:hover {
+            text-decoration: underline;
+        }
+
+        .locked-contact {
+            margin-top: 22px;
+            padding: 15px;
+            background: #f7f8f7;
+            border: 1px dashed #cbd5cc;
+            border-radius: 9px;
+            color: #68756b;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .withdraw-form {
+            margin-top: 22px;
+            padding-top: 19px;
+            border-top: 1px solid #e7eee8;
+        }
+
+        .withdraw-form button {
+            background: #b93636;
+            color: white;
+            border: none;
+            padding: 12px 19px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .withdraw-form button:hover {
+            background: #922929;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: white;
+            padding: 60px 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(25,75,42,0.05);
+            border: 1px solid #e5eee6;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            color: #176b3a;
+            margin-bottom: 12px;
+        }
+
+        .empty-state p {
+            color: #718075;
+            line-height: 1.7;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 23px;
+            color: white;
+            background: #176b3a;
+            padding: 12px 19px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+
+        .back-link:hover {
+            background: #10532c;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+                margin-top: 25px;
+            }
+
+            .response-card {
+                padding: 18px;
+            }
+
+            .header h2 {
+                font-size: 19px;
+            }
+
+            .intro h1 {
+                font-size: 25px;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h2>🌱 SARURASOKO</h2>
+    <a th:href="@{/farmer/dashboard}">← Farmer Dashboard</a>
+</header>
+
+<main class="container">
+
+    <section class="intro">
+        <h1>My Supply Responses</h1>
+        <p>
+            Track the supply offers you have submitted to buyers,
+            review their status and withdraw offers that are still pending.
+            When a buyer accepts your offer, their contact details become available here.
+        </p>
+    </section>
+
+    <div th:if="${responses != null and !responses.isEmpty()}">
+
+        <article class="response-card"
+                 th:each="response : ${responses}">
+
+            <div class="card-header">
+                <h2 th:text="${response.productName}">
+                    Product Name
+                </h2>
+
+                <span class="status"
+                      th:classappend="${response.status}"
+                      th:text="${response.status}">
+                    PENDING
+                </span>
+            </div>
+
+            <h3 class="section-title">Buyer's Demand</h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <span>Requested Product</span>
+                    <strong th:text="${response.demand.productName}"></strong>
+                </div>
+
+                <div class="detail">
+                    <span>Quantity Requested</span>
+                    <strong>
+                        <span th:text="${response.demand.quantity}"></span>
+                        <span th:text="${response.demand.unit}"></span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Delivery Location</span>
+                    <strong th:text="${response.demand.deliveryLocation}"></strong>
+                </div>
+
+                <div class="detail">
+                    <span>Buyer's Required Date</span>
+                    <strong th:text="${response.demand.requiredDate != null
+                        ? response.demand.requiredDate : 'Not specified'}"></strong>
+                </div>
+
+            </div>
+
+            <h3 class="section-title">Your Supply Offer</h3>
+
+            <div class="details-grid">
+
+                <div class="detail">
+                    <span>Quantity Offered</span>
+                    <strong>
+                        <span th:text="${response.offeredQuantity}"></span>
+                        <span th:text="${response.unit}"></span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Fixed Price</span>
+                    <strong>
+                        <span th:text="${response.unitPrice}"></span>
+                        <span th:text="${response.currency}"></span>
+                        per
+                        <span th:text="${response.priceUnit}"></span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Total Offer Value</span>
+                    <strong>
+                        <span th:text="${response.totalPrice}"></span>
+                        <span th:text="${response.currency}"></span>
+                    </strong>
+                </div>
+
+                <div class="detail">
+                    <span>Available From</span>
+                    <strong th:text="${response.expectedHarvestDate}"></strong>
+                </div>
+
+                <div class="detail">
+                    <span>Response Submitted</span>
+                    <strong th:text="${response.createdAt}"></strong>
+                </div>
+
+            </div>
+
+            <div class="message"
+                 th:if="${response.message != null and !response.message.isEmpty()}">
+                <strong>Your Message:</strong>
+                <p th:text="${response.message}"></p>
+            </div>
+
+            <!-- Buyer contact details are unlocked only after acceptance. -->
+            <div class="contact-section"
+                 th:if="${response.status.name() == 'ACCEPTED'}">
+
+                <h3>✓ Buyer Contact Unlocked</h3>
+
+                <p>
+                    The buyer has accepted your supply offer.
+                    You can now contact them to discuss the next steps.
+                </p>
+
+                <div class="contact-details">
+                    <div>
+                        <strong>Buyer:</strong>
+                        <span th:text="${response.demand.buyer.fullName}"></span>
+                    </div>
+
+                    <div>
+                        <strong>Phone:</strong>
+                        <a th:href="|tel:${response.demand.buyer.phone}|"
+                           th:text="${response.demand.buyer.phone}">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="locked-contact"
+                 th:if="${response.status.name() != 'ACCEPTED'}">
+                <strong>🔒 Buyer contact details are private.</strong>
+                They will become available here if the buyer accepts your offer.
+            </div>
+
+            <form class="withdraw-form"
+                  th:if="${response.status.name() == 'PENDING'}"
+                  th:action="@{/farmer/supply-responses/{id}/withdraw(id=${response.id})}"
+                  method="post"
+                  onsubmit="return confirm('Are you sure you want to withdraw this supply response?');">
+
+                <button type="submit">Withdraw Pending Response</button>
+
+            </form>
+
+        </article>
+
+    </div>
+
+    <div class="empty-state"
+         th:if="${responses == null or responses.isEmpty()}">
+
+        <div class="empty-icon">📦</div>
+
+        <h2>No Supply Responses Yet</h2>
+
+        <p>
+            You have not submitted any supply offers to buyers.
+            Visit Buyer Demands to find opportunities and submit your first offer.
+        </p>
+
+        <a class="back-link" th:href="@{/farmer/buyer-demands}">
+            Browse Buyer Demands →
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+ Currency Converter Application
+
+1. Project Description
+
+The Currency Converter is a Java desktop application . It allows users to convert amounts between different currencies using exchange rates stored in an SQLite database.
+
+The application also provides exchange rate management features, allowing users to add, update, delete, and search exchange rates.
+
+2. Technologies Used
+
+- Java
+- Java Swing
+- Apache NetBeans IDE
+- Maven
+- SQLite Database
+- JDBC (Java Database Connectivity)
+
+3. Main Features
+
+- Currency conversion.
+- Add exchange rates.
+- Update existing exchange rates.
+- Delete exchange rates.
+- Search for exchange rates.
+- Display exchange rates in a table.
+- Save exchange rate information in an SQLite database.
+- Validate user input.
+
+4. Supported Currencies
+
+The application includes the following currencies:
+
+- USD – United States Dollar
+- RWF – Rwandan Franc
+- EUR – Euro
+- GBP – British Pound
+- KES – Kenyan Shilling
+- UGX – Ugandan Shilling
+
+ 5. Database
+
+The application uses SQLite to store exchange rate information.
+
+
+
+ 6. How to Run the Project
+
+- Install Java and Apache NetBeans.
+- Open Apache NetBeans.
+- Select **File → Open Project**.
+- Locate and open the CurrencyConverter project folder.
+- Allow Maven to load the project dependencies.
+- Run the project using NetBeans.
+
+7. Project Purpose
+
+This project was developed to demonstrate Java programming, graphical user interface development, database connectivity, and basic database management operations.
+

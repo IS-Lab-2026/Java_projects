@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Buyer Demand | SARURASOKO</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6f3;
+            color: #26352b;
+        }
+
+        .header {
+            background: #176b3a;
+            color: white;
+            padding: 20px 7%;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .header p {
+            margin-bottom: 0;
+            color: #e0f2e6;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 35px auto;
+            padding: 0 18px;
+        }
+
+        .form-card {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .form-card h2 {
+            margin-top: 0;
+            color: #176b3a;
+        }
+
+        .intro {
+            color: #68756c;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5ddd6;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #23864c;
+            box-shadow: 0 0 0 3px rgba(35,134,76,0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .section-title {
+            grid-column: 1 / -1;
+            border-bottom: 1px solid #e5ebe6;
+            padding-bottom: 10px;
+            margin: 12px 0 0;
+            color: #176b3a;
+        }
+
+        .help-text {
+            font-size: 12px;
+            color: #778279;
+        }
+
+        .message {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .error {
+            background: #fdeaea;
+            color: #a32626;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        button, .back-link {
+            padding: 13px 20px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #176b3a;
+            color: white;
+        }
+
+        button:hover {
+            background: #10552d;
+        }
+
+        .back-link {
+            background: #edf1ed;
+            color: #34443a;
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full-width, .section-title {
+                grid-column: auto;
+            }
+
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <h1>SARURASOKO</h1>
+    <p>Publish your produce requirements</p>
+</header>
+
+<main class="container">
+
+    <div class="form-card">
+
+        <h2>Publish a Buyer Demand</h2>
+
+        <p class="intro">
+            Tell farmers what agricultural products you need.
+            Your demand will be visible to farmers so they can review
+            your requirements and respond.
+        </p>
+
+        <div th:if="${errorMessage}"
+             class="message error"
+             th:text="${errorMessage}">
+        </div>
+
+        <form th:action="@{/buyer/demands}"
+              th:object="${demand}"
+              method="post">
+
+            <div class="form-grid">
+
+                <h3 class="section-title">Product Requirements</h3>
+
+                <div class="form-group">
+                    <label for="productName">Product Name *</label>
+                    <input type="text"
+                           id="productName"
+                           th:field="*{productName}"
+                           maxlength="100"
+                           placeholder="e.g. Fresh tomatoes"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Product Category</label>
+                    <input type="text"
+                           id="category"
+                           th:field="*{category}"
+                           maxlength="100"
+                           placeholder="e.g. Vegetables">
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">Required Quantity *</label>
+                    <input type="number"
+                           id="quantity"
+                           th:field="*{quantity}"
+                           min="0.00000001"
+                           step="any"
+                           placeholder="e.g. 500"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="unit">Measurement Unit *</label>
+                    <select id="unit" th:field="*{unit}" required>
+                        <option value="">Select unit</option>
+                        <option value="Kilograms">Kilograms (kg)</option>
+                        <option value="Tonnes">Tonnes</option>
+                        <option value="Grams">Grams</option>
+                        <option value="Litres">Litres</option>
+                        <option value="Millilitres">Millilitres</option>
+                        <option value="Pieces">Pieces</option>
+                    </select>
+                </div>
+
+                <h3 class="section-title">Budget (Optional)</h3>
+
+                <div class="form-group">
+                    <label for="targetPrice">Target Price per Unit</label>
+                    <input type="number"
+                           id="targetPrice"
+                           th:field="*{targetPrice}"
+                           min="0.01"
+                           step="0.01"
+                           placeholder="e.g. 500">
+                    <span class="help-text">
+                        Leave empty if you do not have a target price.
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label for="priceUnit">Price Measurement Unit</label>
+                    <select id="priceUnit" th:field="*{priceUnit}">
+                        <option value="">Select price unit</option>
+                        <option value="Kilograms">Per kilogram</option>
+                        <option value="Tonnes">Per tonne</option>
+                        <option value="Grams">Per gram</option>
+                        <option value="Litres">Per litre</option>
+                        <option value="Millilitres">Per millilitre</option>
+                        <option value="Pieces">Per piece</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="currency">Currency</label>
+                    <select id="currency" th:field="*{currency}">
+                        <option value="RWF">RWF - Rwandan Franc</option>
+                        <option value="USD">USD - US Dollar</option>
+                    </select>
+                </div>
+
+                <h3 class="section-title">Delivery Requirements</h3>
+
+                <div class="form-group full-width">
+                    <label for="deliveryLocation">Delivery Location *</label>
+                    <input type="text"
+                           id="deliveryLocation"
+                           th:field="*{deliveryLocation}"
+                           maxlength="150"
+                           placeholder="e.g. Kigali, Gasabo"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="requiredDate">Required Delivery Date</label>
+                    <input type="date"
+                           id="requiredDate"
+                           th:field="*{requiredDate}">
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="description">Additional Requirements</label>
+                    <textarea id="description"
+                              th:field="*{description}"
+                              maxlength="500"
+                              placeholder="Describe quality, variety, packaging or other requirements..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="actions">
+                <button type="submit">Publish Demand</button>
+
+                <a th:href="@{/buyer/dashboard}" class="back-link">
+                    Back to Dashboard
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>

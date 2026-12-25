@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SmartBiz" default="run" basedir=".">
+    <description>SmartBiz Ant project for Apache NetBeans</description>
+    <import file="nbproject/build-impl.xml"/>
+</project>

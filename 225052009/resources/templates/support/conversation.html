@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Conversation | SARURASOKO</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background: #F4F7FB;
+            color: #102A43;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #102A43;
+            color: white;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #38BDF8;
+        }
+
+        .back-link {
+            color: white;
+            text-decoration: none;
+            padding: 10px 16px;
+            border: 1px solid #64748B;
+            border-radius: 9px;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            background: #2563EB;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 38px auto;
+        }
+
+        .heading {
+            background: linear-gradient(120deg, #102A43, #2563EB);
+            color: white;
+            padding: 32px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .heading h1 {
+            font-size: 27px;
+            margin-bottom: 10px;
+            overflow-wrap: anywhere;
+        }
+
+        .heading p {
+            color: #DBEAFE;
+            line-height: 1.6;
+        }
+
+        .panel {
+            background: white;
+            padding: 27px;
+            border-radius: 16px;
+            box-shadow: 0 8px 28px rgba(16, 42, 67, 0.07);
+            margin-bottom: 22px;
+        }
+
+        .panel h2 {
+            font-size: 19px;
+            margin-bottom: 15px;
+        }
+
+        .original-message {
+            background: #EFF6FF;
+            border-left: 4px solid #2563EB;
+            padding: 18px;
+            border-radius: 9px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .meta {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #FEF3C7;
+            color: #92400E;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .message {
+            padding: 17px;
+            border-radius: 12px;
+            background: #F8FAFC;
+            border: 1px solid #E5EAF1;
+            margin-bottom: 15px;
+        }
+
+        .message.admin {
+            background: #EFF6FF;
+            border-color: #BFDBFE;
+        }
+
+        .message h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .message p {
+            color: #334155;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+
+        .empty {
+            padding: 20px;
+            border-radius: 10px;
+            background: #F8FAFC;
+            color: #64748B;
+            line-height: 1.6;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 130px;
+            padding: 14px;
+            border: 1px solid #D8E1ED;
+            border-radius: 10px;
+            resize: vertical;
+            font-size: 14px;
+            outline: none;
+            margin: 12px 0 17px;
+        }
+
+        textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #2563EB;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1D4ED8;
+        }
+
+        .alert {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 20px;
+        }
+
+        .success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .error {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748B;
+            padding: 30px 15px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                width: 94%;
+                margin: 22px auto;
+            }
+
+            .panel, .heading {
+                padding: 21px;
+            }
+
+            .heading h1 {
+                font-size: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="brand">SARURA<span>SOKO</span></div>
+    <a class="back-link" th:href="@{/support}">
+        ← My Support Requests
+    </a>
+</header>
+
+<main class="container">
+
+    <section class="heading">
+        <h1 th:text="${supportRequest.subject}">
+            Support conversation
+        </h1>
+        <p>
+            Communicate with the SARURASOKO support team
+            and follow the progress of your request.
+        </p>
+    </section>
+
+    <div th:if="${successMessage}"
+         class="alert success"
+         th:text="${successMessage}"></div>
+
+    <div th:if="${errorMessage}"
+         class="alert error"
+         th:text="${errorMessage}"></div>
+
+    <section class="panel">
+        <h2>Your Original Request</h2>
+
+        <p class="meta">
+            Submitted:
+            <span th:text="${#temporals.format(supportRequest.createdAt, 'dd MMM yyyy, HH:mm')}">
+                Date
+            </span>
+        </p>
+
+        <div class="original-message"
+             th:text="${supportRequest.message}">
+            Original support request
+        </div>
+
+        <p style="margin-top:17px;">
+            Current status:
+            <span class="status"
+                  th:text="${supportRequest.status}">
+                OPEN
+            </span>
+        </p>
+    </section>
+
+    <section class="panel">
+        <h2>Conversation History</h2>
+
+        <div th:if="${#lists.isEmpty(messages)}" class="empty">
+            Your request has been received. There are no replies yet.
+            Our support team will respond here when they review it.
+        </div>
+
+        <div th:each="reply : ${messages}"
+             class="message"
+             th:classappend="${reply.sender.role.name() == 'ADMIN' or reply.sender.role.name() == 'SUPER_ADMIN'} ? ' admin' : ''">
+
+            <h3 th:text="${reply.sender.fullName}">
+                Sender name
+            </h3>
+
+            <p class="meta"
+               th:text="${#temporals.format(reply.createdAt, 'dd MMM yyyy, HH:mm')}">
+                Message date
+            </p>
+
+            <p th:text="${reply.message}">
+                Message content
+            </p>
+        </div>
+    </section>
+
+    <section class="panel">
+        <h2>Send a Reply</h2>
+
+        <form th:action="@{/support/{id}/reply(id=${supportRequest.id})}"
+              method="post">
+
+            <label for="message">Your Message</label>
+
+            <textarea id="message"
+                      name="message"
+                      maxlength="3000"
+                      placeholder="Write your message or reply here..."
+                      required></textarea>
+
+            <button type="submit">
+                Send Message →
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 SARURASOKO. Connecting Farmers and Buyers.
+</footer>
+
+</body>
+</html>

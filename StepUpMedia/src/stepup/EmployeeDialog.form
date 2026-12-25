@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JDialogFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="2"/>
+    <Property name="title" type="java.lang.String" value="Add employee"/>
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1"/>
+    <SyntheticProperty name="generateCenter" type="boolean" value="true"/>
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true"/>
+    <AuxValue name="FormSettings_generateMnemonicsCode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_i18nAutoMode" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_layoutCodeTarget" type="java.lang.Integer" value="1"/>
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="0"/>
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false"/>
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2"/>
+  </AuxValues>
+
+  <Layout>
+    <DimensionLayout dim="0">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="nameLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="fullNameField" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="phoneLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="phoneField" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="userLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="usernameField" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="passLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="passwordField" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="jobLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="jobBox" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="payTypeLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="payTypeBox" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <Component id="amountLabel" min="-2" pref="160" max="-2" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="amountField" pref="230" max="32767" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+        </Group>
+        <Group type="102" attributes="0">
+          <EmptySpace min="12" pref="12" max="12" attributes="0"/>
+          <EmptySpace min="168" pref="168" max="168" attributes="0"/>
+          <Component id="saveButton" attributes="0"/>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Component id="cancelButton" attributes="0"/>
+          <EmptySpace min="12" pref="12" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+    <DimensionLayout dim="1">
+      <Group type="103" groupAlignment="0" attributes="0">
+        <Group type="102" attributes="0">
+          <EmptySpace min="16" pref="16" max="16" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="nameLabel" alignment="3" attributes="0"/>
+            <Component id="fullNameField" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="phoneLabel" alignment="3" attributes="0"/>
+            <Component id="phoneField" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="userLabel" alignment="3" attributes="0"/>
+            <Component id="usernameField" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="passLabel" alignment="3" attributes="0"/>
+            <Component id="passwordField" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="jobLabel" alignment="3" attributes="0"/>
+            <Component id="jobBox" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="payTypeLabel" alignment="3" attributes="0"/>
+            <Component id="payTypeBox" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="8" pref="8" max="8" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="amountLabel" alignment="3" attributes="0"/>
+            <Component id="amountField" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="14" pref="14" max="14" attributes="0"/>
+          <Group type="103" groupAlignment="3" attributes="0">
+            <Component id="saveButton" alignment="3" attributes="0"/>
+            <Component id="cancelButton" alignment="3" attributes="0"/>
+          </Group>
+          <EmptySpace min="16" pref="16" max="32767" attributes="0"/>
+        </Group>
+      </Group>
+    </DimensionLayout>
+  </Layout>
+  <SubComponents>
+    <Component class="javax.swing.JLabel" name="nameLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Full name"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="fullNameField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="phoneLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Phone"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="phoneField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="userLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Username"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="usernameField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="passLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Password"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JPasswordField" name="passwordField">
+    </Component>
+    <Component class="javax.swing.JLabel" name="jobLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Job"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="jobBox">
+      <Properties>
+        <Property name="editable" type="boolean" value="true"/>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="6">
+            <StringItem index="0" value="Journalist"/>
+            <StringItem index="1" value="Camera operator"/>
+            <StringItem index="2" value="Video editor"/>
+            <StringItem index="3" value="Presenter"/>
+            <StringItem index="4" value="Accountant"/>
+            <StringItem index="5" value="Other"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="payTypeLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Pay type"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JComboBox" name="payTypeBox">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="2">
+            <StringItem index="0" value="HOURLY"/>
+            <StringItem index="1" value="MONTHLY"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+    </Component>
+    <Component class="javax.swing.JLabel" name="amountLabel">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Amount per hour or month"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="amountField">
+    </Component>
+    <Component class="javax.swing.JButton" name="saveButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Save"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="saveButtonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JButton" name="cancelButton">
+      <Properties>
+        <Property name="text" type="java.lang.String" value="Cancel"/>
+      </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cancelButtonActionPerformed"/>
+      </Events>
+    </Component>
+  </SubComponents>
+</Form>
