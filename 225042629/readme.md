@@ -137,4 +137,271 @@ and password.
 
 3. StudentLoginFrame.java
 
-Authenticates students using their
+Authenticates students using their registration
+number and password.
+
+
+4. RegisterFrame.java
+
+Registers new students and creates their accounts
+using registration numbers as usernames.
+
+
+5. AdminDashboard.java
+
+Displays equipment statistics and provides access
+to administrator management functionalities.
+
+
+6. StudentDashboard.java
+
+Displays personal loans, borrowing requests,
+return deadlines and equipment availability options.
+
+
+7. EquipmentFrame.java
+
+Allows administrators to add, update, search
+and delete eligible equipment records.
+
+
+8. BorrowersFrame.java
+
+Manages identification and contact information
+for students, lecturers and staff members.
+
+
+9. AccountsFrame.java
+
+Displays registered student accounts and allows
+administrators to register students and reset
+their passwords.
+
+
+10. FindFrame.java
+
+Allows students to search available equipment
+and submit borrowing requests.
+
+
+11. MyRequestsFrame.java
+
+Displays personal borrowing requests and allows
+students to cancel pending requests.
+
+
+12. RequestsFrame.java
+
+Allows administrators to approve or reject
+borrowing requests and manage reservations.
+
+
+13. IssueFrame.java
+
+Records equipment lending information, including
+the borrower, equipment, issue date and due date.
+
+
+14. ReturnFrame.java
+
+Records returned equipment and identifies items
+requiring maintenance.
+
+
+15. OverdueFrame.java
+
+Displays overdue equipment, borrower contact
+information and the number of days late.
+
+
+16. ReportsFrame.java
+
+Displays inventory statistics and lending history
+according to selected dates.
+
+
+17. PasswordFrame.java
+
+Allows users to change their passwords and
+administrators to reset student passwords.
+
+
+
+6. ROLE OF EACH SUPPORTING JAVA CLASS
+
+1. MainApp.java
+
+Starts the application and opens WelcomeFrame.java.
+
+
+2. Controller.java
+
+Controls window navigation, button actions,
+table updates and communication between classes.
+
+
+3. DBConnection.java
+
+Establishes database connections, executes SQL
+commands and manages database transactions.
+
+
+4. Session.java
+
+Stores authenticated user information and
+controls role-based access permissions.
+
+
+5. InputValidator.java
+
+Validates required fields, telephone numbers
+and date information.
+
+
+6. UserDAO.java
+
+Handles student registration, authentication
+and password hashing.
+
+
+7. EquipmentDAO.java
+
+Handles equipment registration, information updates,
+retrieval and deletion of eligible records.
+
+
+8. BorrowerDAO.java
+
+Handles borrower registration and modification
+of borrower information.
+
+
+9. LoanDAO.java
+
+Manages borrowing requests, approvals, reservations,
+equipment issuing and returns.
+
+It prevents two active loans for the same item.
+
+DAO means Data Access Object.
+
+
+
+7. HOW JAVA CLASSES WORK TOGETHER
+
+Example: Requesting Equipment
+
+FindFrame.java
+Receives the selected equipment.
+
+Controller.java
+Processes the button action.
+
+Session.java
+Identifies the logged-in student.
+
+LoanDAO.java
+Checks equipment availability and creates a request.
+
+DBConnection.java
+Executes the database command.
+
+MariaDB
+Stores the borrowing request.
+
+MyRequestsFrame.java
+Displays the request and its current status.
+
+
+
+8. DATABASE STRUCTURE
+
+
+Database Name: celts_db
+
+The database contains five tables and one view.
+
+1. users
+
+Stores usernames, password hashes and account roles.
+
+2. borrowers
+
+Stores registration numbers, full names,
+departments, telephone numbers and borrower types.
+
+3. equipment
+
+Stores equipment codes, names, categories,
+conditions and maintenance information.
+
+4. requests
+
+Stores borrowing requests and approval statuses.
+
+5. loans
+
+Stores equipment lending information, issue dates,
+expected return dates and actual return dates.
+
+6. inventory (View)
+
+Automatically determines equipment availability.
+
+
+
+
+
+9. SYSTEM STATUSES
+
+
+EQUIPMENT STATUS
+
+Available   : Ready for borrowing.
+Reserved    : Approved for a specific student.
+Borrowed    : Issued to a borrower.
+Maintenance : Temporarily unavailable for repair.
+
+
+REQUEST STATUS
+
+Pending     : Waiting for approval.
+Approved    : Request accepted.
+Rejected    : Request declined.
+Issued      : Equipment given to the borrower.
+Cancelled   : Request cancelled by the student.
+
+
+LOAN STATUS
+
+Borrowed    : Equipment is currently on loan.
+Overdue     : Expected return date has passed.
+Returned    : Equipment has been returned.
+
+
+
+10. PROJECT CONFIGURATION FILES
+
+celts_db.sql
+
+Creates the database, tables, inventory view,
+default administrator and 50 equipment records.
+
+database.properties
+
+Contains database connection settings.
+
+mariadb.jar
+
+Provides the JDBC driver for database communication.
+
+build.xml
+
+Contains Ant project build instructions.
+
+.form files
+
+Contain graphical design information editable
+using NetBeans drag-and-drop GUI Builder.
+
+
